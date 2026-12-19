@@ -91,8 +91,9 @@ test('pennant color is configurable and neutral, with the original pole/ball and
  assert.equal(mesh.length,18);assert.deepEqual(mesh.slice(3,6),[.2,.5,.8]);
  assert.deepEqual(mesh.slice(0,3),[0,1.94,0]);
 });
-test('V0.1B deployable artifact remains engine-free, restricted-fixture-free',async()=>{
+test('V0.2B deployable artifact contains only exact independently pinned engine runtime, no reference or engine test fixtures',async()=>{
  const dist=await readdir(new URL('../dist/',import.meta.url),{recursive:true});
- assert.ok(!dist.some(f=>f.startsWith('engine/')||f.startsWith('engine\\')||f.includes('vector-')));
- const r=await load('../dist/release.json');assert.equal(r.displayVersion,'V0.1B');assert.equal(r.capabilities.gameplay,false);
+ assert.ok(!dist.some(f=>f.startsWith('engine/testing')||f.includes('vector-')||f==='engine/baseline.json'));
+ const manifest=await load('../dist/artifact-manifest.json');const pinned=await load('../engine/releases/0.1.0/manifest.json');for(const [path,sha] of Object.entries(pinned.files))assert.equal(manifest.sha256['engine/releases/0.1.0/'+path],sha);
+ const r=await load('../dist/release.json');assert.equal(r.displayVersion,'V0.2B');assert.equal(r.capabilities.gameplay,true);
 });

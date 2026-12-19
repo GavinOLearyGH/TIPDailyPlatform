@@ -14,14 +14,14 @@ const release=await json('release.json');
 const pins=await json('vendor/tipcore/pins.json');
 const engine=await json('engine/baseline.json');
 const registry=await json('vendor/tipcore/registry/products.json');
-test('release is explicitly preview-only and gameplay and real data capabilities are disabled',()=>{
+test('release is explicitly preview-only and only approved lab gameplay and foundation capabilities are enabled',()=>{
  assert.equal(release.productId,'tipdaily');
- assert.equal(release.displayVersion,'V0.1B');
+ assert.equal(release.displayVersion,'V0.2B');
  assert.equal(release.environment,'preview');
  assert.equal(release.previewPath,'/TIPDailyPlatform/');
  assert.equal(release.productionApproval,null);
  assert.equal(release.activityStatusIntegration,false);
- assert.ok(Object.entries(release.capabilities).every(([k,v])=>v===['courseSelection','syntheticInMemoryRecords','mockAccess'].includes(k)));
+ assert.ok(Object.entries(release.capabilities).every(([k,v])=>v===['courseSelection','syntheticInMemoryRecords','mockAccess','gameplay','labPractice'].includes(k)));
  assert.equal(release.courseContract.status,'adopted');assert.equal(release.courseContract.version,'1.0.0');
 });
 test('reference engine is pinned exactly, not claimed integrated or live',()=>{
@@ -57,7 +57,7 @@ test('registry retains seven approved products; platform does not override route
  assert.equal(registry.designSystemVersion,release.designSystemVersion);
  assert.equal(registry.registryVersion,release.registryVersion);
 });
-test('artifact contains only expected static preview files (no engine, data, activity or secrets)',async()=>{
+test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
   'app/public-fixtures.generated.mjs','courses/catalog.mjs','storage/simulated-store.mjs','access/mock.mjs',
@@ -69,6 +69,7 @@ test('artifact contains only expected static preview files (no engine, data, act
   'vendor/tipcore/design/reference-components.css','vendor/tipcore/design/focus.css',
   'vendor/tipcore/assets/identity/favicon.ico','vendor/tipcore/assets/identity/favicon-32.png',
   'vendor/tipcore/assets/identity/apple-touch-icon.png'
+ ,...['lab/index.html','lab/lab.css','lab/main.mjs','lab/data.generated.mjs','construction/geometry.mjs','construction/provider.mjs'],...Object.keys((await json('engine/releases/0.1.0/manifest.json')).files).map(n=>'engine/releases/0.1.0/'+n)
  ].sort();
  assert.deepEqual(Object.keys(manifest.sha256).sort(),expected);
  const actual=(await readdir(join(root,'dist'),{recursive:true,withFileTypes:true})).filter(e=>e.isFile())

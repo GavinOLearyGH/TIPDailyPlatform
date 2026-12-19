@@ -86,7 +86,7 @@ test('public build admits public fixture, refuses restricted manifests and expos
  assert.equal(fixture.summary.restrictedProjection.scopeIsolationVerified,true);
  assert.ok(fixture.summary.validation.modes.every(x=>x.allowed&&x.denied));
  const files=await readdir(new URL('../dist/',import.meta.url),{recursive:true});
- assert.ok(!files.some(x=>x.includes('fixtures/')||x.includes('local-fixtures')||x.includes('probe.mjs')||x.includes('engine/')));
+ assert.ok(!files.some(x=>x.includes('fixtures/')||x.includes('local-fixtures')||x.includes('probe.mjs')||x.includes('engine/testing/')||x.includes('engine/baseline.json')));
 });
 test('local deterministic probe produces verified redacted projection',async()=>assert.deepEqual(await probeFoundation(f),await probeFoundation(f)));
 test('all local runtime imports resolve within allowlisted artifact',async()=>{

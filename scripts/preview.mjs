@@ -13,7 +13,7 @@ export function createPreviewServer(){
    const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
    if(path==='/TIPDailyPlatform'){res.writeHead(302,{Location:prefix});res.end();return;}
    if(!path.startsWith(prefix)||path.includes('\\')||path.includes('\0')) throw Error('Invalid path');
-   let asset=resolve(dist,path.slice(prefix.length)||'index.html');
+   let asset=resolve(dist,path.slice(prefix.length)+(path.endsWith('/')?'index.html':''));
    if(!asset.startsWith(resolve(dist)+sep)||!(await stat(asset)).isFile()) throw Error('Invalid asset');
    res.writeHead(200,{'Content-Type':mime[extname(asset)]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
    res.end(req.method==='HEAD'?undefined:await readFile(asset));

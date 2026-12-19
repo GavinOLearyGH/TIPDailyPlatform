@@ -1,21 +1,24 @@
-# TIPDaily Platform — V0.2A source / V0.1B preview
+# TIPDaily Platform — V0.2B course construction preview
 
-Independent multi-course virtual golf platform foundation for The Irish Par (TIP Games). Strategy V1.5. **Preview remains foundation-only — no published gameplay engine or real player data.** Independent engine 0.1.0 lives in the source repository for V0.2A verification.
+Independent multi-course virtual golf platform for The Irish Par (TIP Games). Two original synthetic validation holes (par 3 and par 4) using exactly TIPDaily Engine 0.1.0. No TIPLinks routing, official play, real player data, auth, services or production deployment. Springhaven remains permanently independent.
 
 ## Local development
 Node 20+; no runtime dependencies or network required.
 ```sh
 npm run check
+npm run compile:courses
 npm run preview
 ```
-Open the printed /TIPDailyPlatform/ URL. For the real-browser suite use Playwright/Chromium (see .github/workflows/verify.yml), then `npm run test:browser`.
+Open /TIPDailyPlatform/ and select Play test holes. For browser tests install Playwright/Chromium as in .github/workflows/verify.yml, then run test:browser, test:engine-browser, test:lab-browser.
 
 ## Evidence and architecture
-- [Architecture](docs/architecture.md): responsibilities, pins, catalogue, history, access and persistence.
-- [Release procedure](docs/release.md): test and Pages boundaries.
-- [Release metadata](release.json): exact platform and reference versions.
-- [Course slice pins](vendor/tipcore-course/pins.json): exact official TIPCore 0.2.0 artifact source.
-- [Existing TIPCore pins](vendor/tipcore/pins.json): preserved TIPCore 0.1.7 UI, registry and identity.
-- [Engine baseline](engine/baseline.json): read-only Springhaven reference; not a dependency.
+- [V0.2B course construction workflow and specification](docs/course-construction.md)
+- [V0.1B architecture](docs/architecture.md)
+- [V0.2A engine verification report](docs/engine-extraction.md)
+- [Release metadata](release.json)
+- [Course contract pins](vendor/tipcore-course/pins.json)
+- [Shared UI pins](vendor/tipcore/pins.json)
+- [Engine baseline](engine/baseline.json) (read-only reference, not a dependency)
+- [Engine runtime manifest](engine/releases/0.1.0/manifest.json)
 
-Public Pages publishes Course A and redacted Course B validation results only. Both full synthetic fixtures are tested locally. Browser demo state is memory-only, reset on reload; no browser storage, PWA, network services or activity status. Springhaven remains permanently independent. V0.1B passed its verification gate. V0.2A extracts the independently versioned engine; see [engine verification report](docs/engine-extraction.md). V0.2B requires separate approval.
+Public Pages publishes the V0.1B public fixture/redacted validation catalog plus an explicitly public practice-only lab; no restricted assets, reference/testing vectors, records or third-party runtime requests. Browser session state is memory-only. No shared product navigation or activity status. V0.3 and TIPLinks design require separate approval.

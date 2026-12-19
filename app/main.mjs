@@ -21,19 +21,20 @@ let catalog,store,renderEpoch=0;
 const policy=data.publicPolicy;
 const redacted=data.summary.restrictedProjection;
 function home(){
- const hero=title('Select a course','Multi-course foundation · Synthetic test courses only. No gameplay engine is active.');
+ const hero=title('Select a course','Multi-course foundation and playable course construction preview. Synthetic courses only.');
  const list=block('Course catalog');
  const a=node('div',undefined,'course-row');a.append(node('div','Course A','course-name'),node('p','Public fixture · New York','tip-muted'),link('Open course','#course/fixture-a','tip-button tip-button--primary tip-button--block'));
  const b=node('div',undefined,'course-row');b.append(node('div',redacted.label,'course-name'),node('p','Restricted fixture · Local test results only','tip-muted'),link('View validation','#course/fixture-b','tip-button tip-button--secondary tip-button--block'));
  list.append(a,b);
  const checks=block('Foundation checks');
  checks.append(label('Daily competitions','Independent'),label('Simulated progress','Separate'),label('Archived configuration','Preserved'),label('Mock policy checks','4 models passed'));
- main.replaceChildren(hero,list,checks,releaseDetails());
+ const lab=block('Course Lab');lab.append(node('p','Play the two original synthetic validation holes with the independent engine.'),link('Play test holes','lab/index.html','tip-button tip-button--primary tip-button--block'));
+ main.replaceChildren(hero,lab,list,checks,releaseDetails());
 }
 function releaseDetails(){
  const d=node('details',undefined,'tip-card release-details');d.append(node('summary','Release information'));
  const body=node('div',undefined,'details-body');
- for(const [k,v] of Object.entries({'Platform':release.displayVersion,'Course contract':release.courseContract.version,'TIPCore course slice':release.courseContract.tipCoreVersion,'TIPCore UI slice':release.tipCoreVersion,'Design System':release.designSystemVersion,'Engine reference':release.engineReference.build,'Simulation':'Memory only'}))body.append(label(k,v));
+ for(const [k,v] of Object.entries({'Platform':release.displayVersion,'Course contract':release.courseContract.version,'TIPCore course slice':release.courseContract.tipCoreVersion,'TIPCore UI slice':release.tipCoreVersion,'Design System':release.designSystemVersion,'Engine reference':release.engineReference.build,'Independent engine':'0.1.0 · Practice only','Simulation':'Memory only'}))body.append(label(k,v));
  d.append(body);return d;
 }
 function denied(message){
