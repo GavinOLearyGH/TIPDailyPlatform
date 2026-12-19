@@ -5,28 +5,63 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const server=createPreviewServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/TIPDailyPlatform/';
 let browser;
-try{browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+try{
+ browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]]){
- const context=await browser.newContext({viewport:{width,height},isMobile:width<=768,hasTouch:width<=768,reducedMotion:'reduce',serviceWorkers:'block'});
- await context.addInitScript(()=>{window.storageCalls=[];for(const name of ['getItem','setItem','removeItem','clear','key']){const old=Storage.prototype[name];Storage.prototype[name]=function(...args){window.storageCalls.push(name);return old.apply(this,args)}}});
- const page=await context.newPage(),errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
- await page.goto(url+'lab/index.html');await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
- const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+width);
- await overflow();assert.equal(await page.locator('.tip-app-header__row').evaluate(x=>Math.round(x.getBoundingClientRect().height)),64);
- for(const [slug,club,power] of [['elevation-lab','7 Iron','98'],['progression-lab','Driver','98']]){
- await page.locator('[data-slug="'+slug+'"]').click();await page.locator('#start').click();
- await page.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState));
- assert.equal(await page.locator('html').getAttribute('data-lab-state'),'playing',await page.locator('#setup-status').textContent());
- await overflow();
- const pixels=await page.locator('#course-view').evaluate(canvas=>{document.querySelector('#face-pin').click();const gl=canvas.getContext('webgl'),p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);const colors=new Set();for(let i=0;i<p.length;i+=64)colors.add(p[i]+','+p[i+1]+','+p[i+2]);return {colors:colors.size,error:gl.getError(),width:canvas.width,height:canvas.height}});
- assert.ok(pixels.colors>12&&pixels.error===0&&pixels.width>100&&pixels.height>100,JSON.stringify(pixels));
- await page.locator('#club').selectOption(club);await page.locator('#technical summary').click();await page.locator('#manual').check();
- await page.locator('#power').evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))},power);await page.locator('#face-pin').click();await page.locator('#strike').click();
- await page.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState));
- assert.notEqual(await page.locator('html').getAttribute('data-lab-state'),'error',await page.locator('#shot-status').textContent());assert.equal(await page.locator('#strokes').textContent(),'1');
- if(await page.locator('#again').isVisible()){await page.locator('#again').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing');assert.equal(await page.locator('#strokes').textContent(),'0')}
- await page.locator('#plan-view').click();assert.ok(await page.locator('#hole-plan').isVisible());await page.locator('#shot-view').click();await page.locator('#leave').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready')
- }
- assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.storageCalls),[]);assert.ok(requests.every(x=>x.startsWith(url)),JSON.stringify(requests));await context.close();console.log('PASS '+width+' × '+height+' — both course packages, WebGL, real strokes, reset, plan, isolation');
+  const mobile=width<=768,context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
+  await context.addInitScript(()=>{window.storageCalls=[];for(const name of ['getItem','setItem','removeItem','clear','key']){const old=Storage.prototype[name];Storage.prototype[name]=function(...args){window.storageCalls.push(name);return old.apply(this,args)}}});
+  const page=await context.newPage(),errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
+  const cdp=mobile?await context.newCDPSession(page):null;
+  const pointer=(kind,x,y)=>mobile?cdp.send('Input.dispatchTouchEvent',{type:kind==='down'?'touchStart':kind==='move'?'touchMove':kind==='cancel'?'touchCancel':'touchEnd',touchPoints:['down','move'].includes(kind)?[{x,y,radiusX:2,radiusY:2,id:1}]:[]}):kind==='down'?(async()=>{await page.mouse.move(x,y);await page.mouse.down()})():kind==='move'?page.mouse.move(x,y):page.mouse.up();
+  await page.goto(url+'lab/index.html');await page.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState));assert.equal(await page.locator('html').getAttribute('data-lab-state'),'ready');
+  const overflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+width);
+  const state=()=>page.locator('html').getAttribute('data-lab-state');
+  const playing=async()=>{await page.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState));assert.equal(await state(),'playing',await page.locator('#setup-status').textContent())};
+  const settle=async()=>{await page.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState));assert.notEqual(await state(),'error',await page.locator('#shot-status').textContent());assert.ok(Number(await page.locator('#strokes').textContent())>=1)};
+  await overflow();assert.equal(await page.locator('.tip-app-header__row').evaluate(x=>Math.round(x.getBoundingClientRect().height)),64);
+  for(const [slug,club] of [['elevation-lab','7 Iron'],['progression-lab','Driver']]){
+   await page.locator('[data-slug="'+slug+'"]').click();await page.locator('#wind').selectOption(slug==='elevation-lab'?'calm':'cross');await page.locator('#wind-model').selectOption(slug==='elevation-lab'?'fixed':'gust-v3');
+   await page.locator('#start').click();await playing();await overflow();
+   assert.match(await page.locator('#hud-hole').textContent(),/Hole 1 · Par [34]/);if(slug==='progression-lab')assert.match(await page.locator('#wind-text').textContent(),/mph/);assert.match(await page.locator('#distance').textContent(),/Pin /);
+   assert.ok(await page.locator('#club option[value="'+club+'"]').textContent().then(s=>s.includes('yd')));
+   await page.locator('#face-pin').click();
+   const pixels=await page.locator('#course-view').evaluate(canvas=>{document.querySelector('#face-pin').click();const gl=canvas.getContext('webgl'),p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);const colors=new Set();for(let i=0;i<p.length;i+=64)colors.add(p[i]+','+p[i+1]+','+p[i+2]);return {colors:colors.size,error:gl.getError(),width:canvas.width,height:canvas.height}});
+   assert.ok(pixels.colors>12&&pixels.error===0&&pixels.width>100&&pixels.height>100,JSON.stringify(pixels));
+   await page.locator('#plan-view').click();assert.ok(await page.locator('#hole-plan').isVisible());await page.locator('#close-plan').click();
+   await page.locator('#flyover').click();await page.waitForFunction(()=>document.querySelector('#stage').dataset.view==='green');assert.ok(await page.locator('#green-readout').isVisible());await page.locator('#shot-view').click();
+   await page.locator('#club').selectOption(club);
+   // Short landscape screens use the same dedicated full-screen control as players.
+   if(height<=460){await page.locator('#expand-course').click();assert.equal(await page.locator('#expand-course').getAttribute('aria-pressed'),'true')}
+   await page.locator('#face-pin').click();await page.locator('#ball-ring').waitFor({state:'visible'});
+   const geometry=async()=>page.evaluate(()=>{const b=document.querySelector('#ball-ring').getBoundingClientRect(),c=document.querySelector('#course-view').getBoundingClientRect(),v=window.visualViewport;return {x:b.x+b.width/2,y:b.y+b.height/2,bottom:Math.min(c.bottom,(v?.offsetTop??0)+(v?.height??innerHeight)),c:{x:c.x,y:c.y,w:c.width,h:c.height}}});
+   let g=await geometry();assert.ok(g.bottom-g.y>=26,JSON.stringify(g));
+   // Cancellation and aim-away never commit a stroke.
+   await pointer('down',g.x,g.y);await pointer('move',g.x,g.y+12);
+   if(mobile)await pointer('cancel',g.x,g.y+12);else{await page.keyboard.press('Escape');await pointer('up',g.x,g.y+12)}
+   assert.equal(await page.locator('#strokes').textContent(),'0');
+   await page.locator('#face-pin').click();g=await geometry();
+   await pointer('down',g.x,g.y);
+   const end=Math.min(g.bottom-9,g.y+200);
+   await pointer('move',g.x,end);
+   await page.waitForFunction(()=>Number(document.querySelector('#power').getAttribute('aria-valuenow'))>=25);
+   assert.ok(await page.locator('#strike-panel').isVisible());
+   if(club==='Driver'&&g.bottom-g.y>=58){assert.ok(Number(await page.locator('#power').getAttribute('aria-valuenow'))>100);assert.ok(await page.locator('#strike-panel').evaluate(n=>n.classList.contains('overdrive')))}
+   await pointer('up',g.x,end);await settle();
+   const summary=page.locator('#last-shot-toggle');await summary.click();assert.ok(await page.locator('#shot-summary').isVisible());assert.notEqual(await page.locator('#shot-total').textContent(),'—');await page.locator('#close-summary').click();
+   // Return from full-screen in short landscape.
+   if(height<=460)await page.locator('#expand-course').click();
+   await page.locator('#reset').click();await playing();assert.equal(await page.locator('#strokes').textContent(),'0');
+   // Preview-only controlled ace proves completion and result/reset through the public UI.
+   if(slug==='elevation-lab'){
+    await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
+    await page.locator('#test-power').evaluate(input=>{input.value='100';input.dispatchEvent(new Event('input',{bubbles:true}))});
+    await page.locator('#manual-strike').click();await settle();assert.equal(await state(),'complete');assert.equal(await page.locator('#strokes').textContent(),'1');assert.match(await page.locator('#result-score').textContent(),/1 stroke/);
+    await page.locator('#again').click();await playing();
+   }
+   if(!mobile&&slug==='progression-lab'){await page.locator('#course-view').focus();await page.keyboard.down('Space');await page.waitForFunction(()=>Number(document.querySelector('#power').getAttribute('aria-valuenow'))>=25);await page.keyboard.up('Space');await settle();}
+   await page.locator('#leave').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
+  }
+  assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.storageCalls),[]);assert.ok(requests.every(x=>x.startsWith(url)),JSON.stringify(requests));
+  await context.close();console.log('PASS '+width+' × '+height+' — both holes; '+(mobile?'touch':'pointer')+' pull/release, cancellation, tee overdrive, map, flyover, Patchman, completion/reset, isolation');
  }
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}

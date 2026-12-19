@@ -57,7 +57,7 @@ const appFiles = [
  ['courses/catalog.mjs','courses/catalog.mjs'],['storage/simulated-store.mjs','storage/simulated-store.mjs'],
  ['access/mock.mjs','access/mock.mjs']
 ];
-for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs'])appFiles.push([p,p]);
+for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
 const inventory=await readJson('engine/releases/0.1.0/manifest.json');
 for(const p of Object.keys(inventory.files)){const path='engine/releases/0.1.0/'+p;appFiles.push([path,path]);}
 const runtimeCore = [

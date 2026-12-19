@@ -16,7 +16,7 @@ const engine=await json('engine/baseline.json');
 const registry=await json('vendor/tipcore/registry/products.json');
 test('release is explicitly preview-only and only approved lab gameplay and foundation capabilities are enabled',()=>{
  assert.equal(release.productId,'tipdaily');
- assert.equal(release.displayVersion,'V0.2B');
+ assert.equal(release.displayVersion,'V0.2B.1');
  assert.equal(release.environment,'preview');
  assert.equal(release.previewPath,'/TIPDailyPlatform/');
  assert.equal(release.productionApproval,null);
@@ -69,7 +69,7 @@ test('artifact contains only expected static preview files (only pinned lab engi
   'vendor/tipcore/design/reference-components.css','vendor/tipcore/design/focus.css',
   'vendor/tipcore/assets/identity/favicon.ico','vendor/tipcore/assets/identity/favicon-32.png',
   'vendor/tipcore/assets/identity/apple-touch-icon.png'
- ,...['lab/index.html','lab/lab.css','lab/main.mjs','lab/data.generated.mjs','construction/geometry.mjs','construction/provider.mjs'],...Object.keys((await json('engine/releases/0.1.0/manifest.json')).files).map(n=>'engine/releases/0.1.0/'+n)
+ ,...['lab/index.html','lab/lab.css','lab/main.mjs','lab/data.generated.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'],...Object.keys((await json('engine/releases/0.1.0/manifest.json')).files).map(n=>'engine/releases/0.1.0/'+n)
  ].sort();
  assert.deepEqual(Object.keys(manifest.sha256).sort(),expected);
  const actual=(await readdir(join(root,'dist'),{recursive:true,withFileTypes:true})).filter(e=>e.isFile())
