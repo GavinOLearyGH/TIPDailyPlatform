@@ -64,4 +64,18 @@ try{
   assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.storageCalls),[]);assert.ok(requests.every(x=>x.startsWith(url)),JSON.stringify(requests));
   await context.close();console.log('PASS '+width+' × '+height+' — both holes; '+(mobile?'touch':'pointer')+' pull/release, cancellation, tee overdrive, map, flyover, Patchman, completion/reset, isolation');
  }
+ // Exercise the normal-motion renderer too: the software WebGL runner is
+ // deliberately a useful low-FPS regression for the visible elapsed clock.
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference',serviceWorkers:'block'});
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url+'lab/index.html');await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
+ await page.locator('#wind-model').selectOption('fixed');await page.locator('#start').click();
+ await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing');
+ await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
+ const start=Date.now();await page.locator('#manual-strike').click();
+ await page.waitForFunction(()=>['complete','error'].includes(document.documentElement.dataset.labState),{},{timeout:45000});
+ assert.equal(await page.locator('html').getAttribute('data-lab-state'),'complete',await page.locator('#shot-status').textContent());
+ assert.equal(await page.locator('#strokes').textContent(),'1');assert.deepEqual(errors,[]);
+ assert.ok(Date.now()-start<45000,'normal-motion shot should settle even under software rendering');
+ await context.close();console.log('PASS normal-motion WebGL replay — complete ace, visible elapsed engine clock');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}

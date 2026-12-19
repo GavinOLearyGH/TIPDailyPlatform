@@ -2,7 +2,7 @@ import {mountProductHeader} from '../vendor/tipcore/components/product-menu/prod
 import {labData} from './data.generated.mjs';
 import {createLabCatalog,ENGINE} from '../construction/provider.mjs';
 import {createRenderer,makeAtlas,createRound,Controls,Physics,Execution,ClubLie,ShortGame,ShotHUD,ViewControls,Wind,canPlayShortShot,estimateShortCarry,fullBag} from '../engine/releases/0.1.0/index.mjs';
-import {swingClock,fitPull,wrapHeading} from '../gameplay/swing.mjs';
+import {swingClock,fitPull,wrapHeading,frameClock} from '../gameplay/swing.mjs';
 import {puttingRead,landingRead,caddieMessage,patchmanDistances,patchmanShotDetail} from '../gameplay/reads.mjs';
 import {flyoverPath,flyoverCamera,puttingGreenCamera} from '../gameplay/cameras.mjs';
 mountProductHeader(document.querySelector('#header'),{currentId:'tipdaily',environment:'test',homeHref:'../',discoveryEnabled:false,beforeNavigate:()=>false});
@@ -188,7 +188,7 @@ function initRenderer(){
 }
 function idleFrame(now){
  if(!active||contextLost||animating)return;
- if(!document.hidden&&view==='shot'&&!current.complete)clockTick+=Math.min(100,Math.max(0,now-lastClock))/1000/Physics.stepTime;
+ if(!document.hidden&&view==='shot'&&!current.complete)clockTick=Math.min(current.round.windTick+240*3600*6,clockTick+Math.max(0,now-lastClock)/1000/Physics.stepTime);
  lastClock=now;
  if(keyStarted!==undefined&&swing){charge=swing.setPower(Controls.keyboardPower(now-keyStarted,keyOverdrive&&overdrive()),now);updatePower()}
  shotRead(now);updateWind();
@@ -273,7 +273,7 @@ function shoot(power,position){
  }
 }
 function animateShot(r,expected){
- const epoch=generation;let ticks=0,last=performance.now(),acc=0;
+ const epoch=generation;let ticks=0;const clock=frameClock(performance.now(),Physics.stepTime);
  function finish(){
   animating=false;
   if(JSON.stringify(r.state)!==JSON.stringify(expected.round)){contextLost=true;updateControls();text('shot-status','Engine replay mismatch — reset practice.');document.documentElement.dataset.labState='error';return}
@@ -286,9 +286,8 @@ function animateShot(r,expected){
  }
  function frame(now){
   if(epoch!==generation||contextLost)return;
-  if(document.hidden){last=now;animationId=requestAnimationFrame(frame);return}
-  acc+=Math.min(100,now-last)/1000/Physics.stepTime;last=now;
-  let budget=reduced.matches?21600:Math.min(240,Math.floor(acc));acc-=budget;
+  if(document.hidden){clock.pause(now);animationId=requestAnimationFrame(frame);return}
+  let budget=reduced.matches?21600:clock.advance(now,lastClock);
   while(budget-->0&&['air','roll','drop'].includes(r.state.ball.mode)&&ticks<21600){
    r.step();ticks++;if(ticks%18===0){if(r.state.ball.mode==='air')trajectory.push({...r.state.ball});mapTrail.push({...r.state.ball});if(trajectory.length>100)trajectory.shift();if(mapTrail.length>300)mapTrail.shift()}
   }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Controls,Execution,ShortGame,Physics,Wind} from '../engine/releases/0.1.0/index.mjs';
-import {swingClock,fitPull,wrapHeading} from '../gameplay/swing.mjs';
+import {swingClock,fitPull,wrapHeading,frameClock} from '../gameplay/swing.mjs';
 import {caddieMessage,puttingRead,landingRead,patchmanDistances} from '../gameplay/reads.mjs';
 import {flyoverPath,flyoverCamera,puttingGreenCamera} from '../gameplay/cameras.mjs';
 import {compileLabs} from '../construction/compiler.mjs';
@@ -69,4 +69,14 @@ test('flyover and green read cameras derive only from each constructed package, 
   for(const aspect of [.48,1,2])for(const progress of [0,.25,.5,.99,1]){const camera=flyoverCamera(a.course,path,progress,aspect);assert.ok([...camera.eye,...camera.target].every(Number.isFinite))}
   const camera=puttingGreenCamera({x:p.x-2,z:p.z},p,a.course.ground,.48,0);assert.ok(camera.eye[1]>camera.target[1])
  }
+});
+
+test('low frame rate accrues every simulation tick and retains catch-up debt, with hidden pause',()=>{
+ const clock=frameClock(0,Physics.stepTime);
+ assert.equal(clock.advance(1000),240);
+ assert.equal(clock.advance(2000),240);
+ assert.equal(clock.advance(6000),720);
+ assert.equal(clock.advance(6000),240);
+ clock.pause(10000);assert.equal(clock.advance(11000),240);
+ assert.equal(clock.advance(20000,19000),240);
 });
