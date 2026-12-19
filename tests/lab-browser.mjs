@@ -21,7 +21,7 @@ try{browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-g
  const pixels=await page.locator('#course-view').evaluate(canvas=>{document.querySelector('#face-pin').click();const gl=canvas.getContext('webgl'),p=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,p);const colors=new Set();for(let i=0;i<p.length;i+=64)colors.add(p[i]+','+p[i+1]+','+p[i+2]);return {colors:colors.size,error:gl.getError(),width:canvas.width,height:canvas.height}});
  assert.ok(pixels.colors>12&&pixels.error===0&&pixels.width>100&&pixels.height>100,JSON.stringify(pixels));
  await page.locator('#club').selectOption(club);await page.locator('#technical summary').click();await page.locator('#manual').check();
- await page.locator('#power').fill(power);await page.locator('#face-pin').click();await page.locator('#strike').click();
+ await page.locator('#power').evaluate((input,value)=>{input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}))},power);await page.locator('#face-pin').click();await page.locator('#strike').click();
  await page.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState));
  assert.notEqual(await page.locator('html').getAttribute('data-lab-state'),'error',await page.locator('#shot-status').textContent());assert.equal(await page.locator('#strokes').textContent(),'1');
  if(await page.locator('#again').isVisible()){await page.locator('#again').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing');assert.equal(await page.locator('#strokes').textContent(),'0')}

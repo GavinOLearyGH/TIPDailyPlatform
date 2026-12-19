@@ -25,6 +25,7 @@ function lieFor(s){return {surface:active.course.surface(s.round.ball.x,s.round.
 function pinDistance(s){return Math.hypot(active.slot.pinPosition.x-s.round.ball.x,active.slot.pinPosition.z-s.round.ball.z)}
 function setBase(s,face=false){const b=s.round.ball,p=face?active.slot.pinPosition:active.course.aimTarget(b);baseHeading=Math.atan2(p.z-b.z,p.x-b.x);el('aim').value='0';updateAim()}
 function updateAim(){cameraHeading=wrap(baseHeading+Number(el('aim').value)*rad);text('aim-value',Number(el('aim').value).toFixed(2).replace(/\.?0+$/,'')+'°');if(active&&renderer&&!animating)render(getState().round.ball)}
+for(const club of fullBag)option(el('club'),club,club);
 function chooseClub(s){const lie=lieFor(s),yards=pinDistance(s)/.9144;el('club').value=ClubLie.recommendClub(yards,lie,fullBag);el('shot-type').value='';suggestPower(s);updateControls()}
 function suggestPower(s){const club=el('club').value,dist=pinDistance(s);
  let power;if(club==='Putter'){let lo=.025,hi=1;for(let i=0;i<16;i++){const m=(lo+hi)/2;if(Physics.estimatePutt(m,active.setup.greenSpeed)<dist)lo=m;else hi=m}power=(lo+hi)/2}else power=clamp(Math.sqrt(dist/((Physics.clubs[club]?.carry||100)*.9144))*0.96,.025,1);el('power').value=String(Math.round(power*2000)/20);updatePower()}
