@@ -166,9 +166,9 @@ function setView(next){
 }
 function openGreen(fly=false){
  if(!ready()||busy())return;
- const course=active.course,b=ball(),p=pin(),near=distance()<20||course.surface(b.x,b.z)==='green',path=flyoverPath(course,b,{direct:false});
+ const course=active.course,b=ball(),p=pin(),near=distance()<20||course.surface(b.x,b.z)==='green',path=near?null:flyoverPath(course,b,{direct:false});
  const read=near?puttingRead(b,p,course.ground,q=>course.surface(q.x,q.z)==='green'):landingRead(b,p,course.ground,{bounds:course.greenBounds,contains:(x,z)=>course.surface(x,z)==='green'});
- tour={path,near,read,start:performance.now(),duration:clamp(path.length/55,3,10)*1000};
+ tour={path,near,read,start:performance.now(),duration:clamp((path?.length??0)/55,3,10)*1000};
  text('green-read-text',(near?read.summary:'Green View · Contours')+' · '+Physics.greenSpeedLabel(active.setup.greenSpeed));
  setView(fly&&!near?'flyover':'green');el('shot-view').focus({preventScroll:true});
 }
@@ -193,7 +193,8 @@ function idleFrame(now){
  if(keyStarted!==undefined&&swing){charge=swing.setPower(Controls.keyboardPower(now-keyStarted,keyOverdrive&&overdrive()),now);updatePower()}
  shotRead(now);updateWind();
  // Match responsive reference cues without constantly rebuilding terrain.
- if(now-lastRender>=32||drag||turnDrag||facePulse||view==='flyover'){lastRender=now;render(ball(),now)}
+ const movingCue=!!drag||!!turnDrag||!!facePulse||view==='flyover';
+ if((movingCue&&now-lastRender>=32)||(!reduced.matches&&view==='shot'&&now-lastRender>=100)){lastRender=now;render(ball(),now)}
  animationId=requestAnimationFrame(idleFrame);
 }
 async function start(config){
@@ -201,7 +202,7 @@ async function start(config){
  try{
   const candidate=await catalog.open({...config,sessionId:'lab-practice-'+(++shotCount)});if(epoch!==generation)return;
   active=candidate;lastSetup=config;current=active.session.snapshot();wind=Wind.createWind(active.setup.windProfile);refreshRound();
-  el('setup').hidden=true;el('game').hidden=false;el('result').hidden=true;el('controls').hidden=false;el('technical').open=false;el('manual').checked=false;el('manual-controls').hidden=true;el('contact').value='0';text('contact-value','0');el('test-power').value='100';text('test-power-value','100%');
+  el('setup').hidden=true;el('game').hidden=false;window.scrollTo(0,0);el('result').hidden=true;el('controls').hidden=false;el('technical').open=false;el('manual').checked=false;el('manual-controls').hidden=true;el('contact').value='0';text('contact-value','0');el('test-power').value='100';text('test-power-value','100%');
   el('stage').dataset.view='shot';el('plan-overlay').hidden=true;el('green-readout').hidden=true;el('slope-markers').hidden=true;el('strike-panel').hidden=true;el('shot-summary').hidden=true;
   text('hole-title',candidate.pkg.manifest.displayName);initRenderer();startHeading();recommend();updateHud();summary(null);render();
   text('shot-status','Ready. Pull back from the ball to play your tee shot.');canvas.focus({preventScroll:true});document.documentElement.dataset.labState='playing';lastClock=performance.now();animationId=requestAnimationFrame(idleFrame);

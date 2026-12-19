@@ -65,7 +65,7 @@ test('course-neutral green readings and Patchman report measured slope and exist
 test('flyover and green read cameras derive only from each constructed package, finite across mobile aspects',async()=>{
  for(const slug of ['elevation-lab','progression-lab']){
   const a=await open(slug),b=a.slot.teePosition,p=a.slot.pinPosition,path=flyoverPath(a.course,b);
-  assert.ok(path.length>100);
+  assert.ok(path.length>100);const center=path.center,zero=flyoverPath(a.course,center,{direct:true});assert.equal(zero.length,0);assert.equal(zero.grade(0),a.course.ground(center.x,center.z));
   for(const aspect of [.48,1,2])for(const progress of [0,.25,.5,.99,1]){const camera=flyoverCamera(a.course,path,progress,aspect);assert.ok([...camera.eye,...camera.target].every(Number.isFinite))}
   const camera=puttingGreenCamera({x:p.x-2,z:p.z},p,a.course.ground,.48,0);assert.ok(camera.eye[1]>camera.target[1])
  }

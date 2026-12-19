@@ -4,6 +4,7 @@ const distance=(a,b)=>Math.hypot(b.x-a.x,b.z-a.z);
 const between=(a,b,t)=>({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t)});
 
 function terrainProfile(ground,at,length){
+    if(length<=.00001){const p=at(0),height=ground(p.x,p.z);return ()=>height;}
     const count=Math.max(1,Math.ceil(length/2)),step=length/count;
     const heights=Array.from({length:count+1},(_,i)=>{
         const {x,z}=at(i*step);
