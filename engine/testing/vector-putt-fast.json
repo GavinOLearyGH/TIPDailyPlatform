@@ -1,0 +1,130 @@
+{
+  "name": "putt-fast",
+  "trace": [
+    {
+      "accepted": true,
+      "steps": 421,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.006943619,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 1.461814465,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.00475,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 60,
+          "ball": {
+            "x": 0.400946377,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 1.351844318,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 0.25,
+            "cupCooldown": -0.285,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 240,
+          "ball": {
+            "x": 1.412549284,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 1.016342174,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 1,
+            "cupCooldown": -1.14,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        }
+      ],
+      "state": {
+        "teed": false,
+        "ball": {
+          "x": 2,
+          "z": 0,
+          "y": -0.130175,
+          "vx": 0.787082375,
+          "vy": 0,
+          "vz": 0,
+          "mode": "holed",
+          "wall": false,
+          "time": 1.754166667,
+          "cupCooldown": -1.72425,
+          "putted": true,
+          "shortShot": null,
+          "lift": 0,
+          "spin": 0,
+          "roll": 1,
+          "grassRelease": 1,
+          "curve": 0,
+          "cupExitPending": true
+        },
+        "strokes": 1,
+        "penalties": 0,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 2,
+              "z": 0
+            },
+            "outcome": "holed",
+            "metrics": {
+              "club": "Putter",
+              "power": 0.31,
+              "wind": null,
+              "contact": "Putt",
+              "startingLie": "green",
+              "startingLieLabel": null,
+              "carry": 0,
+              "bounceRoll": 2,
+              "total": 2,
+              "netDistance": 2,
+              "firstContact": null
+            }
+          }
+        ],
+        "complete": true,
+        "windTick": 0
+      }
+    }
+  ]
+}

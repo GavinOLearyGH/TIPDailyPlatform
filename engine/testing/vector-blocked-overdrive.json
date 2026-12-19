@@ -1,0 +1,31 @@
+{
+  "name": "blocked-overdrive",
+  "trace": [
+    {
+      "accepted": false,
+      "steps": 0,
+      "checkpoints": [],
+      "state": {
+        "teed": true,
+        "ball": {
+          "id": "test-tee",
+          "x": 0,
+          "z": 0,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 0,
+          "cupCooldown": 0
+        },
+        "strokes": 0,
+        "penalties": 0,
+        "history": [],
+        "complete": false,
+        "windTick": 0
+      }
+    }
+  ]
+}

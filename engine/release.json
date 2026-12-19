@@ -1,0 +1,12 @@
+{
+  "platformSourceVersion": "0.2.0-alpha.1",
+  "milestone": "V0.2A",
+  "engineVersion": "0.1.0",
+  "buildId": "tipdaily-engine-0.1.0",
+  "artifactSha256": "42c8193caeda8adcbf1e687766d36d6884637f5e707ae0a6df5f1e22a91835d5",
+  "runtimePublished": false,
+  "previewRelease": "V0.1B",
+  "contractVersion": "1.0.0",
+  "productionApproval": null,
+  "courseConstructionApproved": false
+}

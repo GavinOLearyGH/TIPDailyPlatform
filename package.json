@@ -1,6 +1,6 @@
 {
   "name": "tipdaily-platform",
-  "version": "0.1.0-alpha.2",
+  "version": "0.2.0-alpha.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,6 +11,7 @@
     "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "check": "npm run build && npm test",
     "preview": "node scripts/preview.mjs",
-    "test:browser": "node tests/browser.mjs"
+    "test:browser": "node tests/browser.mjs",
+    "test:engine-browser": "node tests/engine-browser.mjs"
   }
 }

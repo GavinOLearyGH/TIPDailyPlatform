@@ -1,0 +1,251 @@
+{
+  "name": "driver-overdrive",
+  "trace": [
+    {
+      "accepted": true,
+      "steps": 2082,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.238497644,
+            "z": 0,
+            "y": 0.105544141,
+            "vx": 57.23943457,
+            "vy": 20.206593906,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.004166667,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.62,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 60,
+          "ball": {
+            "x": 13.979100955,
+            "z": 0,
+            "y": 4.832129795,
+            "vx": 54.635528004,
+            "vy": 18.280918619,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 0.25,
+            "cupCooldown": -0.15,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.62,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 240,
+          "ball": {
+            "x": 52.359114936,
+            "z": 0,
+            "y": 16.346972448,
+            "vx": 48.051939047,
+            "vy": 12.479490413,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 1,
+            "cupCooldown": -0.15,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.62,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 480,
+          "ball": {
+            "x": 96.9680213,
+            "z": 0,
+            "y": 25.034725655,
+            "vx": 41.537355126,
+            "vy": 4.97222178,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 2,
+            "cupCooldown": -0.15,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.62,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 960,
+          "ball": {
+            "x": 170.58061532,
+            "z": 0,
+            "y": 20.532976178,
+            "vx": 32.748622959,
+            "vy": -9.2792448,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 4,
+            "cupCooldown": -0.15,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.62,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 1440,
+          "ball": {
+            "x": 218.920095253,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 3.230506747,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 6,
+            "cupCooldown": -0.866666667,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.2232,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0,
+            "firstContact": {
+              "x": 214.53489654,
+              "y": 0,
+              "z": 0,
+              "vx": 28.019796172,
+              "vy": -18.897324726,
+              "vz": 0
+            },
+            "firstLie": "fairway"
+          }
+        },
+        {
+          "step": 1920,
+          "ball": {
+            "x": 222.976108748,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 0.830506747,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 8,
+            "cupCooldown": -2.866666667,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.2232,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0,
+            "firstContact": {
+              "x": 214.53489654,
+              "y": 0,
+              "z": 0,
+              "vx": 28.019796172,
+              "vy": -18.897324726,
+              "vz": 0
+            },
+            "firstLie": "fairway"
+          }
+        }
+      ],
+      "state": {
+        "teed": false,
+        "ball": {
+          "x": 223.261552858,
+          "z": 0,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 8.675,
+          "cupCooldown": -3.5375,
+          "putted": false,
+          "shortShot": null,
+          "lift": 0.0018,
+          "spin": 0.2232,
+          "roll": 0.72,
+          "grassRelease": 1,
+          "curve": 0,
+          "firstContact": {
+            "x": 214.53489654,
+            "y": 0,
+            "z": 0,
+            "vx": 28.019796172,
+            "vy": -18.897324726,
+            "vz": 0
+          },
+          "firstLie": "fairway"
+        },
+        "strokes": 1,
+        "penalties": 0,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 223.261552858,
+              "z": 0
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "Driver",
+              "power": 1.1,
+              "wind": null,
+              "contact": "Overdrive · Clean strike",
+              "startingLie": "fairway",
+              "startingLieLabel": null,
+              "carry": 214.53489654,
+              "bounceRoll": 8.726656317,
+              "total": 223.261552858,
+              "netDistance": 223.261552858,
+              "firstContact": {
+                "x": 214.53489654,
+                "y": 0,
+                "z": 0,
+                "vx": 28.019796172,
+                "vy": -18.897324726,
+                "vz": 0
+              }
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    }
+  ]
+}

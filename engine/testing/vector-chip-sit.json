@@ -1,0 +1,375 @@
+{
+  "name": "chip-sit",
+  "trace": [
+    {
+      "accepted": true,
+      "steps": 151,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.002599255,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 0.547211684,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.00475,
+            "putted": true,
+            "shortShot": null,
+            "texasWedge": true,
+            "texasWedgeTravel": 0.002599255,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 60,
+          "ball": {
+            "x": 0.126402967,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 0.339826684,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 0.25,
+            "cupCooldown": -0.285,
+            "putted": true,
+            "shortShot": null,
+            "texasWedge": true,
+            "texasWedgeTravel": 0.126402967,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        }
+      ],
+      "state": {
+        "teed": false,
+        "ball": {
+          "x": 0.203307731,
+          "z": 0,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 0.629166667,
+          "cupCooldown": -0.7125,
+          "putted": true,
+          "shortShot": null,
+          "texasWedge": true,
+          "texasWedgeTravel": 0.203307731,
+          "lift": 0,
+          "spin": 0,
+          "roll": 1,
+          "grassRelease": 1,
+          "curve": 0
+        },
+        "strokes": 1,
+        "penalties": 0,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 0.203307731,
+              "z": 0
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "Putter",
+              "power": 0.1,
+              "shotType": "Texas Wedge",
+              "wind": null,
+              "contact": "Putt",
+              "startingLie": "fairway",
+              "startingLieLabel": null,
+              "carry": 0,
+              "bounceRoll": 0.203307731,
+              "total": 0.203307731,
+              "netDistance": 0.203307731,
+              "firstContact": null
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    },
+    {
+      "accepted": true,
+      "steps": 523,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.232119279,
+            "z": 0,
+            "y": 0.05047497,
+            "vx": 6.914771588,
+            "vy": 6.989992916,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.004166667,
+            "putted": false,
+            "shortShot": {
+              "label": "Chip & Sit",
+              "launchScale": 1.121280562,
+              "speedScale": 0.635,
+              "spinScale": 0.72,
+              "rollScale": 0.88,
+              "greenDamping": 0.844115369,
+              "window": 0.7,
+              "perfect": 0.41,
+              "rate": 1.17
+            },
+            "lift": 0.001295425,
+            "spin": 0.512808568,
+            "roll": 0.5984,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 60,
+          "ball": {
+            "x": 1.925707187,
+            "z": 0,
+            "y": 1.463620275,
+            "vx": 6.865902699,
+            "vy": 4.552165954,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 0.25,
+            "cupCooldown": -0.25,
+            "putted": false,
+            "shortShot": {
+              "label": "Chip & Sit",
+              "launchScale": 1.121280562,
+              "speedScale": 0.635,
+              "spinScale": 0.72,
+              "rollScale": 0.88,
+              "greenDamping": 0.844115369,
+              "window": 0.7,
+              "perfect": 0.41,
+              "rate": 1.17
+            },
+            "lift": 0.001295425,
+            "spin": 0.512808568,
+            "roll": 0.5984,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 240,
+          "ball": {
+            "x": 7.029798693,
+            "z": 0,
+            "y": 2.105755583,
+            "vx": 6.748715878,
+            "vy": -2.77723987,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 1,
+            "cupCooldown": -1,
+            "putted": false,
+            "shortShot": {
+              "label": "Chip & Sit",
+              "launchScale": 1.121280562,
+              "speedScale": 0.635,
+              "spinScale": 0.72,
+              "rollScale": 0.88,
+              "greenDamping": 0.844115369,
+              "window": 0.7,
+              "perfect": 0.41,
+              "rate": 1.17
+            },
+            "lift": 0.001295425,
+            "spin": 0.512808568,
+            "roll": 0.5984,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 480,
+          "ball": {
+            "x": 10.27567951,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 0.086613147,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 2,
+            "cupCooldown": -2,
+            "putted": false,
+            "shortShot": {
+              "label": "Chip & Sit",
+              "launchScale": 1.121280562,
+              "speedScale": 0.635,
+              "spinScale": 0.72,
+              "rollScale": 0.88,
+              "greenDamping": 0.844115369,
+              "window": 0.7,
+              "perfect": 0.41,
+              "rate": 1.17
+            },
+            "lift": 0.001295425,
+            "spin": 0.108510293,
+            "roll": 0.5984,
+            "grassRelease": 1,
+            "curve": 0,
+            "firstContact": {
+              "x": 9.910229847,
+              "y": 0,
+              "z": 0,
+              "vx": 6.671982034,
+              "vy": -6.906032569,
+              "vz": 0
+            },
+            "greenContact": {
+              "x": 9.910229847,
+              "z": 0,
+              "ux": 1,
+              "uz": 0,
+              "angle": 45.987536122
+            },
+            "firstLie": "green"
+          }
+        }
+      ],
+      "state": {
+        "teed": false,
+        "ball": {
+          "x": 10.285193061,
+          "z": 0,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 2.179166667,
+          "cupCooldown": -2.175,
+          "putted": false,
+          "shortShot": {
+            "label": "Chip & Sit",
+            "launchScale": 1.121280562,
+            "speedScale": 0.635,
+            "spinScale": 0.72,
+            "rollScale": 0.88,
+            "greenDamping": 0.844115369,
+            "window": 0.7,
+            "perfect": 0.41,
+            "rate": 1.17
+          },
+          "lift": 0.001295425,
+          "spin": 0.108510293,
+          "roll": 0.5984,
+          "grassRelease": 1,
+          "curve": 0,
+          "firstContact": {
+            "x": 9.910229847,
+            "y": 0,
+            "z": 0,
+            "vx": 6.671982034,
+            "vy": -6.906032569,
+            "vz": 0
+          },
+          "greenContact": {
+            "x": 9.910229847,
+            "z": 0,
+            "ux": 1,
+            "uz": 0,
+            "angle": 45.987536122
+          },
+          "firstLie": "green"
+        },
+        "strokes": 2,
+        "penalties": 0,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 0.203307731,
+              "z": 0
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "Putter",
+              "power": 0.1,
+              "shotType": "Texas Wedge",
+              "wind": null,
+              "contact": "Putt",
+              "startingLie": "fairway",
+              "startingLieLabel": null,
+              "carry": 0,
+              "bounceRoll": 0.203307731,
+              "total": 0.203307731,
+              "netDistance": 0.203307731,
+              "firstContact": null
+            }
+          },
+          {
+            "from": {
+              "x": 0.203307731,
+              "z": 0
+            },
+            "to": {
+              "x": 10.285193061,
+              "z": 0
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "GW",
+              "power": 0.38,
+              "shotType": "Chip & Sit",
+              "wind": null,
+              "contact": "Clean strike",
+              "startingLie": "fairway",
+              "startingLieLabel": null,
+              "carry": 9.706922115,
+              "bounceRoll": 0.374963214,
+              "total": 10.081885329,
+              "netDistance": 10.081885329,
+              "firstContact": {
+                "x": 9.910229847,
+                "y": 0,
+                "z": 0,
+                "vx": 6.671982034,
+                "vy": -6.906032569,
+                "vz": 0
+              }
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    }
+  ]
+}

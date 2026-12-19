@@ -1,0 +1,1677 @@
+{
+  "timing": [
+    {
+      "club": "Driver",
+      "power": 0.15,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.040931191,
+        "power": 0.137443812,
+        "error": 0.758020609,
+        "releaseMiss": 0,
+        "curve": -0.001297516,
+        "spin": 0.696791757,
+        "lift": 0.939358351,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.3801125
+    },
+    {
+      "club": "Driver",
+      "power": 0.15,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.3801125
+    },
+    {
+      "club": "Driver",
+      "power": 0.15,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.3801125
+    },
+    {
+      "club": "Driver",
+      "power": 0.15,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.3801125
+    },
+    {
+      "club": "Driver",
+      "power": 0.15,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.049025239,
+        "power": 0.135320727,
+        "error": 0.854812365,
+        "releaseMiss": 0,
+        "curve": 0.001562604,
+        "spin": 0.658075054,
+        "lift": 0.931615011,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.3801125
+    },
+    {
+      "club": "Driver",
+      "power": 0.8,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.066858409,
+        "power": 0.727714861,
+        "error": 0.803921569,
+        "releaseMiss": 0,
+        "curve": -0.002125084,
+        "spin": 0.678431373,
+        "lift": 0.935686275,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.235
+    },
+    {
+      "club": "Driver",
+      "power": 0.8,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.8,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.235
+    },
+    {
+      "club": "Driver",
+      "power": 0.8,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.8,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.235
+    },
+    {
+      "club": "Driver",
+      "power": 0.8,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.002006359,
+        "power": 0.798258996,
+        "error": 0.045751634,
+        "releaseMiss": 0,
+        "curve": 0.000058589,
+        "spin": 0.981699346,
+        "lift": 0.996339869,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.235
+    },
+    {
+      "club": "Driver",
+      "power": 0.8,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.076969503,
+        "power": 0.71841576,
+        "error": 0.882352941,
+        "releaseMiss": 0,
+        "curve": 0.002456804,
+        "spin": 0.647058824,
+        "lift": 0.929411765,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.235
+    },
+    {
+      "club": "Driver",
+      "power": 1,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.084281915,
+        "power": 0.905261633,
+        "error": 0.833747118,
+        "releaseMiss": 0,
+        "curve": -0.002683321,
+        "spin": 0.666501153,
+        "lift": 0.933300231,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.09776
+    },
+    {
+      "club": "Driver",
+      "power": 1,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.001847804,
+        "power": 0.998421749,
+        "error": 0.035733286,
+        "releaseMiss": 0,
+        "curve": -0.000053837,
+        "spin": 0.985706686,
+        "lift": 0.997141337,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.09776
+    },
+    {
+      "club": "Driver",
+      "power": 1,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1.027,
+        "heading": 0,
+        "power": 1,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Perfect timing"
+      },
+      "window": 0.09776
+    },
+    {
+      "club": "Driver",
+      "power": 1,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.011704642,
+        "power": 0.986060835,
+        "error": 0.190902642,
+        "releaseMiss": 0,
+        "curve": 0.000351163,
+        "spin": 0.923638943,
+        "lift": 0.984727789,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.09776
+    },
+    {
+      "club": "Driver",
+      "power": 1,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.094708694,
+        "power": 0.895322768,
+        "error": 0.900248271,
+        "releaseMiss": 0,
+        "curve": 0.003025764,
+        "spin": 0.639900692,
+        "lift": 0.927980138,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.09776
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.15,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.042508027,
+        "power": 0.137022713,
+        "error": 0.777501215,
+        "releaseMiss": 0,
+        "curve": -0.00083019,
+        "spin": 0.688999514,
+        "lift": 0.937799903,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.325839015
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.15,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.325839015
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.15,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.325839015
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.15,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.325839015
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.15,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.050046604,
+        "power": 0.13505926,
+        "error": 0.866500729,
+        "releaseMiss": 0,
+        "curve": 0.00098224,
+        "spin": 0.653399708,
+        "lift": 0.930679942,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.325839015
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.8,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.066049692,
+        "power": 0.728473148,
+        "error": 0.797426524,
+        "releaseMiss": 0,
+        "curve": -0.001291449,
+        "spin": 0.68102939,
+        "lift": 0.936205878,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.259527934
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.8,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.8,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.259527934
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.8,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.8,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.259527934
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.8,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.000597012,
+        "power": 0.799621599,
+        "error": 0.014142419,
+        "releaseMiss": 0,
+        "curve": 0.00001065,
+        "spin": 0.994343032,
+        "lift": 0.998868606,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.259527934
+    },
+    {
+      "club": "7 Iron",
+      "power": 0.8,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.076452051,
+        "power": 0.718883875,
+        "error": 0.878455915,
+        "releaseMiss": 0,
+        "curve": 0.001501415,
+        "spin": 0.648617634,
+        "lift": 0.929723527,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.259527934
+    },
+    {
+      "club": "7 Iron",
+      "power": 1,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.082368095,
+        "power": 0.907118577,
+        "error": 0.821147628,
+        "releaseMiss": 0,
+        "curve": -0.001612664,
+        "spin": 0.671540949,
+        "lift": 0.93430819,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.16131948
+    },
+    {
+      "club": "7 Iron",
+      "power": 1,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 1,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.16131948
+    },
+    {
+      "club": "7 Iron",
+      "power": 1,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 1,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.16131948
+    },
+    {
+      "club": "7 Iron",
+      "power": 1,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.007453488,
+        "power": 0.991576299,
+        "error": 0.129585125,
+        "releaseMiss": 0,
+        "curve": 0.000136201,
+        "spin": 0.94816595,
+        "lift": 0.98963319,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.16131948
+    },
+    {
+      "club": "7 Iron",
+      "power": 1,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.093495832,
+        "power": 0.896464039,
+        "error": 0.892688577,
+        "releaseMiss": 0,
+        "curve": 0.001837465,
+        "spin": 0.642924569,
+        "lift": 0.928584914,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.16131948
+    },
+    {
+      "club": "LW",
+      "power": 0.15,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.042660778,
+        "power": 0.136982122,
+        "error": 0.77937124,
+        "releaseMiss": 0,
+        "curve": -0.000312474,
+        "spin": 0.688251504,
+        "lift": 0.937650301,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.320124901
+    },
+    {
+      "club": "LW",
+      "power": 0.15,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.320124901
+    },
+    {
+      "club": "LW",
+      "power": 0.15,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.320124901
+    },
+    {
+      "club": "LW",
+      "power": 0.15,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.15,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.320124901
+    },
+    {
+      "club": "LW",
+      "power": 0.15,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.050145147,
+        "power": 0.135034104,
+        "error": 0.867622744,
+        "releaseMiss": 0,
+        "curve": 0.000369087,
+        "spin": 0.652950902,
+        "lift": 0.93059018,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.320124901
+    },
+    {
+      "club": "LW",
+      "power": 0.8,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.066314775,
+        "power": 0.728224346,
+        "error": 0.799559359,
+        "releaseMiss": 0,
+        "curve": -0.000486296,
+        "spin": 0.680176256,
+        "lift": 0.936035251,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.251648772
+    },
+    {
+      "club": "LW",
+      "power": 0.8,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.8,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.251648772
+    },
+    {
+      "club": "LW",
+      "power": 0.8,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 0.8,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.251648772
+    },
+    {
+      "club": "LW",
+      "power": 0.8,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.001048386,
+        "power": 0.799226075,
+        "error": 0.024522213,
+        "releaseMiss": 0,
+        "curve": 0.000007031,
+        "spin": 0.990191115,
+        "lift": 0.998038223,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.251648772
+    },
+    {
+      "club": "LW",
+      "power": 0.8,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.076621797,
+        "power": 0.718730225,
+        "error": 0.879735615,
+        "releaseMiss": 0,
+        "curve": 0.000564318,
+        "spin": 0.648105754,
+        "lift": 0.929621151,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.251648772
+    },
+    {
+      "club": "LW",
+      "power": 1,
+      "pos": -0.85,
+      "contact": {
+        "speedScale": 1,
+        "heading": -0.0833282,
+        "power": 0.906185682,
+        "error": 0.827484577,
+        "releaseMiss": 0,
+        "curve": -0.000612012,
+        "spin": 0.669006169,
+        "lift": 0.933801234,
+        "label": "Early · draws left · reduced spin"
+      },
+      "window": 0.130512524
+    },
+    {
+      "club": "LW",
+      "power": 1,
+      "pos": -0.13,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 1,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.130512524
+    },
+    {
+      "club": "LW",
+      "power": 1,
+      "pos": 0,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0,
+        "power": 1,
+        "error": 0,
+        "releaseMiss": 0,
+        "curve": 0,
+        "spin": 1,
+        "lift": 1,
+        "label": "Clean strike"
+      },
+      "window": 0.130512524
+    },
+    {
+      "club": "LW",
+      "power": 1,
+      "pos": 0.27,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.009533459,
+        "power": 0.988881795,
+        "error": 0.16042494,
+        "releaseMiss": 0,
+        "curve": 0.00006568,
+        "spin": 0.935830024,
+        "lift": 0.987166005,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.130512524
+    },
+    {
+      "club": "LW",
+      "power": 1,
+      "pos": 0.91,
+      "contact": {
+        "speedScale": 1,
+        "heading": 0.094104961,
+        "power": 0.895890395,
+        "error": 0.896490746,
+        "releaseMiss": 0,
+        "curve": 0.000693671,
+        "spin": 0.641403702,
+        "lift": 0.92828074,
+        "label": "Late · fades right · reduced spin"
+      },
+      "window": 0.130512524
+    },
+    {
+      "club": "Putter",
+      "power": 0.15,
+      "pos": -0.85,
+      "contact": {
+        "heading": 0,
+        "power": 0.15,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.15,
+      "pos": -0.13,
+      "contact": {
+        "heading": 0,
+        "power": 0.15,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.15,
+      "pos": 0,
+      "contact": {
+        "heading": 0,
+        "power": 0.15,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.15,
+      "pos": 0.27,
+      "contact": {
+        "heading": 0,
+        "power": 0.15,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.15,
+      "pos": 0.91,
+      "contact": {
+        "heading": 0,
+        "power": 0.15,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.8,
+      "pos": -0.85,
+      "contact": {
+        "heading": 0,
+        "power": 0.8,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.8,
+      "pos": -0.13,
+      "contact": {
+        "heading": 0,
+        "power": 0.8,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.8,
+      "pos": 0,
+      "contact": {
+        "heading": 0,
+        "power": 0.8,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.8,
+      "pos": 0.27,
+      "contact": {
+        "heading": 0,
+        "power": 0.8,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 0.8,
+      "pos": 0.91,
+      "contact": {
+        "heading": 0,
+        "power": 0.8,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 1,
+      "pos": -0.85,
+      "contact": {
+        "heading": 0,
+        "power": 1,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 1,
+      "pos": -0.13,
+      "contact": {
+        "heading": 0,
+        "power": 1,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 1,
+      "pos": 0,
+      "contact": {
+        "heading": 0,
+        "power": 1,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 1,
+      "pos": 0.27,
+      "contact": {
+        "heading": 0,
+        "power": 1,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    },
+    {
+      "club": "Putter",
+      "power": 1,
+      "pos": 0.91,
+      "contact": {
+        "heading": 0,
+        "power": 1,
+        "label": "Putt",
+        "error": 0
+      },
+      "window": 1
+    }
+  ],
+  "gusts": [
+    {
+      "windModel": "fixed",
+      "samples": [
+        {
+          "x": -1.232209235,
+          "z": 4.297224286,
+          "mph": 10,
+          "angle": 123,
+          "trend": "steady"
+        },
+        {
+          "x": -1.232209235,
+          "z": 4.297224286,
+          "mph": 10,
+          "angle": 123,
+          "trend": "steady"
+        },
+        {
+          "x": -1.232209235,
+          "z": 4.297224286,
+          "mph": 10,
+          "angle": 123,
+          "trend": "steady"
+        },
+        {
+          "x": -1.232209235,
+          "z": 4.297224286,
+          "mph": 10,
+          "angle": 123,
+          "trend": "steady"
+        },
+        {
+          "x": -1.232209235,
+          "z": 4.297224286,
+          "mph": 10,
+          "angle": 123,
+          "trend": "steady"
+        },
+        {
+          "x": -1.232209235,
+          "z": 4.297224286,
+          "mph": 10,
+          "angle": 123,
+          "trend": "steady"
+        }
+      ]
+    },
+    {
+      "windModel": "clock-v1",
+      "samples": [
+        {
+          "x": -1.124697576,
+          "z": 6.147849173,
+          "mph": 13.980582333,
+          "angle": 117.367143407,
+          "trend": "building"
+        },
+        {
+          "x": -1.056385156,
+          "z": 6.594503236,
+          "mph": 14.939556592,
+          "angle": 116.100990038,
+          "trend": "building"
+        },
+        {
+          "x": -0.403745866,
+          "z": 7.54778853,
+          "mph": 16.908060558,
+          "angle": 110.061944266,
+          "trend": "easing"
+        },
+        {
+          "x": -0.541878686,
+          "z": 2.217081913,
+          "mph": 5.105453511,
+          "angle": 120.734447392,
+          "trend": "easing"
+        },
+        {
+          "x": -1.836106709,
+          "z": 5.795445707,
+          "mph": 13.599115403,
+          "angle": 124.579185593,
+          "trend": "building"
+        },
+        {
+          "x": -0.410014646,
+          "z": 1.937589199,
+          "mph": 4.4302431,
+          "angle": 118.948139913,
+          "trend": "building"
+        }
+      ]
+    },
+    {
+      "windModel": "gust-v2",
+      "samples": [
+        {
+          "x": 0.026112484,
+          "z": 4.146350249,
+          "mph": 9.27530528,
+          "angle": 106.639172946,
+          "trend": "steady"
+        },
+        {
+          "x": 0.027660519,
+          "z": 4.146340211,
+          "mph": 9.27530528,
+          "angle": 106.617781601,
+          "trend": "steady"
+        },
+        {
+          "x": 0.018764573,
+          "z": 6.126230459,
+          "mph": 13.704051533,
+          "angle": 106.824504239,
+          "trend": "building"
+        },
+        {
+          "x": -0.214197947,
+          "z": 6.336872238,
+          "mph": 14.183275204,
+          "angle": 108.935965728,
+          "trend": "steady"
+        },
+        {
+          "x": -3.093199921,
+          "z": 4.626444252,
+          "mph": 12.449082487,
+          "angle": 140.766338923,
+          "trend": "steady"
+        },
+        {
+          "x": -1.875542281,
+          "z": 7.602571575,
+          "mph": 17.516332941,
+          "angle": 120.858065657,
+          "trend": "building"
+        }
+      ]
+    },
+    {
+      "windModel": "gust-v3",
+      "samples": [
+        {
+          "x": -0.119485523,
+          "z": 3.885583117,
+          "mph": 8.695910504,
+          "angle": 108.76134683,
+          "trend": "steady"
+        },
+        {
+          "x": -0.045580424,
+          "z": 3.876465037,
+          "mph": 8.672004744,
+          "angle": 107.673666749,
+          "trend": "building"
+        },
+        {
+          "x": -0.028104391,
+          "z": 5.835181252,
+          "mph": 13.053080109,
+          "angle": 107.275955532,
+          "trend": "easing"
+        },
+        {
+          "x": -0.333232808,
+          "z": 4.631275134,
+          "mph": 10.386650322,
+          "angle": 111.115494294,
+          "trend": "easing"
+        },
+        {
+          "x": -1.540344211,
+          "z": 4.260114347,
+          "mph": 10.133404002,
+          "angle": 126.878644759,
+          "trend": "easing"
+        },
+        {
+          "x": -1.023020488,
+          "z": 4.144770709,
+          "mph": 9.549830569,
+          "angle": 120.864739284,
+          "trend": "steady"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    [
+      0,
+      0,
+      false,
+      {
+        "horizon": [
+          0.688,
+          0.8032,
+          0.8372
+        ],
+        "zenith": [
+          0.5104,
+          0.7144,
+          0.8134
+        ],
+        "haze": [
+          0.73,
+          0.82,
+          0.84
+        ],
+        "hazeDepth": [
+          115,
+          180,
+          0.48
+        ],
+        "daylight": 1,
+        "cloudColor": [
+          0.73,
+          0.82,
+          0.84
+        ],
+        "cloudShape": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "offset": [
+          0.17,
+          0.68
+        ]
+      }
+    ],
+    [
+      0.666666667,
+      0,
+      false,
+      {
+        "horizon": [
+          0.5736,
+          0.6264,
+          0.6692
+        ],
+        "zenith": [
+          0.4224,
+          0.5076,
+          0.5782
+        ],
+        "haze": [
+          0.61,
+          0.66,
+          0.7
+        ],
+        "hazeDepth": [
+          115,
+          180,
+          0.48
+        ],
+        "daylight": 0.86,
+        "cloudColor": [
+          0.49,
+          0.53,
+          0.58
+        ],
+        "cloudShape": [
+          0,
+          0.25,
+          0.8,
+          0.17
+        ],
+        "offset": [
+          0.17,
+          0.68
+        ]
+      }
+    ],
+    [
+      0,
+      1,
+      true,
+      {
+        "horizon": [
+          0.6512,
+          0.802,
+          0.8816
+        ],
+        "zenith": [
+          0.44,
+          0.6862,
+          0.8428
+        ],
+        "haze": [
+          0.71,
+          0.83,
+          0.89
+        ],
+        "hazeDepth": [
+          115,
+          180,
+          0.48
+        ],
+        "daylight": 1.03,
+        "cloudColor": [
+          0.71,
+          0.83,
+          0.89
+        ],
+        "cloudShape": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "offset": [
+          0.17,
+          0.68
+        ]
+      }
+    ],
+    [
+      0,
+      0,
+      false,
+      {
+        "horizon": [
+          0.7504,
+          0.7732,
+          0.796
+        ],
+        "zenith": [
+          0.616,
+          0.6862,
+          0.7448
+        ],
+        "haze": [
+          0.77,
+          0.79,
+          0.81
+        ],
+        "hazeDepth": [
+          115,
+          180,
+          0.48
+        ],
+        "daylight": 0.94,
+        "cloudColor": [
+          0.76,
+          0.78,
+          0.81
+        ],
+        "cloudShape": [
+          0,
+          0.25,
+          0.73,
+          0.14
+        ],
+        "offset": [
+          0.17,
+          0.68
+        ]
+      }
+    ]
+  ],
+  "greens": [
+    [
+      9,
+      "Stimp 9 · Slow",
+      2.939277977
+    ],
+    [
+      10,
+      "Stimp 10 · Slow",
+      3.265864419
+    ],
+    [
+      11,
+      "Stimp 11 · Medium",
+      3.59245086
+    ],
+    [
+      12,
+      "Stimp 12 · Medium",
+      3.919037302
+    ],
+    [
+      13,
+      "Stimp 13 · Fast",
+      4.245623744
+    ],
+    [
+      14,
+      "Stimp 14 · Fast",
+      4.572210186
+    ]
+  ],
+  "chip": [
+    [
+      "chip-roll",
+      {
+        "power": 0.6,
+        "heading": 0,
+        "error": 0,
+        "profile": {
+          "label": "Chip & Roll",
+          "launchScale": 0.47,
+          "speedScale": 0.62,
+          "spinScale": 0.35,
+          "rollScale": 1.35,
+          "fringeRelease": 0.59,
+          "greenRollCap": 5.6,
+          "window": 1,
+          "perfect": 0.44,
+          "rate": 1
+        },
+        "spin": 1,
+        "speedScale": 1,
+        "label": "Perfect chip"
+      }
+    ],
+    [
+      "chip-sit",
+      {
+        "power": 0.598457354,
+        "heading": 0,
+        "error": 0,
+        "profile": {
+          "label": "Chip & Sit",
+          "launchScale": 1.127094684,
+          "speedScale": 0.635,
+          "spinScale": 0.72,
+          "rollScale": 0.88,
+          "greenDamping": 0.841371241,
+          "window": 0.7,
+          "perfect": 0.41,
+          "rate": 1.17
+        },
+        "spin": 0.993715147,
+        "speedScale": 1,
+        "label": "Clean strike"
+      }
+    ],
+    [
+      "chip-spin",
+      {
+        "power": 0.6,
+        "heading": 0,
+        "error": 0,
+        "profile": {
+          "label": "Chip & Spin",
+          "launchScale": 0.83,
+          "speedScale": 0.64,
+          "spinScale": 1.62,
+          "rollScale": 1,
+          "spinChip": true,
+          "window": 0.48,
+          "perfect": 0.38,
+          "rate": 1.32,
+          "rollbackControl": 0.420800389
+        },
+        "spin": 0.91138246,
+        "speedScale": 1,
+        "label": "Clean strike"
+      }
+    ]
+  ],
+  "geometry": [
+    true,
+    false,
+    [
+      {
+        "x": 0,
+        "z": 0
+      },
+      {
+        "x": 2.051464345,
+        "z": 0.053003404
+      },
+      {
+        "x": 2.101498253,
+        "z": 1.892643487
+      },
+      {
+        "x": 0.073880419,
+        "z": 2
+      },
+      {
+        "x": 0,
+        "z": 0
+      }
+    ],
+    true
+  ],
+  "terrainData": {
+    "samples": [
+      0.140000005,
+      0.839999998
+    ],
+    "visible": true
+  },
+  "render": [
+    0,
+    0,
+    true,
+    false,
+    128
+  ],
+  "controls": [
+    0.761904762,
+    0.7,
+    0.08975,
+    0.259259259
+  ],
+  "lies": [
+    {
+      "window": 1,
+      "miss": 1,
+      "speed": 1,
+      "launch": 0,
+      "lift": 1,
+      "note": ""
+    },
+    {
+      "window": 0.35,
+      "miss": 1.55,
+      "speed": 0.88,
+      "launch": -4,
+      "lift": 0.92,
+      "note": "Driver off the deck · Difficult contact"
+    },
+    {
+      "window": 0.35,
+      "miss": 1.55,
+      "speed": 0.88,
+      "launch": -4,
+      "lift": 0.92,
+      "note": "Driver off the deck · Difficult contact"
+    },
+    {
+      "window": 0.5,
+      "miss": 1.3,
+      "speed": 0.97,
+      "launch": -2,
+      "lift": 0.92,
+      "note": "Driver off the deck · Difficult contact"
+    },
+    {
+      "window": 0.5,
+      "miss": 1.3,
+      "speed": 0.97,
+      "launch": -2,
+      "lift": 0.92,
+      "note": "Driver off the deck · Difficult contact"
+    },
+    {
+      "window": 0.5,
+      "miss": 1.3,
+      "speed": 0.97,
+      "launch": -2,
+      "lift": 0.92,
+      "note": "Driver off the deck · Difficult contact"
+    }
+  ],
+  "scoring": [
+    {
+      "ace": true,
+      "eagle": true,
+      "albatross": false,
+      "card": "ace"
+    },
+    {
+      "ace": false,
+      "eagle": true,
+      "albatross": false,
+      "card": "eagle"
+    },
+    {
+      "ace": false,
+      "eagle": false,
+      "albatross": true,
+      "card": "albatross"
+    },
+    {
+      "ace": false,
+      "eagle": true,
+      "albatross": false,
+      "card": "eagle"
+    }
+  ],
+  "clubs": {
+    "3 Iron": {
+      "grassRelease": 0.81,
+      "carry": 184,
+      "loft": 14,
+      "apex": 70,
+      "roll": 1.1,
+      "lift": 0.0018,
+      "launch": 21.675292969,
+      "speed": 51.231872559
+    },
+    "4 Iron": {
+      "grassRelease": 0.83,
+      "carry": 174,
+      "loft": 15,
+      "apex": 71,
+      "roll": 1.08,
+      "lift": 0.0018,
+      "launch": 23.491699219,
+      "speed": 48.702575684
+    },
+    "5 Iron": {
+      "grassRelease": 0.88,
+      "carry": 161,
+      "loft": 16.5,
+      "apex": 73,
+      "roll": 1.05,
+      "lift": 0.0018,
+      "launch": 26.366699219,
+      "speed": 45.340148926
+    },
+    "6 Iron": {
+      "grassRelease": 0.92,
+      "carry": 153,
+      "loft": 18,
+      "apex": 75,
+      "roll": 1.02,
+      "lift": 0.0018,
+      "launch": 28.489746094,
+      "speed": 43.35345459
+    },
+    "7 Iron": {
+      "grassRelease": 0.96,
+      "carry": 145,
+      "loft": 19.5,
+      "apex": 76,
+      "roll": 1,
+      "lift": 0.0018,
+      "launch": 30.451660156,
+      "speed": 41.48638916
+    },
+    "8 Iron": {
+      "carry": 135,
+      "loft": 22.5,
+      "apex": 76,
+      "roll": 0.92,
+      "lift": 0.0018,
+      "launch": 32.667480469,
+      "speed": 39.333068848
+    },
+    "9 Iron": {
+      "carry": 124,
+      "loft": 25.5,
+      "apex": 74,
+      "roll": 0.84,
+      "lift": 0.0018,
+      "launch": 34.604003906,
+      "speed": 37.137023926
+    },
+    "PW": {
+      "carry": 110,
+      "loft": 29,
+      "apex": 73,
+      "roll": 0.72,
+      "lift": 0.0018,
+      "launch": 37.996582031,
+      "speed": 34.351379395
+    },
+    "GW": {
+      "carry": 94,
+      "loft": 33,
+      "apex": 67,
+      "roll": 0.68,
+      "lift": 0.0018,
+      "launch": 40.557128906,
+      "speed": 31.270935059
+    },
+    "SW": {
+      "carry": 77,
+      "loft": 36,
+      "apex": 60,
+      "roll": 0.6,
+      "lift": 0.0018,
+      "launch": 43.653808594,
+      "speed": 27.95123291
+    },
+    "LW": {
+      "carry": 64,
+      "loft": 41,
+      "apex": 56,
+      "roll": 0.56,
+      "lift": 0.0018,
+      "launch": 47.418457031,
+      "speed": 25.383483887
+    },
+    "Putter": {
+      "speed": 5,
+      "loft": 0,
+      "minimum": 0.16,
+      "roll": 1
+    },
+    "Driver": {
+      "carry": 230,
+      "loft": 10,
+      "apex": 85,
+      "roll": 0.72,
+      "lift": 0.0018,
+      "launch": 19.458496094,
+      "speed": 60.045959473
+    },
+    "3 Wood": {
+      "carry": 210,
+      "loft": 12,
+      "apex": 80,
+      "roll": 0.77,
+      "lift": 0.0018,
+      "launch": 20.803222656,
+      "speed": 55.957214355
+    },
+    "4 Hybrid": {
+      "carry": 190,
+      "loft": 15,
+      "apex": 78,
+      "roll": 0.8,
+      "lift": 0.0018,
+      "launch": 23.072753906,
+      "speed": 51.518127441
+    }
+  }
+}

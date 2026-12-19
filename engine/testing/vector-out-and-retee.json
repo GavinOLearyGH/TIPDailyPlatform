@@ -1,0 +1,175 @@
+{
+  "name": "out-and-retee",
+  "trace": [
+    {
+      "accepted": true,
+      "steps": 34,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.242071455,
+            "z": 0,
+            "y": 0.106809873,
+            "vx": 58.097149285,
+            "vy": 20.510369516,
+            "vz": 0,
+            "mode": "air",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.004166667,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.0018,
+            "spin": 0.62,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        }
+      ],
+      "state": {
+        "teed": true,
+        "ball": {
+          "x": 0,
+          "z": 0,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 0,
+          "cupCooldown": 0
+        },
+        "strokes": 2,
+        "penalties": 1,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 8.120886451,
+              "z": 0
+            },
+            "outcome": "out",
+            "metrics": {
+              "club": "Driver",
+              "power": 1,
+              "wind": null,
+              "contact": "Perfect timing",
+              "startingLie": "fairway",
+              "startingLieLabel": null,
+              "carry": 8.120886451,
+              "bounceRoll": 0,
+              "total": 8.120886451,
+              "netDistance": 8.120886451,
+              "firstContact": null
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    },
+    {
+      "accepted": true,
+      "steps": 38,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.217285886,
+            "z": 0.010873357,
+            "y": 0.098124988,
+            "vx": 52.148612588,
+            "vy": 18.425997122,
+            "vz": 2.609605663,
+            "mode": "air",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.004166667,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.001719,
+            "spin": 0.592435647,
+            "roll": 0.72,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        }
+      ],
+      "state": {
+        "teed": true,
+        "ball": {
+          "x": 0,
+          "z": 0,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 0,
+          "cupCooldown": 0
+        },
+        "strokes": 4,
+        "penalties": 2,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 8.120886451,
+              "z": 0
+            },
+            "outcome": "out",
+            "metrics": {
+              "club": "Driver",
+              "power": 1,
+              "wind": null,
+              "contact": "Perfect timing",
+              "startingLie": "fairway",
+              "startingLieLabel": null,
+              "carry": 8.120886451,
+              "bounceRoll": 0,
+              "total": 8.120886451,
+              "netDistance": 8.120886451,
+              "firstContact": null
+            }
+          },
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 8.146220583,
+              "z": 0.407650795
+            },
+            "outcome": "out",
+            "metrics": {
+              "club": "Driver",
+              "power": 0.9,
+              "wind": null,
+              "contact": "Clean strike",
+              "startingLie": "fairway",
+              "startingLieLabel": null,
+              "carry": 8.156413977,
+              "bounceRoll": 0,
+              "total": 8.156413977,
+              "netDistance": 8.156413977,
+              "firstContact": null
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    }
+  ]
+}

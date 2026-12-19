@@ -1,0 +1,173 @@
+{
+  "name": "putt-slope",
+  "trace": [
+    {
+      "accepted": true,
+      "steps": 1079,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.013195887,
+            "z": 0.001056818,
+            "y": 0.021516805,
+            "vx": 2.778081393,
+            "vy": 0,
+            "vz": 0.222488025,
+            "mode": "roll",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.00475,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 60,
+          "ball": {
+            "x": 0.770171934,
+            "z": 0.059744698,
+            "y": 0.031070021,
+            "vx": 2.626625647,
+            "vy": 0,
+            "vz": 0.196879964,
+            "mode": "roll",
+            "wall": false,
+            "time": 0.25,
+            "cupCooldown": -0.285,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 240,
+          "ball": {
+            "x": 2.817204821,
+            "z": 0.195878578,
+            "y": 0.056723486,
+            "vx": 2.164246891,
+            "vy": 0,
+            "vz": 0.123140716,
+            "mode": "roll",
+            "wall": false,
+            "time": 1,
+            "cupCooldown": -1.14,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 480,
+          "ball": {
+            "x": 4.931254696,
+            "z": 0.285702595,
+            "y": 0.082810677,
+            "vx": 1.547068212,
+            "vy": 0,
+            "vz": 0.037617365,
+            "mode": "roll",
+            "wall": false,
+            "time": 2,
+            "cupCooldown": -2.28,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        },
+        {
+          "step": 960,
+          "ball": {
+            "x": 7.048108331,
+            "z": 0.24030318,
+            "y": 0.107849725,
+            "vx": 0.313785942,
+            "vy": 0,
+            "vz": -0.049000647,
+            "mode": "roll",
+            "wall": false,
+            "time": 4,
+            "cupCooldown": -4.56,
+            "putted": true,
+            "shortShot": null,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        }
+      ],
+      "state": {
+        "teed": false,
+        "ball": {
+          "x": 7.139971952,
+          "z": 0.219504657,
+          "y": 0.108785701,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 4.495833333,
+          "cupCooldown": -5.1205,
+          "putted": true,
+          "shortShot": null,
+          "lift": 0,
+          "spin": 0,
+          "roll": 1,
+          "grassRelease": 1,
+          "curve": 0
+        },
+        "strokes": 1,
+        "penalties": 0,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 7.139971952,
+              "z": 0.219504657
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "Putter",
+              "power": 0.58,
+              "wind": null,
+              "contact": "Putt",
+              "startingLie": "green",
+              "startingLieLabel": null,
+              "carry": 0,
+              "bounceRoll": 7.153606471,
+              "total": 7.153606471,
+              "netDistance": 7.143345279,
+              "firstContact": null
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    }
+  ]
+}

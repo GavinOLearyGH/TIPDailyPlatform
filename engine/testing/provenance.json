@@ -1,0 +1,153 @@
+{
+  "referenceRepository": "GavinOLearyGH/TIPOS_V3.0",
+  "referenceCommit": "b19a34243c050cda1acfbd1901477c6a7e0c462e",
+  "referenceBuild": "0.3.0-8fab16d21f",
+  "extracted": [
+    {
+      "path": "core/club-lie.mjs",
+      "referenceGitBlobSha": "ee4393187d8e7b2890204fa40fbae29b703e75c6",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/controls.mjs",
+      "referenceGitBlobSha": "d52bd19e3c4ae4400717d6158d213be859b8aef5",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/course.mjs",
+      "referenceGitBlobSha": "34204e261ce2154ca8477bb84f6d7bbd7c4d4187",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/daily-weather.mjs",
+      "referenceGitBlobSha": "a87ad7dcdc45afdfdf4a10003555ba06fc38dcdf",
+      "status": "adapted",
+      "reason": "Removed external feed and mutable request cache, retaining pure weather calculations and validation."
+    },
+    {
+      "path": "core/execution.mjs",
+      "referenceGitBlobSha": "3c3eda8756895a153dd53775f043e9ee8cc3033e",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/geometry.mjs",
+      "referenceGitBlobSha": "77e961e1cebd5ab99fa65f2cbfe9d8c727947d02",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/physics.mjs",
+      "referenceGitBlobSha": "9ce8d690a2673ce10d4dbd777310d2585d3e65b6",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/renderer.mjs",
+      "referenceGitBlobSha": "28ddfe838904c6f19c20959afbed6886c71f4b66",
+      "status": "adapted",
+      "reason": "Removed legacy brand version query; neutral configurable flag color."
+    },
+    {
+      "path": "core/round.mjs",
+      "referenceGitBlobSha": "c58bebe9e8a8f39e87ce517e04a2d84dcaf62302",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/scoring-highlights.mjs",
+      "referenceGitBlobSha": "3a84eade160c384e583a5ea4a5e8c5c8d2422251",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/short-game.mjs",
+      "referenceGitBlobSha": "8e4341c7d38834f60045ee25b6e1d8b080b5017a",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/shot-hud.mjs",
+      "referenceGitBlobSha": "3e26f7820735e069a1e5f56ef4a942cc1f46bb0e",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/sky.mjs",
+      "referenceGitBlobSha": "3ab7f36daf9ee06ae361d95f4892841e0a2eb12b",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/terrain-tiles.mjs",
+      "referenceGitBlobSha": "3fa0612145b375d8754e3a05020d9cca5d55383e",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/view-controls.mjs",
+      "referenceGitBlobSha": "6b2128e977ce87754171fde3813040be278d7b1f",
+      "status": "byte-identical",
+      "reason": "Exact verified reference bytes"
+    },
+    {
+      "path": "core/visuals.mjs",
+      "referenceGitBlobSha": "83ca4438abffcc5f4a2538fdfa44bf45efe845ad",
+      "status": "adapted",
+      "reason": "Removed club/event flag graphics; retained neutral pennant, pole, ball, putting and cue math."
+    },
+    {
+      "path": "core/wind-setup.mjs",
+      "referenceGitBlobSha": "d0399f7435d492865897458722765aa1d6e7c954",
+      "status": "adapted",
+      "reason": "Clarified frame comment only."
+    },
+    {
+      "path": "core/wind.mjs",
+      "referenceGitBlobSha": "4d8b47dcd0292f5e76e6b47597afc1f5bdf13f8f",
+      "status": "adapted",
+      "reason": "Clarified frame comment only."
+    }
+  ],
+  "excluded": [
+    "core/build-info.mjs",
+    "core/challenge-share.mjs",
+    "core/club-theme.mjs",
+    "core/competition.mjs",
+    "core/daily-client.mjs",
+    "core/display-name.mjs",
+    "core/navigation.mjs",
+    "core/play-device.mjs",
+    "core/practice-pin.mjs",
+    "core/series.mjs",
+    "core/updates.mjs"
+  ],
+  "vectorSha256": {
+    "vector-blocked-overdrive.json": "19731c3146b05a5111ca9254da53cb7c3a4a7dee484173487415588092582d1c",
+    "vector-chip-roll.json": "1971a41e3e279285c240a687bf73536e1decb7ae91b6efa414ca3c7e1241a2e9",
+    "vector-chip-sit.json": "d209888eeae000a053c4b22a19f0bf73327eef0bac6443da3a4e10a773868d94",
+    "vector-chip-spin.json": "45fbb2b69582977fd50b66f690baa2eeec88620989d7a752a3f42bf6e1a74c47",
+    "vector-driver-miss.json": "6c0e285bdd3a7f1de212f6e772e6412557b5adee153f673e70752efe64ee44a1",
+    "vector-driver-overdrive.json": "6975146845d53966d95c35a58ceea397b80808c92e1b9f2b195bde25cf191e74",
+    "vector-driver-perfect.json": "1b5781269ce6514549479f983a72498765b0d7b8df3ff6cbdc6da5f8b1614df0",
+    "vector-iron-firm.json": "01bcc5cd013e6889ab41312bd21e3eed6c12e3596acb19363b207c7fa3de6f0b",
+    "vector-iron-gust.json": "786499385a31e2637558effd28b83ff157e7ac3d0f03002a049a1360c0be925b",
+    "vector-iron-wet.json": "2e391c72114fbd94afb4f8763848d20bf08dfdbb5eaddbe65c478f4ed106188e",
+    "vector-legacy-chip.json": "81ca0544e503c709e9e5b104b86521b30d22f30bde4d46637cd91993bbdd8a6e",
+    "vector-out-and-retee.json": "c0af86eb8e19f27d04535c76e3afb7b402e8c7d43fcb68b40afd5e1f9b515ea4",
+    "vector-overdrive-off-tee.json": "a8d515a175d620c43183d4580498dadda852423fe49e69af46611b1893308171",
+    "vector-putt-fast.json": "fa864d438f75e9170d7fe2e36677cf4ca2e6a858ae998bfb114ea54e1d51c154",
+    "vector-putt-slope.json": "143791b255ea1cdc03cdb6215f78df720884bdeaf57022374b7296c7e3a816a1",
+    "vector-putt-slow.json": "fcc063575027567fe97e2241ac6d6cb4daf5ae113b2f51de39404e7a60227a8f",
+    "vector-rough-second-shot.json": "8270b442ab74656e47b430af96b34c5e3fd1185b25d7caa89407aab87bd15a05",
+    "vector-sand-second-shot.json": "e7d4b6f737e380caf8041607e84c155c536b6cec9f04f39168f5825d58d361e6",
+    "vector-texas-wedge.json": "93037310bb808e1e158cbc04889c3cda78545b0456eb5323e502272c472fc69b",
+    "vector-water-relief.json": "3f5c69dffd394a0e0fba65cedeb250e72409d073531041f680df490bc0b06fdf",
+    "reference-vectors.json": "8779a1864d8f6ddc542ebd0f6c66df41af2edcd8dbe976906929bf5c0ec6cf16",
+    "vector-suite.mjs": "a3fd49461f9b7d28c31f0026f1f49e1576c76e17ee26bdf7f98c34546e25c8e3"
+  },
+  "vectorMethod": "Captured by running verified read-only original modules from separate scratch directory before comparison; rounded to 1e-9, independent neutral flat/slope/terrain test surfaces; no real course geometry."
+}

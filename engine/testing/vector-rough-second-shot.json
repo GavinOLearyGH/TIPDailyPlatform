@@ -1,0 +1,277 @@
+{
+  "name": "rough-second-shot",
+  "trace": [
+    {
+      "accepted": true,
+      "steps": 38,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.002440795,
+            "z": 0,
+            "y": 0.02135,
+            "vx": 0.513851546,
+            "vy": 0,
+            "vz": 0,
+            "mode": "roll",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.00475,
+            "putted": true,
+            "shortShot": null,
+            "texasWedge": true,
+            "texasWedgeTravel": 0.002440795,
+            "lift": 0,
+            "spin": 0,
+            "roll": 1,
+            "grassRelease": 1,
+            "curve": 0
+          }
+        }
+      ],
+      "state": {
+        "teed": false,
+        "ball": {
+          "x": 0.048234859,
+          "z": 0,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 0.158333333,
+          "cupCooldown": -0.17575,
+          "putted": true,
+          "shortShot": null,
+          "texasWedge": true,
+          "texasWedgeTravel": 0.048234859,
+          "lift": 0,
+          "spin": 0,
+          "roll": 1,
+          "grassRelease": 1,
+          "curve": 0
+        },
+        "strokes": 1,
+        "penalties": 0,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 0.048234859,
+              "z": 0
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "Putter",
+              "power": 0.1,
+              "shotType": "Texas Wedge",
+              "wind": null,
+              "contact": "Putt",
+              "startingLie": "rough",
+              "startingLieLabel": null,
+              "carry": 0,
+              "bounceRoll": 0.048234859,
+              "total": 0.048234859,
+              "netDistance": 0.048234859,
+              "firstContact": null
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    },
+    {
+      "accepted": true,
+      "steps": 784,
+      "checkpoints": [
+        {
+          "step": 1,
+          "ball": {
+            "x": 0.169915122,
+            "z": 0.003869706,
+            "y": 0.067454264,
+            "vx": 29.203262957,
+            "vy": 11.065023254,
+            "vz": 0.928729485,
+            "mode": "air",
+            "wall": false,
+            "time": 0.004166667,
+            "cupCooldown": -0.004166667,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.001442308,
+            "spin": 0.25238451,
+            "roll": 0.77,
+            "grassRelease": 1,
+            "curve": 0.000353949
+          }
+        },
+        {
+          "step": 60,
+          "ball": {
+            "x": 7.261109754,
+            "z": 0.238450141,
+            "y": 2.492220015,
+            "vx": 28.507745033,
+            "vy": 8.710693143,
+            "vz": 0.978280023,
+            "mode": "air",
+            "wall": false,
+            "time": 0.25,
+            "cupCooldown": -0.25,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.001442308,
+            "spin": 0.25238451,
+            "roll": 0.77,
+            "grassRelease": 1,
+            "curve": 0.000353949
+          }
+        },
+        {
+          "step": 240,
+          "ball": {
+            "x": 27.916565453,
+            "z": 1.02334848,
+            "y": 6.400879064,
+            "vx": 26.6390814,
+            "vy": 1.8164881,
+            "vz": 1.109334983,
+            "mode": "air",
+            "wall": false,
+            "time": 1,
+            "cupCooldown": -0.308333333,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.001442308,
+            "spin": 0.25238451,
+            "roll": 0.77,
+            "grassRelease": 1,
+            "curve": 0.000353949
+          }
+        },
+        {
+          "step": 480,
+          "ball": {
+            "x": 53.465876863,
+            "z": 2.203655035,
+            "y": 3.823860745,
+            "vx": 24.514596763,
+            "vy": -6.842262347,
+            "vz": 1.243265801,
+            "mode": "air",
+            "wall": false,
+            "time": 2,
+            "cupCooldown": -0.308333333,
+            "putted": false,
+            "shortShot": null,
+            "lift": 0.001442308,
+            "spin": 0.25238451,
+            "roll": 0.77,
+            "grassRelease": 1,
+            "curve": 0.000353949
+          }
+        }
+      ],
+      "state": {
+        "teed": false,
+        "ball": {
+          "x": 65.732913433,
+          "z": 2.852644667,
+          "y": 0.02135,
+          "vx": 0,
+          "vy": 0,
+          "vz": 0,
+          "mode": "rest",
+          "wall": false,
+          "time": 3.266666667,
+          "cupCooldown": -1.4625,
+          "putted": false,
+          "shortShot": null,
+          "lift": 0.001442308,
+          "spin": 0.090858424,
+          "roll": 0.77,
+          "grassRelease": 1,
+          "curve": 0.000353949,
+          "firstContact": {
+            "x": 64.096923395,
+            "y": 0,
+            "z": 2.763084174,
+            "vx": 23.6372448,
+            "vy": -10.490904767,
+            "vz": 1.288083585
+          },
+          "firstLie": "rough"
+        },
+        "strokes": 2,
+        "penalties": 0,
+        "history": [
+          {
+            "from": {
+              "x": 0,
+              "z": 0
+            },
+            "to": {
+              "x": 0.048234859,
+              "z": 0
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "Putter",
+              "power": 0.1,
+              "shotType": "Texas Wedge",
+              "wind": null,
+              "contact": "Putt",
+              "startingLie": "rough",
+              "startingLieLabel": null,
+              "carry": 0,
+              "bounceRoll": 0.048234859,
+              "total": 0.048234859,
+              "netDistance": 0.048234859,
+              "firstContact": null
+            }
+          },
+          {
+            "from": {
+              "x": 0.048234859,
+              "z": 0
+            },
+            "to": {
+              "x": 65.732913433,
+              "z": 2.852644667
+            },
+            "outcome": "rest",
+            "metrics": {
+              "club": "3 Wood",
+              "power": 0.6,
+              "wind": null,
+              "contact": "Late · fades right · reduced spin · 3 Wood · Difficult contact from this lie",
+              "startingLie": "rough",
+              "startingLieLabel": null,
+              "carry": 64.109635998,
+              "bounceRoll": 1.638439661,
+              "total": 65.748075659,
+              "netDistance": 65.746593684,
+              "firstContact": {
+                "x": 64.096923395,
+                "y": 0,
+                "z": 2.763084174,
+                "vx": 23.6372448,
+                "vy": -10.490904767,
+                "vz": 1.288083585
+              }
+            }
+          }
+        ],
+        "complete": false,
+        "windTick": 0
+      }
+    }
+  ]
+}

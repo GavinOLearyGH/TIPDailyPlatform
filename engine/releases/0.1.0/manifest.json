@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0",
+  "buildId": "tipdaily-engine-0.1.0",
+  "format": "tipdaily-engine-source-inventory-v1",
+  "files": {
+    "core/club-lie.mjs": "6190cf9e003e383fad2dc853c156f8e5c8d77f40e1ec2e66f17ef477315814bd",
+    "core/controls.mjs": "906657be9146fcb8579102a9b5ab214b916a103cc56e6e0259b22cf65d663971",
+    "core/course.mjs": "dbd147c0011cb081b1bbab7a58b8c15e17c15a7c29aa6668c842529a2cf3e6b0",
+    "core/daily-weather.mjs": "d3f554c633d484440bd36a3e8e701583e6b0a79a5ccbd3310ef121a666876d2b",
+    "core/execution.mjs": "e3fb95eb968c81c5a0d40c72e2d9094f9ce955f9e2b5c23f3151881d0d96cb16",
+    "core/geometry.mjs": "d48a1dead93166ddc0d457b8f1dcfda1d95565d27fcc7bfc8284dc6178bcf71b",
+    "core/physics.mjs": "8614e805ef3cca62e2317931d3670fa7b2cefa48bb42e4f32d3c65749afd003f",
+    "core/renderer.mjs": "e5e8fbfafefa9899adbe6a0be0aa67d5a3e93b3b9c1be2a721c686f1ea648f72",
+    "core/round.mjs": "7e7cd70844bb4dfd222f280aa9812857a7123fe4d7a243fcde8c7c18d28ec6b2",
+    "core/scoring-highlights.mjs": "56f70ea591acef9acdf27b3ee1798f980d83dfeb72abf75687743889f823bca6",
+    "core/short-game.mjs": "16a8b86cbcca5e2ed3c91cd23531f06c5af7fe6b6ab281c15901b288e8621bb5",
+    "core/shot-hud.mjs": "d7a8a923e3954b9965a9a568a4b412bded508e9f717656db49f51bd1e8b8a458",
+    "core/sky.mjs": "d8732cf5449c8d1749a2b0ef9f7b586ffa522370c24d16abce0bfd17fd161c59",
+    "core/terrain-tiles.mjs": "c7abb4a90c3c0db6e7741271fb519f42d60f6d9fa558697f20feec5de3558daa",
+    "core/view-controls.mjs": "9ff6faf45bde6a2ab7a9c54ac3736c311b354242fc5474d22473e811cf44c401",
+    "core/visuals.mjs": "f13622a4db6f588a13d702172966849c53de9511de6ec25c114f00108313ad4e",
+    "core/wind-setup.mjs": "9a294be01123dcccdeda6910d627df1792de59caae9b241aab5db65ae5c34899",
+    "core/wind.mjs": "6f6bf60b1f7295f1cd3ae085e70ae0abd033a5f1821deb0649a497fb1723faf1",
+    "index.mjs": "6a05c36fb9936dddbf0a53998accbd75f23de5f8101aa9c9a05b0a72b98820d2",
+    "session.mjs": "68ab13f78fd7c6aeb7666c66420ebb284cdcc6feb2b68e95ea0a205b2e39d130"
+  },
+  "artifactSha256": "42c8193caeda8adcbf1e687766d36d6884637f5e707ae0a6df5f1e22a91835d5"
+}
