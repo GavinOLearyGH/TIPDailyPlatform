@@ -1,5 +1,0 @@
-# Shared engine boundary
-
-This phase pins a **read-only reference**, not a runtime engine. See baseline.json for verified release source tree and core module blob identities. No legacy course geometry, competition databases, live APIs or gameplay source has been copied into this project.
-
-V0.2: obtain the exact dependency closure of audited pure simulation modules from the pinned release; verify every blob; keep immutable original fixtures for regression. Round, physics, execution, club-lie, short-game, wind and geometry are extraction candidates; inspect all transitive imports. Competition, daily-client, daily-weather, series and connected-view include course/date/provider or network assumptions and must not be blindly vendored as runnable platform code. Separate pure calculations from scheduling, connected-world renderer and persistence through reviewed interfaces. Preserve calibration and mechanics, capture deterministic shot/score/replay vectors before and after adaptation. A passing foundation build is not proof of engine parity.

@@ -1,0 +1,31 @@
+{
+  "displayVersion": "V0.1A",
+  "engineReference": {
+    "repository": "GavinOLearyGH/TIPOS_V3.0",
+    "commit": "b19a34243c050cda1acfbd1901477c6a7e0c462e",
+    "build": "0.3.0-8fab16d21f",
+    "runtimeIntegrated": false
+  },
+  "tipCoreVersion": "0.1.7",
+  "pinnedCoreCommit": "a9bf9f079b0ac10750f649145c5f4a84d80c99d4",
+  "sha256": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "404.html": "53b6d5f8785714f2cd0ce48a5017a4f76557b6084fd18c81d03af4aefbaa81f7",
+    "app/main.mjs": "9a841350d15edb6532a15b16a573cb29684313f5f31be14abf03e90284036eab",
+    "app/preview.css": "e39813962ab7591b75de80a1ef490d0a83974b49dce04af0e047fd9468006ac9",
+    "app/release.generated.mjs": "f1bbdd5eefc9faa2f7670536e158d774a8551382f36fa79698f92bda2dfbf452",
+    "index.html": "4bafc0eba536faf737876882fca19ed8feb8b16aaaed80b40bf4f1056efa554a",
+    "release.json": "e68f39b4c0136070fab27cf39213e39581f4de7ac808bf2698aba001f7d1b295",
+    "vendor/tipcore/assets/identity/apple-touch-icon.png": "40bfb30f3794e0fe8fca7046b4994733fb22447b8396be6ed1ca4916dd0bf1bc",
+    "vendor/tipcore/assets/identity/favicon-32.png": "555a65fb961f5649ba11d61413bdfb350cba9089ac69ed501063a2380ae3b30b",
+    "vendor/tipcore/assets/identity/favicon.ico": "18aef2656c7efc22875b2d805b4e230921a3bba50f573c60ae354bdf6c9d5df7",
+    "vendor/tipcore/components/app-header/tip-shell-v1.1.css": "26cd2fe98722a7c3c1018743017346c052a2fe1326d81e5bcdae9bea9f5a7202",
+    "vendor/tipcore/components/product-menu/menu.css": "e21c450f2f0c9aecf4e0d2baacff702d584511966f5ae513bba149651881356a",
+    "vendor/tipcore/components/product-menu/product-menu.mjs": "6edca774be3a578cb887ce420fb0c74e932ca40f489d5fb39453bd348e64883a",
+    "vendor/tipcore/design/focus.css": "6fb2bdeee39211446498d0c06cdbbee1d884b64306acf4c95072832f5952c608",
+    "vendor/tipcore/design/reference-components.css": "c861c5c7f4f3a89654b6de1b834e59b7aa81bdc82d274a3345c70216899d9d23",
+    "vendor/tipcore/design/tokens.css": "7c551253f3a787c0f7f58a0c34be8371585a3cd640d4559fdec3a7d93c3883b9",
+    "vendor/tipcore/registry/products.generated.mjs": "72be2eb50deb361cb65856c503748e0709dea0e5b70c97e1b7dcba862bd3dfe4",
+    "vendor/tipcore/registry/registry.mjs": "3e235adfd139a4a907d15e5f880b6c646138a5dd20003a71e12f4c205984ef7d"
+  }
+}
