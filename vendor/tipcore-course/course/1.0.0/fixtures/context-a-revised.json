@@ -1,0 +1,141 @@
+{
+  "context": {
+    "accessPolicyAtStart": {
+      "id": "fixture-public",
+      "version": "1.0.0"
+    },
+    "clock": {
+      "challengeDate": "2027-03-14",
+      "closesAt": "2027-03-15T04:00:00.000Z",
+      "opensAt": "2027-03-14T05:00:00.000Z",
+      "timeZone": "America/New_York"
+    },
+    "competition": {
+      "competitionId": "2073a7c2dd749d2c87e1c3eaaace9a2013b6d531a6e7797530041cb1ce46e7e9",
+      "lineupPolicy": {
+        "id": "fixture-lineup",
+        "version": "1.0.0"
+      },
+      "occurrence": {
+        "challengeDate": "2027-03-14",
+        "courseId": "10000000-0000-4000-8000-000000000001",
+        "kind": "daily",
+        "modeId": "play3",
+        "occurrenceSlot": "default",
+        "realm": {
+          "deploymentId": "tipdaily-platform-preview",
+          "environment": "preview"
+        },
+        "seriesId": "daily"
+      },
+      "ruleset": {
+        "id": "fixture-rules",
+        "version": "1.0.0"
+      },
+      "tiePolicy": {
+        "id": "fixture-tie",
+        "version": "1.0.0"
+      }
+    },
+    "conditions": {
+      "sha256": "eb4d0de8f1743290c3df0f6df05d6815d3907491988a6ba62cf17cec9ce7a111",
+      "snapshotId": "fixture-snapshot-a-revised"
+    },
+    "contractVersion": "1.0.0",
+    "course": {
+      "courseId": "10000000-0000-4000-8000-000000000001",
+      "manifestSha256": "d29d43a9b71c45b99001c5b61d1d3db24b37e2804ed505dca7261a29754bb4cb",
+      "packageVersion": "1.1.0"
+    },
+    "engine": {
+      "artifactSha256": "7d3eac5259a08807ddc102780666972b3290562db275aaba2959e4028f3961d3",
+      "buildId": "fixture-reference-only"
+    },
+    "kind": "daily",
+    "layout": {
+      "layoutId": "foundation-three",
+      "revision": "2"
+    },
+    "lineup": [
+      {
+        "frameId": "local",
+        "geometryRevision": "g1",
+        "geometrySha256": "d72f1965854673559791f30ee4e5504c41a4d3137742b770b430d127e1b9c93c",
+        "holeId": "10000000-0000-4000-8000-000000000012",
+        "localNumber": 2,
+        "name": "Fixture hole 2",
+        "par": 4,
+        "pinId": "centre",
+        "pinPosition": {
+          "x": 2,
+          "y": 0,
+          "z": 1
+        },
+        "position": 1,
+        "teeId": "standard",
+        "teePosition": {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        "yardage": 320
+      },
+      {
+        "frameId": "local",
+        "geometryRevision": "g2",
+        "geometrySha256": "90fc00e05c6b73e81a26798aca4180b94783b69d1be7522ed09cb959d375aa91",
+        "holeId": "10000000-0000-4000-8000-000000000011",
+        "localNumber": 1,
+        "name": "Fixture hole 1",
+        "par": 3,
+        "pinId": "centre",
+        "pinPosition": {
+          "x": 1,
+          "y": 0,
+          "z": 1
+        },
+        "position": 2,
+        "teeId": "standard",
+        "teePosition": {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        "yardage": 130
+      },
+      {
+        "frameId": "local",
+        "geometryRevision": "g1",
+        "geometrySha256": "7a6cb8a6c0ea4eb91614695059e73e3ef4dc54698ddc83024d5e17d10a294d06",
+        "holeId": "10000000-0000-4000-8000-000000000013",
+        "localNumber": 3,
+        "name": "Fixture hole 3",
+        "par": 5,
+        "pinId": "centre",
+        "pinPosition": {
+          "x": 3,
+          "y": 0,
+          "z": 1
+        },
+        "position": 3,
+        "teeId": "standard",
+        "teePosition": {
+          "x": 3,
+          "y": 0,
+          "z": 0
+        },
+        "yardage": 470
+      }
+    ],
+    "modeId": "play3",
+    "provider": {
+      "id": "fixture-descriptor-provider",
+      "version": "1.0.0"
+    },
+    "realm": {
+      "deploymentId": "tipdaily-platform-preview",
+      "environment": "preview"
+    }
+  },
+  "contextSha256": "3f4a65bdf5085a6da2907dbd43ef7490db5888b33d450f6702070fb6c1674733"
+}

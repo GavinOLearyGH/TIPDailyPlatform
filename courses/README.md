@@ -1,3 +1,2 @@
-# Course boundary — reserved for V0.1B
-
-Wait for the TIPCore Course Data Contract. Course manifests/packages will be validated before loading; stable course/hole IDs differ from human labels/local numbers. Immutable versioned context is passed explicitly. No registry entries, synthetic course package, geometry, course routes or TIPLinks hole design in V0.1A.
+# Course boundary — V0.1B
+Catalog validates pinned package artifacts and engine/provider compatibility. Stable course and hole IDs are independent of slot numbers. Restore uses immutable exact historical package, conditions and context refs. Both synthetic course families are available only to the local validation probe; public artifact contains A and redacted B. No playable geometry.

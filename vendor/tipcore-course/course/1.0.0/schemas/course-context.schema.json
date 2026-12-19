@@ -1,0 +1,636 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "additionalProperties": false,
+      "properties": {
+        "accessPolicyAtStart": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "type": "object"
+        },
+        "clock": {
+          "additionalProperties": false,
+          "properties": {
+            "challengeDate": {
+              "maxLength": 10,
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "closesAt": {
+              "maxLength": 24,
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$(?![\\s\\S])",
+              "type": "string"
+            },
+            "opensAt": {
+              "maxLength": 24,
+              "minLength": 1,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$(?![\\s\\S])",
+              "type": "string"
+            },
+            "timeZone": {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "challengeDate",
+            "timeZone",
+            "opensAt",
+            "closesAt"
+          ],
+          "type": "object"
+        },
+        "competition": {
+          "additionalProperties": false,
+          "properties": {
+            "competitionId": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "eventWindow": {
+              "additionalProperties": false,
+              "properties": {
+                "closesAt": {
+                  "maxLength": 24,
+                  "minLength": 1,
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "opensAt": {
+                  "maxLength": 24,
+                  "minLength": 1,
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$(?![\\s\\S])",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "opensAt",
+                "closesAt"
+              ],
+              "type": "object"
+            },
+            "lineupPolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "version": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "version"
+              ],
+              "type": "object"
+            },
+            "occurrence": {
+              "additionalProperties": false,
+              "properties": {
+                "activityId": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "challengeDate": {
+                  "maxLength": 10,
+                  "minLength": 1,
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "courseId": {
+                  "maxLength": 36,
+                  "minLength": 1,
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "eventId": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "hostCourseId": {
+                  "maxLength": 36,
+                  "minLength": 1,
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "daily",
+                    "event"
+                  ]
+                },
+                "modeId": {
+                  "enum": [
+                    "play1",
+                    "play3",
+                    "play9",
+                    "play18",
+                    "choose-hole",
+                    "driving-range",
+                    "cross-country"
+                  ]
+                },
+                "occurrenceSlot": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "realm": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "deploymentId": {
+                      "maxLength": 80,
+                      "minLength": 1,
+                      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                      "type": "string"
+                    },
+                    "environment": {
+                      "enum": [
+                        "preview",
+                        "staging",
+                        "production"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "environment",
+                    "deploymentId"
+                  ],
+                  "type": "object"
+                },
+                "seriesId": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "realm",
+                "courseId",
+                "seriesId",
+                "modeId",
+                "challengeDate",
+                "occurrenceSlot",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "ruleset": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "version": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "version"
+              ],
+              "type": "object"
+            },
+            "tiePolicy": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                  "type": "string"
+                },
+                "version": {
+                  "maxLength": 40,
+                  "minLength": 1,
+                  "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "version"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "occurrence",
+            "competitionId",
+            "ruleset",
+            "lineupPolicy",
+            "tiePolicy"
+          ],
+          "type": "object"
+        },
+        "conditions": {
+          "additionalProperties": false,
+          "properties": {
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "snapshotId": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "snapshotId",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "contractVersion": {
+          "enum": [
+            "1.0.0"
+          ]
+        },
+        "course": {
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "maxLength": 36,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "manifestSha256": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "packageVersion": {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "courseId",
+            "packageVersion",
+            "manifestSha256"
+          ],
+          "type": "object"
+        },
+        "engine": {
+          "additionalProperties": false,
+          "properties": {
+            "artifactSha256": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "buildId": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "buildId",
+            "artifactSha256"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "daily",
+            "practice",
+            "event"
+          ]
+        },
+        "layout": {
+          "additionalProperties": false,
+          "properties": {
+            "layoutId": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "revision": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "layoutId",
+            "revision"
+          ],
+          "type": "object"
+        },
+        "lineup": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "frameId": {
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "geometryRevision": {
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "geometrySha256": {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "holeId": {
+                "maxLength": 36,
+                "minLength": 1,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "localNumber": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "name": {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              "par": {
+                "maximum": 6,
+                "minimum": 3,
+                "type": "integer"
+              },
+              "pinId": {
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "pinPosition": {
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "maximum": 10000000,
+                    "minimum": -10000000,
+                    "type": "number"
+                  },
+                  "y": {
+                    "maximum": 10000000,
+                    "minimum": -10000000,
+                    "type": "number"
+                  },
+                  "z": {
+                    "maximum": 10000000,
+                    "minimum": -10000000,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "type": "object"
+              },
+              "position": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "teeId": {
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+                "type": "string"
+              },
+              "teePosition": {
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "maximum": 10000000,
+                    "minimum": -10000000,
+                    "type": "number"
+                  },
+                  "y": {
+                    "maximum": 10000000,
+                    "minimum": -10000000,
+                    "type": "number"
+                  },
+                  "z": {
+                    "maximum": 10000000,
+                    "minimum": -10000000,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "type": "object"
+              },
+              "yardage": {
+                "maximum": 1500,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "position",
+              "localNumber",
+              "holeId",
+              "name",
+              "geometryRevision",
+              "geometrySha256",
+              "frameId",
+              "teeId",
+              "teePosition",
+              "pinId",
+              "pinPosition",
+              "par",
+              "yardage"
+            ],
+            "type": "object"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "type": "array"
+        },
+        "modeId": {
+          "enum": [
+            "play1",
+            "play3",
+            "play9",
+            "play18",
+            "choose-hole",
+            "driving-range",
+            "cross-country"
+          ]
+        },
+        "practiceSessionId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "provider": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "version": {
+              "maxLength": 40,
+              "minLength": 1,
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "type": "object"
+        },
+        "realm": {
+          "additionalProperties": false,
+          "properties": {
+            "deploymentId": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "environment": {
+              "enum": [
+                "preview",
+                "staging",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "environment",
+            "deploymentId"
+          ],
+          "type": "object"
+        },
+        "world": {
+          "additionalProperties": false,
+          "properties": {
+            "revision": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "sha256": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "topologySha256": {
+              "maxLength": 64,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+              "type": "string"
+            }
+          },
+          "required": [
+            "revision",
+            "sha256",
+            "topologySha256"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "contractVersion",
+        "realm",
+        "course",
+        "engine",
+        "provider",
+        "layout",
+        "kind",
+        "modeId",
+        "clock",
+        "conditions",
+        "lineup",
+        "accessPolicyAtStart"
+      ],
+      "type": "object"
+    },
+    "contextSha256": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])",
+      "type": "string"
+    }
+  },
+  "required": [
+    "context",
+    "contextSha256"
+  ],
+  "title": "TIPCore course-context 1.0.0",
+  "type": "object"
+}

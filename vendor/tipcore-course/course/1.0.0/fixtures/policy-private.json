@@ -1,0 +1,58 @@
+{
+  "contractVersion": "1.0.0",
+  "simulationOnly": true,
+  "realm": {
+    "environment": "preview",
+    "deploymentId": "tipdaily-platform-preview"
+  },
+  "courseId": "20000000-0000-4000-8000-000000000001",
+  "policy": {
+    "id": "fixture-private",
+    "version": "1.0.0"
+  },
+  "model": "private",
+  "rules": [
+    {
+      "action": "play",
+      "audience": "member",
+      "resourceIds": [
+        "foundation-three"
+      ],
+      "holeIds": [
+        "20000000-0000-4000-8000-000000000011",
+        "20000000-0000-4000-8000-000000000012",
+        "20000000-0000-4000-8000-000000000013"
+      ]
+    },
+    {
+      "action": "asset",
+      "audience": "member",
+      "resourceIds": [
+        "geometry-1"
+      ],
+      "holeIds": [
+        "20000000-0000-4000-8000-000000000011"
+      ]
+    },
+    {
+      "action": "results",
+      "audience": "member",
+      "resourceIds": [
+        "daily-results"
+      ],
+      "holeIds": [
+        "20000000-0000-4000-8000-000000000011",
+        "20000000-0000-4000-8000-000000000012",
+        "20000000-0000-4000-8000-000000000013"
+      ]
+    },
+    {
+      "action": "admin",
+      "audience": "staff",
+      "resourceIds": [
+        "course-admin"
+      ],
+      "holeIds": []
+    }
+  ]
+}

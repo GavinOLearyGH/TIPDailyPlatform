@@ -1,7 +1,9 @@
-# V0.1A release procedure
+# V0.1B release procedure and verification
 
-1. Confirm the source repository is GavinOLearyGH/TIPDailyPlatform and the release record is preview-only. Do not update other repositories or shared TIPCore.
-2. Run `npm run check`. Run `npm run test:browser` where Playwright + Chromium are available. Verify on mobile and desktop.
-3. Commit source to main. Publish the generated dist contents only to a dedicated gh-pages branch, keeping the source commit in the deployment commit message. Configure this repository alone for Pages from gh-pages root. No custom domain, service worker or production endpoint.
-4. Verify deployment from the reported commit, including title and V0.1A label, release information toggle, no unauthorized network or storage, and direct invalid course path handling. Record actual verification limitations rather than treating a successful commit as a successful Pages deployment.
-5. Rollback: point the dedicated preview branch to a previously approved artifact by a normal revert or disable this preview if necessary. Do not clear any browser data or touch other apps. Production approval remains null.
+1. Confirm dedicated GavinOLearyGH/TIPDailyPlatform and preview-only release. Nothing outside this repository may be changed.
+2. Run `npm run check` (serial test files because deterministic build regression regenerates dist). The suite includes 8 V0.1A regressions, 11 platform multi-course cases, and 55 pinned TIPCore contract checks adapted only for vendored paths; the original two TIPCore-specific distribution/legacy checks are replaced by platform pin and allowlist tests.
+3. Run `npm run test:browser` with Playwright/Chromium. CI runs Node 22 and browser smoke for six portrait/desktop widths plus compact portrait and landscape, touch/keyboard, valid/revision/invalid routes, memory reset, storage/network isolation.
+4. Commit source separately for V0.1B. Publish only dist to this repository's existing gh-pages branch, include the source commit in the deployment message. No private fixtures, real-course data or engine in public artifact. Verify Pages release title and course route; a Git commit alone is not verification.
+5. Engine extraction V0.2A is permitted only after all V0.1B gates pass. Stop on parity/isolation blockers. Roll back preview via normal dedicated gh-pages revert only, never touch Springhaven or another product.
+
+Limitations: descriptor fixtures do not include playable geometry. Browser simulation is memory-only; B full fixture validation is local/CI only, with a redacted public projection. Mock access is not authentication. No production services, credentials, persistent storage or player records.

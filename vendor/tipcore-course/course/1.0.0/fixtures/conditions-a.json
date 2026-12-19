@@ -1,0 +1,78 @@
+{
+  "sha256": "48a120e239b57b11b99045e111e8a3f651b7946649dbd3c899f370574724a190",
+  "snapshot": {
+    "clock": {
+      "challengeDate": "2027-03-14",
+      "closesAt": "2027-03-15T04:00:00.000Z",
+      "opensAt": "2027-03-14T05:00:00.000Z",
+      "timeZone": "America/New_York"
+    },
+    "contractVersion": "1.0.0",
+    "course": {
+      "courseId": "10000000-0000-4000-8000-000000000001",
+      "manifestSha256": "e1965b87389a1bf0683c8de99d91508b99246c5728f8c41fdbaa1cf6a1267123",
+      "packageVersion": "1.0.0"
+    },
+    "fallbackPolicy": {
+      "id": "fixture-fallback",
+      "version": "1.0.0"
+    },
+    "greenSpeed": 10,
+    "pinPolicy": {
+      "id": "fixture-pin",
+      "version": "1.0.0"
+    },
+    "pins": [
+      {
+        "holeId": "10000000-0000-4000-8000-000000000011",
+        "pinId": "centre",
+        "position": {
+          "x": 1,
+          "y": 0,
+          "z": 1
+        }
+      },
+      {
+        "holeId": "10000000-0000-4000-8000-000000000012",
+        "pinId": "centre",
+        "position": {
+          "x": 2,
+          "y": 0,
+          "z": 1
+        }
+      },
+      {
+        "holeId": "10000000-0000-4000-8000-000000000013",
+        "pinId": "centre",
+        "position": {
+          "x": 3,
+          "y": 0,
+          "z": 1
+        }
+      }
+    ],
+    "precipitation": "neutral",
+    "realm": {
+      "deploymentId": "tipdaily-platform-preview",
+      "environment": "preview"
+    },
+    "seed": "test-seed",
+    "seedNamespace": "fixture-a",
+    "snapshotId": "fixture-snapshot-a",
+    "source": "synthetic",
+    "temperatureC": 15,
+    "weatherPolicy": {
+      "id": "fixture-weather",
+      "version": "1.0.0"
+    },
+    "windModel": {
+      "id": "fixture-wind",
+      "version": "1.0.0"
+    },
+    "windVector": {
+      "x": 1,
+      "y": 0,
+      "z": 2
+    }
+  }
+}

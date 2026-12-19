@@ -1,0 +1,42 @@
+{
+  "contractVersion": "1.0.0",
+  "simulationOnly": true,
+  "realm": {
+    "environment": "preview",
+    "deploymentId": "tipdaily-platform-preview"
+  },
+  "courseId": "20000000-0000-4000-8000-000000000001",
+  "policy": {
+    "id": "fixture-event-specific",
+    "version": "1.0.0"
+  },
+  "model": "event-specific",
+  "rules": [
+    {
+      "action": "event-play",
+      "audience": "event",
+      "resourceIds": [
+        "foundation-three"
+      ],
+      "holeIds": [
+        "20000000-0000-4000-8000-000000000011",
+        "20000000-0000-4000-8000-000000000012",
+        "20000000-0000-4000-8000-000000000013"
+      ],
+      "eventId": "fixture-event"
+    },
+    {
+      "action": "event-results",
+      "audience": "event",
+      "resourceIds": [
+        "event-board"
+      ],
+      "holeIds": [
+        "20000000-0000-4000-8000-000000000011",
+        "20000000-0000-4000-8000-000000000012",
+        "20000000-0000-4000-8000-000000000013"
+      ],
+      "eventId": "fixture-event"
+    }
+  ]
+}

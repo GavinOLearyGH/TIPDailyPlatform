@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "activityId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+      "type": "string"
+    },
+    "challengeDate": {
+      "maxLength": 10,
+      "minLength": 1,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$(?![\\s\\S])",
+      "type": "string"
+    },
+    "courseId": {
+      "maxLength": 36,
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+      "type": "string"
+    },
+    "eventId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+      "type": "string"
+    },
+    "hostCourseId": {
+      "maxLength": 36,
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "daily",
+        "event"
+      ]
+    },
+    "modeId": {
+      "enum": [
+        "play1",
+        "play3",
+        "play9",
+        "play18",
+        "choose-hole",
+        "driving-range",
+        "cross-country"
+      ]
+    },
+    "occurrenceSlot": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+      "type": "string"
+    },
+    "realm": {
+      "additionalProperties": false,
+      "properties": {
+        "deploymentId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "preview",
+            "staging",
+            "production"
+          ]
+        }
+      },
+      "required": [
+        "environment",
+        "deploymentId"
+      ],
+      "type": "object"
+    },
+    "seriesId": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+      "type": "string"
+    }
+  },
+  "required": [
+    "realm",
+    "courseId",
+    "seriesId",
+    "modeId",
+    "challengeDate",
+    "occurrenceSlot",
+    "kind"
+  ],
+  "title": "TIPCore competition-occurrence 1.0.0",
+  "type": "object"
+}

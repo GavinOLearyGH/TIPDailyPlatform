@@ -14,15 +14,15 @@ const release=await json('release.json');
 const pins=await json('vendor/tipcore/pins.json');
 const engine=await json('engine/baseline.json');
 const registry=await json('vendor/tipcore/registry/products.json');
-test('release is explicitly preview-only and every game capability is disabled',()=>{
+test('release is explicitly preview-only and gameplay and real data capabilities are disabled',()=>{
  assert.equal(release.productId,'tipdaily');
- assert.equal(release.displayVersion,'V0.1A');
+ assert.equal(release.displayVersion,'V0.1B');
  assert.equal(release.environment,'preview');
  assert.equal(release.previewPath,'/TIPDailyPlatform/');
  assert.equal(release.productionApproval,null);
  assert.equal(release.activityStatusIntegration,false);
- assert.ok(Object.values(release.capabilities).every(v=>v===false));
- assert.deepEqual(release.courseContract,{status:'awaiting-tipcore-approval',version:null});
+ assert.ok(Object.entries(release.capabilities).every(([k,v])=>v===['courseSelection','syntheticInMemoryRecords','mockAccess'].includes(k)));
+ assert.equal(release.courseContract.status,'adopted');assert.equal(release.courseContract.version,'1.0.0');
 });
 test('reference engine is pinned exactly, not claimed integrated or live',()=>{
  assert.equal(engine.commit,'b19a34243c050cda1acfbd1901477c6a7e0c462e');
@@ -60,6 +60,8 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (no engine, data, activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  'app/public-fixtures.generated.mjs','courses/catalog.mjs','storage/simulated-store.mjs','access/mock.mjs',
+  ...['index','canonical','schema','clock','package','context','scope','access-policy'].map(n=>'vendor/tipcore-course/course/1.0.0/'+n+'.mjs'),
   '.nojekyll','index.html','404.html','release.json','app/main.mjs','app/preview.css','app/release.generated.mjs',
   'vendor/tipcore/registry/products.generated.mjs','vendor/tipcore/registry/registry.mjs',
   'vendor/tipcore/components/app-header/tip-shell-v1.1.css','vendor/tipcore/components/product-menu/product-menu.mjs',
@@ -86,7 +88,7 @@ test('app has no network, persistence or service-worker code and discovery remai
  assert.doesNotMatch(html,/(?:src|href)="(?:https?:|\/\/)/i);
  assert.doesNotMatch(js,/\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB|serviceWorker|caches|publishActivity)\b/);
  assert.match(js,/discoveryEnabled:\s*false/);
- assert.match(js,/beforeNavigate:\s*\(\) => false/);
+ assert.match(js,/beforeNavigate:\s*\(\)\s*=>\s*false/);
 });
 test('preview serves subpath with correct types and denies unregistered routes/mutations',async t=>{
  const server=createPreviewServer();
@@ -94,7 +96,7 @@ test('preview serves subpath with correct types and denies unregistered routes/m
  t.after(()=>new Promise(resolve=>server.close(resolve)));
  const url='http://127.0.0.1:'+server.address().port;
  const home=await fetch(url+release.previewPath);
- assert.equal(home.status,200);assert.match(await home.text(),/Multi-course foundation/);
+ assert.equal(home.status,200);assert.match(await home.text(),/Validating synthetic course catalog/);
  const script=await fetch(url+release.previewPath+'app/main.mjs');
  assert.equal(script.status,200);assert.match(script.headers.get('content-type'),/javascript/);
  for(const path of ['/TIPOS_V3.0/daily-challenge/','/TIPDailyPlatform/courses/unknown/','/TIPDailyPlatform/engine/baseline.json','/TIPDailyPlatform/../README.md']){

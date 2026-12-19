@@ -1,0 +1,1 @@
+TIPCore synthetic engine identity only; no engine code or compatibility claim.

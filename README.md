@@ -1,26 +1,21 @@
-# TIPDaily Platform — V0.1A
+# TIPDaily Platform — V0.1B
 
-Independent multi-course virtual golf platform foundation for The Irish Par (TIP Games). Strategy V1.5; reference approval dated 19 December 2026.
+Independent multi-course virtual golf platform foundation for The Irish Par (TIP Games). Strategy V1.5. **Preview only — no gameplay engine or real player data.**
 
-**Foundation preview only — not a playable game.** Springhaven stays independently deployed. Nothing in this repository uses its live services or official player data. No course or membership implementation is included.
-
-## Run locally
-Requires Node 20+. No package installation or network is required for the build or unit checks.
-
+## Local development
+Node 20+; no runtime dependencies or network required.
 ```sh
 npm run check
 npm run preview
 ```
+Open the printed /TIPDailyPlatform/ URL. For the real-browser suite use Playwright/Chromium (see .github/workflows/verify.yml), then `npm run test:browser`.
 
-Open the printed /TIPDailyPlatform/ URL. Stop the local server with Ctrl+C. Optional real-browser regression: install Playwright with Chromium in your test environment, then run `npm run test:browser` (uses a separately installed Playwright; the product has no runtime packages).
+## Evidence and architecture
+- [Architecture](docs/architecture.md): responsibilities, pins, catalogue, history, access and persistence.
+- [Release procedure](docs/release.md): test and Pages boundaries.
+- [Release metadata](release.json): exact platform and reference versions.
+- [Course slice pins](vendor/tipcore-course/pins.json): exact official TIPCore 0.2.0 artifact source.
+- [Existing TIPCore pins](vendor/tipcore/pins.json): preserved TIPCore 0.1.7 UI, registry and identity.
+- [Engine baseline](engine/baseline.json): read-only Springhaven reference; not a dependency.
 
-## Source and release boundaries
-- [release.json](release.json): exact project, engine-reference, TIPCore, Activity Status, registry and design version pins.
-- [engine/baseline.json](engine/baseline.json): verified immutable Springhaven Pages reference inventory, not live cPanel source or an integrated engine.
-- [vendor/tipcore/pins.json](vendor/tipcore/pins.json): byte-verified TIPCore 0.1.7 slices. Registry is unchanged and discovery disabled locally pending registration approval.
-- [docs/architecture.md](docs/architecture.md): ownership, engine-reuse plan and compatibility gates.
-- [docs/release.md](docs/release.md): deployment and verification procedure.
-
-The static build copies an explicit allowlist into `dist/`. Publish only that output to this repository's dedicated Pages branch; never publish Springhaven assets or any other project. No PWA install or service worker, API, course data, activity status publication, player identity, storage operation or production endpoint is enabled. No runtime network dependencies.
-
-V0.1B begins only after the TIPCore Course Data Contract is agreed. It will add two neutral synthetic course configurations and exercise context/version/storage isolation. Engine extraction and deterministic shot/replay parity follow in V0.2.
+Public Pages publishes Course A and redacted Course B validation results only. Both full synthetic fixtures are tested locally. Browser demo state is memory-only, reset on reload; no browser storage, PWA, network services or activity status. Springhaven remains permanently independent. V0.2A is gated on V0.1B's successful verification; V0.2B requires separate approval.

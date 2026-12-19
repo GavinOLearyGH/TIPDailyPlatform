@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contractVersion": {
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "courseId": {
+      "maxLength": 36,
+      "minLength": 1,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+      "type": "string"
+    },
+    "model": {
+      "enum": [
+        "public",
+        "private",
+        "hybrid",
+        "event-specific"
+      ]
+    },
+    "policy": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 40,
+          "minLength": 1,
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?![\\s\\S])",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "type": "object"
+    },
+    "realm": {
+      "additionalProperties": false,
+      "properties": {
+        "deploymentId": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "preview",
+            "staging",
+            "production"
+          ]
+        }
+      },
+      "required": [
+        "environment",
+        "deploymentId"
+      ],
+      "type": "object"
+    },
+    "rules": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "enum": [
+              "discover",
+              "asset",
+              "play",
+              "practice",
+              "post",
+              "results",
+              "leaderboard",
+              "replay",
+              "community",
+              "event-play",
+              "event-results",
+              "admin",
+              "export"
+            ]
+          },
+          "audience": {
+            "enum": [
+              "guest",
+              "member",
+              "event",
+              "staff"
+            ]
+          },
+          "eventId": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+            "type": "string"
+          },
+          "holeIds": {
+            "items": {
+              "maxLength": 36,
+              "minLength": 1,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 0,
+            "type": "array"
+          },
+          "resourceIds": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$(?![\\s\\S])",
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "action",
+          "audience",
+          "resourceIds",
+          "holeIds"
+        ],
+        "type": "object"
+      },
+      "maxItems": 100,
+      "minItems": 0,
+      "type": "array"
+    },
+    "simulationOnly": {
+      "enum": [
+        true
+      ]
+    }
+  },
+  "required": [
+    "contractVersion",
+    "simulationOnly",
+    "realm",
+    "courseId",
+    "policy",
+    "model",
+    "rules"
+  ],
+  "title": "TIPCore mock-access-policy 1.0.0",
+  "type": "object"
+}

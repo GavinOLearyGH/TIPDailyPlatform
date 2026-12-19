@@ -1,0 +1,15 @@
+{
+  "simulationOnly": true,
+  "engine": {
+    "buildId": "fixture-reference-only",
+    "artifactSha256": "7d3eac5259a08807ddc102780666972b3290562db275aaba2959e4028f3961d3"
+  },
+  "provider": {
+    "id": "fixture-descriptor-provider",
+    "version": "1.0.0"
+  },
+  "realm": {
+    "environment": "preview",
+    "deploymentId": "tipdaily-platform-preview"
+  }
+}

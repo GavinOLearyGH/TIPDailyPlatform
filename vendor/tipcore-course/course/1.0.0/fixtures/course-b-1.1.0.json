@@ -1,0 +1,414 @@
+{
+  "manifest": {
+    "access": {
+      "policy": {
+        "id": "fixture-hybrid",
+        "version": "1.0.0"
+      },
+      "resourceVisibility": "restricted"
+    },
+    "aliases": [],
+    "artifacts": [
+      {
+        "artifactId": "geometry-1",
+        "attribution": "The Irish Par — invented test descriptor",
+        "byteLength": 63,
+        "kind": "descriptor",
+        "mediaType": "text/plain",
+        "ownerRef": "synthetic-fixture",
+        "path": "descriptors/b-hole-1-g1.txt",
+        "revision": "g1",
+        "rightsRef": "synthetic-test-only",
+        "sha256": "e809b5b3aff66abc4c8fbc9af6adc0a6b93695c3fecc7a55180c8abf2a907230",
+        "visibility": "public"
+      },
+      {
+        "artifactId": "geometry-2",
+        "attribution": "The Irish Par — invented test descriptor",
+        "byteLength": 63,
+        "kind": "descriptor",
+        "mediaType": "text/plain",
+        "ownerRef": "synthetic-fixture",
+        "path": "descriptors/b-hole-2-g1.txt",
+        "revision": "g1",
+        "rightsRef": "synthetic-test-only",
+        "sha256": "f0e2b93f2f2a3355bb29daf57afd7f16ced7c1e0c60011de996e1f9ac28b7fcb",
+        "visibility": "public"
+      },
+      {
+        "artifactId": "geometry-3",
+        "attribution": "The Irish Par — invented test descriptor",
+        "byteLength": 63,
+        "kind": "descriptor",
+        "mediaType": "text/plain",
+        "ownerRef": "synthetic-fixture",
+        "path": "descriptors/b-hole-3-g1.txt",
+        "revision": "g1",
+        "rightsRef": "synthetic-test-only",
+        "sha256": "98df5c14a1f5dbe58ea57a187a0840e079aa3d9066c1f290e80d7566a5b1cfa4",
+        "visibility": "restricted"
+      }
+    ],
+    "capabilities": {
+      "connectedWorld": false,
+      "drivingRange": false,
+      "standalone": true
+    },
+    "conditions": {
+      "fallbackPolicy": {
+        "id": "fixture-fallback",
+        "version": "1.0.0"
+      },
+      "pinPolicy": {
+        "id": "fixture-pin",
+        "version": "1.0.0"
+      },
+      "seedNamespace": "fixture-b",
+      "weatherPolicy": {
+        "id": "fixture-weather",
+        "version": "1.0.0"
+      }
+    },
+    "contractVersion": "1.0.0",
+    "courseId": "20000000-0000-4000-8000-000000000001",
+    "displayName": "Course B",
+    "engine": {
+      "providerId": "fixture-descriptor-provider",
+      "providerVersion": "1.0.0",
+      "supportedBuilds": [
+        {
+          "artifactSha256": "7d3eac5259a08807ddc102780666972b3290562db275aaba2959e4028f3961d3",
+          "buildId": "fixture-reference-only"
+        }
+      ]
+    },
+    "frame": {
+      "frameId": "local",
+      "heading": "radians-from-positive-x-toward-positive-z",
+      "horizontalAxes": "xz",
+      "max": {
+        "x": 10,
+        "y": 10,
+        "z": 10
+      },
+      "min": {
+        "x": -10,
+        "y": -10,
+        "z": -10
+      },
+      "northHeadingRadians": 0,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "units": "metres",
+      "upAxis": "+y"
+    },
+    "holes": [
+      {
+        "assetIds": [],
+        "availability": "active",
+        "courseId": "20000000-0000-4000-8000-000000000001",
+        "frameId": "local",
+        "geometryArtifactId": "geometry-1",
+        "geometryRevision": "g1",
+        "holeId": "20000000-0000-4000-8000-000000000011",
+        "name": "Fixture hole 1",
+        "par": 3,
+        "pins": [
+          {
+            "availability": "active",
+            "name": "Centre",
+            "pinId": "centre",
+            "placementConstraintRef": "fixture-only",
+            "position": {
+              "x": 1,
+              "y": 0,
+              "z": 1
+            }
+          }
+        ],
+        "tees": [
+          {
+            "availability": "active",
+            "name": "Standard",
+            "position": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "teeId": "standard",
+            "yardage": 130
+          }
+        ],
+        "visibility": "public"
+      },
+      {
+        "assetIds": [],
+        "availability": "active",
+        "courseId": "20000000-0000-4000-8000-000000000001",
+        "frameId": "local",
+        "geometryArtifactId": "geometry-2",
+        "geometryRevision": "g1",
+        "holeId": "20000000-0000-4000-8000-000000000012",
+        "name": "Fixture hole 2",
+        "par": 4,
+        "pins": [
+          {
+            "availability": "active",
+            "name": "Centre",
+            "pinId": "centre",
+            "placementConstraintRef": "fixture-only",
+            "position": {
+              "x": 2,
+              "y": 0,
+              "z": 1
+            }
+          }
+        ],
+        "tees": [
+          {
+            "availability": "active",
+            "name": "Standard",
+            "position": {
+              "x": 2,
+              "y": 0,
+              "z": 0
+            },
+            "teeId": "standard",
+            "yardage": 320
+          }
+        ],
+        "visibility": "public"
+      },
+      {
+        "assetIds": [],
+        "availability": "active",
+        "courseId": "20000000-0000-4000-8000-000000000001",
+        "frameId": "local",
+        "geometryArtifactId": "geometry-3",
+        "geometryRevision": "g1",
+        "holeId": "20000000-0000-4000-8000-000000000013",
+        "name": "Fixture hole 3",
+        "par": 5,
+        "pins": [
+          {
+            "availability": "active",
+            "name": "Centre",
+            "pinId": "centre",
+            "placementConstraintRef": "fixture-only",
+            "position": {
+              "x": 3,
+              "y": 0,
+              "z": 1
+            }
+          }
+        ],
+        "tees": [
+          {
+            "availability": "active",
+            "name": "Standard",
+            "position": {
+              "x": 3,
+              "y": 0,
+              "z": 0
+            },
+            "teeId": "standard",
+            "yardage": 470
+          }
+        ],
+        "visibility": "restricted"
+      }
+    ],
+    "layouts": [
+      {
+        "availability": "active",
+        "layoutId": "foundation-three",
+        "name": "foundation-three",
+        "revision": "1",
+        "slots": [
+          {
+            "holeId": "20000000-0000-4000-8000-000000000011",
+            "localNumber": 1,
+            "position": 1,
+            "teeId": "standard"
+          },
+          {
+            "holeId": "20000000-0000-4000-8000-000000000012",
+            "localNumber": 2,
+            "position": 2,
+            "teeId": "standard"
+          },
+          {
+            "holeId": "20000000-0000-4000-8000-000000000013",
+            "localNumber": 3,
+            "position": 3,
+            "teeId": "standard"
+          }
+        ],
+        "visibility": "restricted"
+      },
+      {
+        "availability": "active",
+        "layoutId": "public-two",
+        "name": "public-two",
+        "revision": "1",
+        "slots": [
+          {
+            "holeId": "20000000-0000-4000-8000-000000000011",
+            "localNumber": 1,
+            "position": 1,
+            "teeId": "standard"
+          },
+          {
+            "holeId": "20000000-0000-4000-8000-000000000012",
+            "localNumber": 2,
+            "position": 2,
+            "teeId": "standard"
+          }
+        ],
+        "visibility": "public"
+      }
+    ],
+    "lifecycle": "active",
+    "localReset": "00:00",
+    "modes": [
+      {
+        "available": true,
+        "layoutId": "foundation-three",
+        "lineupPolicy": {
+          "id": "fixture-lineup",
+          "version": "1.0.0"
+        },
+        "modeId": "play1",
+        "reason": "Synthetic contract candidate only",
+        "ruleset": {
+          "id": "fixture-rules",
+          "version": "1.0.0"
+        },
+        "tiePolicy": {
+          "id": "fixture-tie",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "available": true,
+        "layoutId": "foundation-three",
+        "lineupPolicy": {
+          "id": "fixture-lineup",
+          "version": "1.0.0"
+        },
+        "modeId": "play3",
+        "reason": "Synthetic contract candidate only",
+        "ruleset": {
+          "id": "fixture-rules",
+          "version": "1.0.0"
+        },
+        "tiePolicy": {
+          "id": "fixture-tie",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "available": false,
+        "lineupPolicy": {
+          "id": "fixture-lineup",
+          "version": "1.0.0"
+        },
+        "modeId": "play9",
+        "reason": "Not supported by fixture",
+        "ruleset": {
+          "id": "fixture-rules",
+          "version": "1.0.0"
+        },
+        "tiePolicy": {
+          "id": "fixture-tie",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "available": false,
+        "lineupPolicy": {
+          "id": "fixture-lineup",
+          "version": "1.0.0"
+        },
+        "modeId": "play18",
+        "reason": "Not supported by fixture",
+        "ruleset": {
+          "id": "fixture-rules",
+          "version": "1.0.0"
+        },
+        "tiePolicy": {
+          "id": "fixture-tie",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "available": true,
+        "layoutId": "foundation-three",
+        "lineupPolicy": {
+          "id": "fixture-lineup",
+          "version": "1.0.0"
+        },
+        "modeId": "choose-hole",
+        "reason": "Synthetic contract candidate only",
+        "ruleset": {
+          "id": "fixture-rules",
+          "version": "1.0.0"
+        },
+        "tiePolicy": {
+          "id": "fixture-tie",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "available": false,
+        "lineupPolicy": {
+          "id": "fixture-lineup",
+          "version": "1.0.0"
+        },
+        "modeId": "driving-range",
+        "reason": "Not supported by fixture",
+        "ruleset": {
+          "id": "fixture-rules",
+          "version": "1.0.0"
+        },
+        "tiePolicy": {
+          "id": "fixture-tie",
+          "version": "1.0.0"
+        }
+      },
+      {
+        "available": false,
+        "lineupPolicy": {
+          "id": "fixture-lineup",
+          "version": "1.0.0"
+        },
+        "modeId": "cross-country",
+        "reason": "Not supported by fixture",
+        "ruleset": {
+          "id": "fixture-rules",
+          "version": "1.0.0"
+        },
+        "tiePolicy": {
+          "id": "fixture-tie",
+          "version": "1.0.0"
+        }
+      }
+    ],
+    "ownerRef": "synthetic-fixture",
+    "packageVersion": "1.1.0",
+    "presentation": {
+      "assetIds": [],
+      "descriptor": "Synthetic metadata only",
+      "designSystemVersion": "1.1.0",
+      "theme": "heritage"
+    },
+    "purpose": "synthetic-fixture",
+    "slug": "fixture-b",
+    "timeZone": "Europe/Dublin",
+    "visibility": "public"
+  },
+  "manifestSha256": "81f376f77b374def0b65c174dd390b9164a3511f9f0b5a158cd4c776d336c788"
+}
