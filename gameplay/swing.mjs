@@ -20,3 +20,20 @@ export function fitPull(pull,bottom,overdrive){
  return pull;
 }
 export const wrapHeading=heading=>Math.atan2(Math.sin(heading),Math.cos(heading));
+
+// Accumulate the full visible elapsed time, even if a slow renderer misses
+// frames. Execute each simulation tick (never skip physics); retain any debt
+// above the per-frame budget so sustained low FPS cannot slow the round.
+export function frameClock(start,stepSeconds,maxBudget=720){
+ let last=start,debt=0;
+ return Object.freeze({
+  pause(now){last=Math.max(last,now)},
+  advance(now,resumeAt=0){
+   last=Math.max(last,resumeAt);
+   debt+=Math.max(0,now-last)/1000/stepSeconds;
+   last=Math.max(last,now);
+   const ticks=Math.min(maxBudget,Math.floor(debt+1e-9));debt=Math.max(0,debt-ticks);
+   return ticks;
+  }
+ });
+}
