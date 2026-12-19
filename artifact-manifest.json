@@ -1,5 +1,5 @@
 {
-  "displayVersion": "V0.1A",
+  "displayVersion": "V0.1B",
   "engineReference": {
     "repository": "GavinOLearyGH/TIPOS_V3.0",
     "commit": "b19a34243c050cda1acfbd1901477c6a7e0c462e",
@@ -8,14 +8,25 @@
   },
   "tipCoreVersion": "0.1.7",
   "pinnedCoreCommit": "a9bf9f079b0ac10750f649145c5f4a84d80c99d4",
+  "courseContract": {
+    "status": "adopted",
+    "version": "1.0.0",
+    "tipCoreVersion": "0.2.0",
+    "commit": "72b611e9dcf4b3d46fa4c9e799623980d3314aed",
+    "bundleManifestSha256": "1ed469939942f1ba224620543aca8e53d3e7fd1d222efdc79b45321178e67c57"
+  },
   "sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "404.html": "53b6d5f8785714f2cd0ce48a5017a4f76557b6084fd18c81d03af4aefbaa81f7",
-    "app/main.mjs": "9a841350d15edb6532a15b16a573cb29684313f5f31be14abf03e90284036eab",
-    "app/preview.css": "e39813962ab7591b75de80a1ef490d0a83974b49dce04af0e047fd9468006ac9",
-    "app/release.generated.mjs": "f1bbdd5eefc9faa2f7670536e158d774a8551382f36fa79698f92bda2dfbf452",
-    "index.html": "4bafc0eba536faf737876882fca19ed8feb8b16aaaed80b40bf4f1056efa554a",
-    "release.json": "e68f39b4c0136070fab27cf39213e39581f4de7ac808bf2698aba001f7d1b295",
+    "404.html": "068fbd6f0e0c172193533e01e9e3ee2d4ae169a53ef4084acf2c9d76fb4b4a6b",
+    "access/mock.mjs": "86a82c27c7ca2d9526e68fd5fecd8945e7997746aba00346ad79b5e5a665bf63",
+    "app/main.mjs": "0746d945f2088532c88f79a6a77723ebf9cc45d7f863bdf14ea4d2ea940f3cb9",
+    "app/preview.css": "d564bf78f2c3a7db72b66516513311eddee8cba16a75fabfbd4e3e2cdd2961b3",
+    "app/public-fixtures.generated.mjs": "85ff1a5a1369d9bd223ccc607b876480502db3f3120f3da37382ca54121353bf",
+    "app/release.generated.mjs": "d56b786c6611a3e8801207a989253de0273d7039cac061cc2a9e745438847b37",
+    "courses/catalog.mjs": "1af0fab52c7375af3fecea10a5063b6b1bc08cbe23e83d1c04c5b955c9c1253a",
+    "index.html": "0c5765b5d8bc844fbf49b645bab8e9db4e1411517cf31d9c1bb87d1395c5eb4c",
+    "release.json": "3ee811bb4fcd81f7fd23d67c0f0085d8cba2f61fc76aafbe5b897977366cd804",
+    "storage/simulated-store.mjs": "bab2692b25243fbe119b66474dc0a47a6183b0f39a8c538bfbb84cbdf3dfe176",
     "vendor/tipcore/assets/identity/apple-touch-icon.png": "40bfb30f3794e0fe8fca7046b4994733fb22447b8396be6ed1ca4916dd0bf1bc",
     "vendor/tipcore/assets/identity/favicon-32.png": "555a65fb961f5649ba11d61413bdfb350cba9089ac69ed501063a2380ae3b30b",
     "vendor/tipcore/assets/identity/favicon.ico": "18aef2656c7efc22875b2d805b4e230921a3bba50f573c60ae354bdf6c9d5df7",
@@ -26,6 +37,14 @@
     "vendor/tipcore/design/reference-components.css": "c861c5c7f4f3a89654b6de1b834e59b7aa81bdc82d274a3345c70216899d9d23",
     "vendor/tipcore/design/tokens.css": "7c551253f3a787c0f7f58a0c34be8371585a3cd640d4559fdec3a7d93c3883b9",
     "vendor/tipcore/registry/products.generated.mjs": "72be2eb50deb361cb65856c503748e0709dea0e5b70c97e1b7dcba862bd3dfe4",
-    "vendor/tipcore/registry/registry.mjs": "3e235adfd139a4a907d15e5f880b6c646138a5dd20003a71e12f4c205984ef7d"
+    "vendor/tipcore/registry/registry.mjs": "3e235adfd139a4a907d15e5f880b6c646138a5dd20003a71e12f4c205984ef7d",
+    "vendor/tipcore-course/course/1.0.0/access-policy.mjs": "134db24ded91c45ac39a89fa85c1e073d673631020c3f092f0e9ed7246ff4108",
+    "vendor/tipcore-course/course/1.0.0/canonical.mjs": "6be4c66f7e8cc58db5bb6861c38d3b9c8f9f668e81e7f6ce69539af1cbc370de",
+    "vendor/tipcore-course/course/1.0.0/clock.mjs": "1fb247bf3adccc7829cfe40f0d96a17adef45fd7d7f6d1801b146faeb7908a37",
+    "vendor/tipcore-course/course/1.0.0/context.mjs": "28327861026d895d3369e34e83956ac325bc7279cfe574c9e62c0c486878a205",
+    "vendor/tipcore-course/course/1.0.0/index.mjs": "028121464ee1cb4b6c41503b5eafc6bc6eae63c90286f21d9d8b54ffa2ad7b84",
+    "vendor/tipcore-course/course/1.0.0/package.mjs": "4e4abd7a8203a5e0a2a3cdcfd4a579dbf22882e28f7f3ee6ad71a9563c2855f5",
+    "vendor/tipcore-course/course/1.0.0/schema.mjs": "8a519af179ec05aa57e92e956fc4b1661c33c2b9ce21c9de4b83e4cb7d533426",
+    "vendor/tipcore-course/course/1.0.0/scope.mjs": "80ae04569627020ab3a751fc1d39993d2f78c45513cc1359c83e1c99f1f5cfdb"
   }
 }

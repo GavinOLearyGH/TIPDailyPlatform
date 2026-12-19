@@ -25,3 +25,18 @@ h2{font-size:1.125rem;line-height:1.3;margin:0;color:var(--tip-heading)}
 .footer-note{margin:0;text-align:center;color:var(--tip-muted);font-size:.8125rem}
 .unavailable{margin:0}
 @media(max-width:350px){.status-card{padding:16px}.release-details dl>div{flex-wrap:wrap}}
+#content{gap:16px}
+.course-row{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--tip-border-subtle)}
+.course-row:last-child{border-bottom:0;padding-bottom:0}
+.course-row p{margin:0 0 6px}
+.course-name{font-size:1.06rem;font-weight:750;color:var(--tip-heading)}
+.detail-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--tip-border-subtle);padding:9px 0;font-size:.875rem}
+.detail-row:first-of-type{margin-top:10px}
+.detail-row span{color:var(--tip-muted)}
+.detail-row strong{text-align:right;overflow-wrap:anywhere;min-width:0}
+.revision-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.back-link{display:flex;align-items:center;min-height:48px;color:var(--tip-brand-green);font-weight:700;text-decoration:none}
+.details-body{padding:0 16px 12px}
+.tip-table{width:100%;margin-top:8px}
+.tip-status{margin-bottom:8px!important}
+@media(max-width:350px){.revision-links{grid-template-columns:1fr}.detail-row{flex-wrap:wrap}}
