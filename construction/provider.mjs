@@ -22,15 +22,15 @@ export function courseAdapter(g,slot){
  const ob=g.surfaces.outOfBounds;
  const boundaryStakes=ob.flatMap(r=>r.flatMap((p,i)=>{const n=r[(i+1)%r.length],count=Math.max(1,Math.ceil(Math.hypot(n[0]-p[0],n[1]-p[1])/12));return Array.from({length:count},(_,j)=>({x:p[0]+(n[0]-p[0])*j/count,z:p[1]+(n[1]-p[1])*j/count}))}));
  const tee={id:slot.teeId,x:slot.teePosition.x,z:slot.teePosition.z},pin={id:slot.pinId,x:slot.pinPosition.x,z:slot.pinPosition.z};
- return {plan:{metresPerUnit:1},bounds:{...g.bounds},atlasBounds:{...g.bounds},playBounds:{...g.bounds},ground,surface,greenBounds,shapes,paths:g.paths.map(p=>linePath(p.points)),pathWidth:g.paths[0]?.width??0,palette:{...g.palette},scenery:{trees},obstacles,boundaryStakes,wall:[],waterHeight:g.waterLevel??-Infinity,waterLevelAt:()=>g.waterLevel??-Infinity,bearing:0,
+ return {plan:{metresPerUnit:1},bounds:{...g.bounds},atlasBounds:{...g.bounds},playBounds:{...g.bounds},ground,surface,greenBounds,shapes,paths:g.paths.map(p=>linePath(p.points)),pathWidth:g.paths[0]?.width??0,palette:{...g.palette},scenery:{trees},obstacles,boundaryStakes,wall:[],waterHeight:g.waterLevel??-Infinity,waterLevelAt:()=>g.waterLevel??-Infinity,bearing:0,flyoverPoints:g.aimPoints.map(([x,z])=>({x,z})),
   tees:[tee],pins:[pin],lieAt:()=>null,isOutOfBounds:(x,z)=>ob.some(r=>contains([x,z],r)),
   aimTarget:p=>g.aimPoints.slice(0,-1).find(a=>a[0]>p.x+65)?(()=>{const a=g.aimPoints.slice(0,-1).find(a=>a[0]>p.x+65);return {x:a[0],z:a[1]}})():pin,
   airClearance:g.heightfield.cm.reduce((m,v)=>Math.max(m,v),0)/100+3,renderStep:1};
 }
-export function setupFor(slot,snapshot){const v=snapshot.windVector,mph=Math.hypot(v.x,v.z)/.44704;check(speed.has(snapshot.greenSpeed)&&v.y===0&&mph<=25&&snapshot.windModel.id==='fixed'&&snapshot.windModel.version==='1.0.0','unsupported conditions');
- const result={tee:slot.teeId,pin:slot.pinId,greenSpeed:speed.get(snapshot.greenSpeed),windProfile:{windModel:'fixed',windAngle:Math.atan2(v.z,v.x)*180/Math.PI,mph,windSeed:snapshot.seedNamespace+':'+snapshot.seed},
+export function setupFor(slot,snapshot){const v=snapshot.windVector,mph=Math.hypot(v.x,v.z)/.44704;check(speed.has(snapshot.greenSpeed)&&v.y===0&&mph<=25&&((snapshot.windModel.id==='fixed'&&snapshot.windModel.version==='1.0.0')||(snapshot.windModel.id===Wind.windModel&&snapshot.windModel.version==='3.0.0')),'unsupported conditions');
+ const result={tee:slot.teeId,pin:slot.pinId,greenSpeed:speed.get(snapshot.greenSpeed),windProfile:{windModel:snapshot.windModel.id,windAngle:Math.atan2(v.z,v.x)*180/Math.PI,mph,windSeed:snapshot.seedNamespace+':'+snapshot.seed},
  dailyWeather:{sky:snapshot.precipitation==='wet'?'rain':'clear',recentPrecipMm:snapshot.precipitation==='wet'?10:snapshot.precipitation==='dry'?0:3,mph},allowDriverOverdrive:true,allowChipShots:true,allowTexasWedge:true};
- const vector=Wind.createWind(result.windProfile).sample(0,0);check(Math.hypot(vector.x-v.x,vector.z-v.z)<1e-9,'wind conversion mismatch');return result
+ const vector=Wind.createWind(result.windProfile).sample(0,0);if(snapshot.windModel.id==='fixed')check(Math.hypot(vector.x-v.x,vector.z-v.z)<1e-9,'wind conversion mismatch');return result
 }
 // All trust roots are a separate exact inventory generated at build, not caller-provided manifest fields.
 export async function createLabCatalog({packages,artifacts,admitted}){
@@ -53,12 +53,12 @@ export async function createLabCatalog({packages,artifacts,admitted}){
  function get(slug,teeId){const v=byId.get(slug)?.find(x=>x.pkg.manifest.layouts[0].slots[0].teeId===teeId);check(v,'unknown hole or tee');return v}
  function overview(slug){return byId.get(slug)?.[0]?.g}
  const list=current.map(p=>({slug:p.manifest.slug,name:p.manifest.displayName,par:p.manifest.holes[0].par,tees:p.manifest.holes[0].tees,pins:p.manifest.holes[0].pins}));
- async function open({slug,teeId,pinId,stimp=11,wind='calm',precipitation='neutral',sessionId='lab-practice'}){
-  const {pkg,g}=get(slug,teeId),m=pkg.manifest,h=m.holes[0];const pin=h.pins.find(p=>p.pinId===pinId);check(pin&&speed.has(stimp)&&['calm','cross','head','tail'].includes(wind)&&['neutral','dry','wet'].includes(precipitation),'invalid practice setup');
+ async function open({slug,teeId,pinId,stimp=11,wind='calm',windModel='fixed',precipitation='neutral',sessionId='lab-practice'}){
+  const {pkg,g}=get(slug,teeId),m=pkg.manifest,h=m.holes[0];const pin=h.pins.find(p=>p.pinId===pinId);check(pin&&speed.has(stimp)&&['calm','cross','head','tail'].includes(wind)&&['fixed',Wind.windModel].includes(windModel)&&['neutral','dry','wet'].includes(precipitation),'invalid practice setup');
   // Wind-to in common x/z frame: pure profiles, no live feed. Course north is explicit; rotate world cardinal names when authoring future profiles.
   const v={calm:[0,0],cross:[0,3.57632],head:[-3.57632,0],tail:[3.57632,0]}[wind];
-  const conditions=await C.sealConditions({contractVersion:'1.0.0',snapshotId:'lab-'+wind+'-'+stimp+'-'+pinId+'-'+precipitation,course:C.courseReference(pkg),realm:REALM,clock:C.challengeWindow('2027-03-14',m.timeZone),
-   ...m.conditions,windModel:policy('fixed'),source:'configured',seed:'lab-fixed',temperatureC:15,precipitation,greenSpeed:stimp,windVector:{x:v[0],y:0,z:v[1]},pins:[{holeId:h.holeId,pinId,position:pin.position}]},pkg);
+  const conditions=await C.sealConditions({contractVersion:'1.0.0',snapshotId:'lab-'+wind+'-'+windModel+'-'+stimp+'-'+pinId+'-'+precipitation,course:C.courseReference(pkg),realm:REALM,clock:C.challengeWindow('2027-03-14',m.timeZone),
+   ...m.conditions,windModel:{id:windModel,version:windModel==='fixed'?'1.0.0':'3.0.0'},source:'configured',seed:windModel==='fixed'?'lab-fixed':'lab-gust',temperatureC:15,precipitation,greenSpeed:stimp,windVector:{x:v[0],y:0,z:v[1]},pins:[{holeId:h.holeId,pinId,position:pin.position}]},pkg);
   const context=await C.createContext({pkg,conditions,realm:REALM,engine:ENGINE,provider:PROVIDER,kind:'practice',modeId:'choose-hole',layoutId:m.layouts[0].layoutId,holeIds:[h.holeId],practiceSessionId:sessionId},{at:AT});
   const c=context.context,slot=c.lineup[0],course=courseAdapter(g,slot),setup=setupFor(slot,conditions.snapshot);
   const session=createSession({lineup:c.lineup,courseFor:()=>course,setupFor:()=>setup,contextRef:{courseId:m.courseId,contextSha256:context.contextSha256,engine:ENGINE}});
