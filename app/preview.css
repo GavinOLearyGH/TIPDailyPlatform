@@ -1,0 +1,27 @@
+body{margin:0}
+.preview-layout{display:grid;gap:16px;padding-top:24px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.intro{padding:4px 0 2px}
+.eyebrow{color:var(--tip-brand-green);font-size:.8125rem;font-weight:750;margin:0 0 8px}
+h1{font-size:clamp(1.65rem,6vw,2rem);line-height:1.12;letter-spacing:-.035em;color:var(--tip-heading);margin:0}
+.intro>p:last-child{margin:10px 0 0;color:var(--tip-muted);max-width:38ch}
+h2{font-size:1.125rem;line-height:1.3;margin:0;color:var(--tip-heading)}
+.tip-card p{margin:9px 0 0;font-size:.9375rem;line-height:1.5}
+.status-card{padding:20px}
+.status-heading{display:flex;align-items:center;gap:9px}
+.status-dot{height:9px;width:9px;background:var(--tip-brand-green);border-radius:50%;flex:none}
+.foundation-list{list-style:none;padding:0;margin:20px 0 0;display:grid}
+.foundation-list li{display:grid;gap:3px;padding:12px 0;border-top:1px solid var(--tip-border-subtle)}
+.foundation-list li:last-child{padding-bottom:0}
+.foundation-list strong{font-size:.9375rem;color:var(--tip-heading)}
+.foundation-list span{font-size:.875rem;color:var(--tip-muted)}
+.next-card{background:var(--tip-brand-soft);border-color:var(--tip-border-subtle)}
+.release-details{padding:0}
+.release-details summary{padding:14px 16px;min-height:48px;box-sizing:border-box;cursor:pointer;font-weight:700;color:var(--tip-heading);border-radius:var(--tip-radius-lg)}
+.release-details dl{margin:0;padding:0 16px}
+.release-details dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--tip-border-subtle);padding:9px 0;font-size:.875rem}
+.release-details dt{color:var(--tip-muted)}
+.release-details dd{margin:0;text-align:right;overflow-wrap:anywhere;color:var(--tip-text);font-weight:600;font-variant-numeric:tabular-nums}
+.release-details>p{padding:0 16px 16px}
+.footer-note{margin:0;text-align:center;color:var(--tip-muted);font-size:.8125rem}
+.unavailable{margin:0}
+@media(max-width:350px){.status-card{padding:16px}.release-details dl>div{flex-wrap:wrap}}

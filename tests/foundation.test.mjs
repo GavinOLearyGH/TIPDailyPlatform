@@ -1,0 +1,110 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile, readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {createPreviewServer} from '../scripts/preview.mjs';
+import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=path=>readFile(join(root,path));
+const json=async path=>JSON.parse(await read(path));
+const release=await json('release.json');
+const pins=await json('vendor/tipcore/pins.json');
+const engine=await json('engine/baseline.json');
+const registry=await json('vendor/tipcore/registry/products.json');
+test('release is explicitly preview-only and every game capability is disabled',()=>{
+ assert.equal(release.productId,'tipdaily');
+ assert.equal(release.displayVersion,'V0.1A');
+ assert.equal(release.environment,'preview');
+ assert.equal(release.previewPath,'/TIPDailyPlatform/');
+ assert.equal(release.productionApproval,null);
+ assert.equal(release.activityStatusIntegration,false);
+ assert.ok(Object.values(release.capabilities).every(v=>v===false));
+ assert.deepEqual(release.courseContract,{status:'awaiting-tipcore-approval',version:null});
+});
+test('reference engine is pinned exactly, not claimed integrated or live',()=>{
+ assert.equal(engine.commit,'b19a34243c050cda1acfbd1901477c6a7e0c462e');
+ assert.equal(engine.release,'0.3.0-8fab16d21f');
+ assert.equal(engine.sourceStatus,'reference-only');
+ assert.equal(engine.repository,release.engineReference.repository);
+ assert.equal(engine.commit,release.engineReference.commit);
+ assert.equal(engine.release,release.engineReference.build);
+ assert.equal(engine.runtimeIntegrated,false);
+ assert.equal(release.engineReference.runtimeIntegrated,false);
+ assert.equal(engine.coreTreeSha,'e9e593c159c55d86dbdf2cfeecd56be82cdb0fb4');
+ assert.equal(engine.coreInventory.length,29);
+ assert.equal(new Set(engine.coreInventory.map(x=>x.path)).size,29);
+ for(const item of engine.coreInventory){assert.match(item.path,/^core\/[a-z-]+\.mjs$/);assert.match(item.gitBlobSha,/^[a-f0-9]{40}$/);assert.ok(item.size>0);}
+});
+test('all vendored TIPCore files retain their pinned exact Git blob bytes',async()=>{
+ assert.equal(pins.version,'0.1.7');
+ assert.equal(pins.commit,'a9bf9f079b0ac10750f649145c5f4a84d80c99d4');
+ assert.equal(pins.commit,release.pinnedCoreCommit);
+ assert.equal((await json('vendor/tipcore/package.json')).version,pins.version);
+ for(const [p,sha] of Object.entries(pins.blobSha1)){
+  const b=await read('vendor/tipcore/'+p);
+  assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),sha,p);
+ }
+});
+test('registry retains seven approved products; platform does not override routes',()=>{
+ assert.deepEqual(validateRegistry(registry),[]);
+ assert.deepEqual(registry.menuProductIds,['tipdaily','tipwars','tipdots','tipstudio','tipcoach','tip7','tip9']);
+ const daily=registry.products.find(p=>p.id==='tipdaily');
+ assert.equal(daily.productionUrl,'https://www.theirishpar.com/DailyChallenge/');
+ assert.equal(daily.previewUrl,'https://gavinolearygh.github.io/TIPOS_V3.0/daily-challenge/');
+ assert.equal(registry.designSystemVersion,release.designSystemVersion);
+ assert.equal(registry.registryVersion,release.registryVersion);
+});
+test('artifact contains only expected static preview files (no engine, data, activity or secrets)',async()=>{
+ const manifest=await json('dist/artifact-manifest.json');
+ const expected=[
+  '.nojekyll','index.html','404.html','release.json','app/main.mjs','app/preview.css','app/release.generated.mjs',
+  'vendor/tipcore/registry/products.generated.mjs','vendor/tipcore/registry/registry.mjs',
+  'vendor/tipcore/components/app-header/tip-shell-v1.1.css','vendor/tipcore/components/product-menu/product-menu.mjs',
+  'vendor/tipcore/components/product-menu/menu.css','vendor/tipcore/design/tokens.css',
+  'vendor/tipcore/design/reference-components.css','vendor/tipcore/design/focus.css',
+  'vendor/tipcore/assets/identity/favicon.ico','vendor/tipcore/assets/identity/favicon-32.png',
+  'vendor/tipcore/assets/identity/apple-touch-icon.png'
+ ].sort();
+ assert.deepEqual(Object.keys(manifest.sha256).sort(),expected);
+ const actual=(await readdir(join(root,'dist'),{recursive:true,withFileTypes:true})).filter(e=>e.isFile())
+  .map(e=>join(e.parentPath??e.path,e.name).slice(join(root,'dist').length+1)).sort();
+ assert.deepEqual(actual,[...expected,'artifact-manifest.json'].sort());
+ for(const [p,hash] of Object.entries(manifest.sha256))assert.equal(createHash('sha256').update(await read('dist/'+p)).digest('hex'),hash,p);
+ assert.deepEqual(await json('dist/release.json'),release);
+});
+test('app has no network, persistence or service-worker code and discovery remains off',async()=>{
+ const html=(await read('dist/index.html')).toString();
+ const js=(await read('dist/app/main.mjs')).toString();
+ assert.match(html,/connect-src 'none'/);
+ assert.match(html,/worker-src 'none'/);
+ assert.match(html,/form-action 'none'/);
+ assert.match(html,/<meta name="robots" content="noindex, nofollow">/);
+ assert.match(html,/<title>TIPDaily \| The Irish Par<\/title>/);
+ assert.doesNotMatch(html,/(?:src|href)="(?:https?:|\/\/)/i);
+ assert.doesNotMatch(js,/\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB|serviceWorker|caches|publishActivity)\b/);
+ assert.match(js,/discoveryEnabled:\s*false/);
+ assert.match(js,/beforeNavigate:\s*\(\) => false/);
+});
+test('preview serves subpath with correct types and denies unregistered routes/mutations',async t=>{
+ const server=createPreviewServer();
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const url='http://127.0.0.1:'+server.address().port;
+ const home=await fetch(url+release.previewPath);
+ assert.equal(home.status,200);assert.match(await home.text(),/Multi-course foundation/);
+ const script=await fetch(url+release.previewPath+'app/main.mjs');
+ assert.equal(script.status,200);assert.match(script.headers.get('content-type'),/javascript/);
+ for(const path of ['/TIPOS_V3.0/daily-challenge/','/TIPDailyPlatform/courses/unknown/','/TIPDailyPlatform/engine/baseline.json','/TIPDailyPlatform/../README.md']){
+  const answer=await fetch(url+path);assert.equal(answer.status,404);assert.match(await answer.text(),/No round has been created/);
+ }
+ assert.equal((await fetch(url+release.previewPath,{method:'POST'})).status,405);
+});
+test('two successive builds yield identical byte-level integrity manifests',async()=>{
+ const before=await read('dist/artifact-manifest.json');
+ execFileSync(process.execPath,['scripts/build.mjs'],{cwd:root});
+ const after=await read('dist/artifact-manifest.json');
+ assert.deepEqual(after,before);
+});

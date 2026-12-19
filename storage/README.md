@@ -1,0 +1,3 @@
+# Storage boundary — reserved for V0.1B
+
+Pages project paths share a browser origin. Reserve the distinct namespace `tipdaily-platform.preview.v1:` for future synthetic data. Require environment, stable course identity, competition and attempt identity at every persistence boundary. Wrong-course and incompatible version reads/writes must fail closed. V0.1A performs **no storage access** (including local/session storage, IndexedDB, Cache API, or Activity Status). Never read or clear other apps' local data or publish under the existing TIPDaily Activity Status key. No migration or production identity.

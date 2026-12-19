@@ -1,0 +1,161 @@
+{
+  "repository": "GavinOLearyGH/TIPOS_V3.0",
+  "commit": "b19a34243c050cda1acfbd1901477c6a7e0c462e",
+  "release": "0.3.0-8fab16d21f",
+  "sourcePath": "daily-challenge/course/releases/0.3.0-8fab16d21f",
+  "coreTreeSha": "e9e593c159c55d86dbdf2cfeecd56be82cdb0fb4",
+  "releaseTreeParts": {
+    "core": "e9e593c159c55d86dbdf2cfeecd56be82cdb0fb4",
+    "course": "c8c3ef62af2763e4e80e4e56027d5ad3c0946d0a",
+    "daily": "339009dac2c7b9109adc8789f9531e2be481ae52"
+  },
+  "sourceStatus": "reference-only",
+  "runtimeIntegrated": false,
+  "coreInventory": [
+    {
+      "path": "core/build-info.mjs",
+      "gitBlobSha": "1c3a4de51f59afffd3311254041e1c1db60892ae",
+      "size": 75
+    },
+    {
+      "path": "core/challenge-share.mjs",
+      "gitBlobSha": "a0f3b1e99ac3183fad049da0fe7c4b3cc746b148",
+      "size": 2404
+    },
+    {
+      "path": "core/club-lie.mjs",
+      "gitBlobSha": "ee4393187d8e7b2890204fa40fbae29b703e75c6",
+      "size": 2181
+    },
+    {
+      "path": "core/club-theme.mjs",
+      "gitBlobSha": "143b0a7ed980757c00b210fbfaa3916c4c765ab0",
+      "size": 1566
+    },
+    {
+      "path": "core/competition.mjs",
+      "gitBlobSha": "e7d442b44e937c4de592170a7e9a52d1316d56e3",
+      "size": 15085
+    },
+    {
+      "path": "core/controls.mjs",
+      "gitBlobSha": "d52bd19e3c4ae4400717d6158d213be859b8aef5",
+      "size": 4080
+    },
+    {
+      "path": "core/course.mjs",
+      "gitBlobSha": "34204e261ce2154ca8477bb84f6d7bbd7c4d4187",
+      "size": 5535
+    },
+    {
+      "path": "core/daily-client.mjs",
+      "gitBlobSha": "8e992a31e9115fdb9b5e80a8297d51dbfd0fb30c",
+      "size": 7945
+    },
+    {
+      "path": "core/daily-weather.mjs",
+      "gitBlobSha": "a87ad7dcdc45afdfdf4a10003555ba06fc38dcdf",
+      "size": 2874
+    },
+    {
+      "path": "core/display-name.mjs",
+      "gitBlobSha": "f7c15587c0a0c62747bb8e42954654e34d33b352",
+      "size": 622
+    },
+    {
+      "path": "core/execution.mjs",
+      "gitBlobSha": "3c3eda8756895a153dd53775f043e9ee8cc3033e",
+      "size": 6569
+    },
+    {
+      "path": "core/geometry.mjs",
+      "gitBlobSha": "77e961e1cebd5ab99fa65f2cbfe9d8c727947d02",
+      "size": 2659
+    },
+    {
+      "path": "core/navigation.mjs",
+      "gitBlobSha": "35c9805c5a061d8a76d18fcbb5f601e19a5bf097",
+      "size": 772
+    },
+    {
+      "path": "core/physics.mjs",
+      "gitBlobSha": "9ce8d690a2673ce10d4dbd777310d2585d3e65b6",
+      "size": 29222
+    },
+    {
+      "path": "core/play-device.mjs",
+      "gitBlobSha": "599c3495610994ec581051525b5056b26aa28271",
+      "size": 768
+    },
+    {
+      "path": "core/practice-pin.mjs",
+      "gitBlobSha": "dc0f64e2c48e10f25fbd51d488fa6003fcc0766e",
+      "size": 423
+    },
+    {
+      "path": "core/renderer.mjs",
+      "gitBlobSha": "28ddfe838904c6f19c20959afbed6886c71f4b66",
+      "size": 31725
+    },
+    {
+      "path": "core/round.mjs",
+      "gitBlobSha": "c58bebe9e8a8f39e87ce517e04a2d84dcaf62302",
+      "size": 7140
+    },
+    {
+      "path": "core/scoring-highlights.mjs",
+      "gitBlobSha": "3a84eade160c384e583a5ea4a5e8c5c8d2422251",
+      "size": 570
+    },
+    {
+      "path": "core/series.mjs",
+      "gitBlobSha": "acbde9847167ee3dc35b0f6826e85512e77033b0",
+      "size": 2354
+    },
+    {
+      "path": "core/short-game.mjs",
+      "gitBlobSha": "8e4341c7d38834f60045ee25b6e1d8b080b5017a",
+      "size": 4550
+    },
+    {
+      "path": "core/shot-hud.mjs",
+      "gitBlobSha": "3e26f7820735e069a1e5f56ef4a942cc1f46bb0e",
+      "size": 4275
+    },
+    {
+      "path": "core/sky.mjs",
+      "gitBlobSha": "3ab7f36daf9ee06ae361d95f4892841e0a2eb12b",
+      "size": 2963
+    },
+    {
+      "path": "core/terrain-tiles.mjs",
+      "gitBlobSha": "3fa0612145b375d8754e3a05020d9cca5d55383e",
+      "size": 8582
+    },
+    {
+      "path": "core/updates.mjs",
+      "gitBlobSha": "c876ef033cbf6a4eadc362f6e2451e8e3de9a575",
+      "size": 544
+    },
+    {
+      "path": "core/view-controls.mjs",
+      "gitBlobSha": "6b2128e977ce87754171fde3813040be278d7b1f",
+      "size": 183
+    },
+    {
+      "path": "core/visuals.mjs",
+      "gitBlobSha": "83ca4438abffcc5f4a2538fdfa44bf45efe845ad",
+      "size": 18504
+    },
+    {
+      "path": "core/wind-setup.mjs",
+      "gitBlobSha": "d0399f7435d492865897458722765aa1d6e7c954",
+      "size": 515
+    },
+    {
+      "path": "core/wind.mjs",
+      "gitBlobSha": "4d8b47dcd0292f5e76e6b47597afc1f5bdf13f8f",
+      "size": 5276
+    }
+  ]
+}
