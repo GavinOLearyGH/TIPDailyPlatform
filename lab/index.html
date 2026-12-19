@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-tip-focus="0.1.4" data-tip-theme="heritage">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F5F2E9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>TIPDaily — Course Lab | The Irish Par</title>
+<link rel="icon" href="../vendor/tipcore/assets/identity/favicon.ico">
+<link rel="stylesheet" href="../vendor/tipcore/design/tokens.css"><link rel="stylesheet" href="../vendor/tipcore/design/reference-components.css"><link rel="stylesheet" href="../vendor/tipcore/components/app-header/tip-shell-v1.1.css"><link rel="stylesheet" href="../vendor/tipcore/components/product-menu/menu.css"><link rel="stylesheet" href="../lab/lab.css"><link rel="stylesheet" href="../vendor/tipcore/design/focus.css">
+<script type="module" src="../lab/main.mjs"></script>
+</head>
+<body>
+<div class="tip-shell"><div id="header"></div>
+<main id="main" class="lab-shell">
+<section id="setup">
+<a class="back" href="../">Platform catalog</a>
+<p class="eyebrow">Playable Preview · V0.2B</p><h1 tabindex="-1">Course Lab</h1><p class="muted">Two synthetic validation holes. Practice only.</p>
+<div id="holes" class="hole-grid" role="group" aria-label="Choose a test hole"></div>
+<section id="configuration" class="tip-card" hidden>
+<h2 id="configuration-title">Practice setup</h2><canvas id="setup-plan" aria-label="Selected hole plan"></canvas>
+<div class="fields"><label>Tee<select id="tee"></select></label><label>Pin<select id="pin"></select></label><label>Wind<select id="wind"><option value="calm">Calm</option><option value="cross">8 mph crosswind</option><option value="head">8 mph headwind</option><option value="tail">8 mph tailwind</option></select></label><label>Green speed<select id="stimp"><option>9</option><option>10</option><option selected>11</option><option>12</option><option>13</option><option>14</option></select></label><label>Ground<select id="precipitation"><option value="neutral">Neutral</option><option value="dry">Dry</option><option value="wet">Wet</option></select></label></div>
+<button id="start" class="tip-button tip-button--primary tip-button--block" type="button">Play hole</button>
+</section>
+<p id="setup-status" role="status">Validating course packages…</p>
+</section>
+<section id="game" hidden>
+<div class="game-head"><button class="text-button" type="button" id="leave">‹ Course Lab</button><span id="practice-label">Practice only</span></div>
+<h1 id="hole-title" tabindex="-1">Practice</h1>
+<div class="hud"><div><span>To pin</span><strong id="distance">—</strong></div><div><span>Lie</span><strong id="lie">—</strong></div><div><span>Strokes</span><strong id="strokes">0</strong></div><div><span>Wind</span><strong id="wind-read">Calm</strong></div></div>
+<div id="scene" class="scene"><canvas id="course-view" aria-label="Three-dimensional golf course"></canvas><div id="scene-label" class="scene-label">Shot view</div></div>
+<div class="view-row"><button id="shot-view" class="tip-button tip-button--secondary" type="button" aria-pressed="true">Shot view</button><button id="plan-view" class="tip-button tip-button--secondary" type="button" aria-pressed="false">Hole plan</button><button id="face-pin" class="tip-button tip-button--secondary" type="button">Face pin</button></div>
+<canvas id="hole-plan" aria-label="Overhead fairway and hazard map" hidden></canvas>
+<div id="controls" class="tip-card controls">
+<div class="fields"><label>Club<select id="club"></select></label><label>Shot<select id="shot-type"><option value="">Standard</option><option value="chip-roll">Chip &amp; Roll</option><option value="chip-sit">Chip &amp; Sit</option><option value="chip-spin">Chip &amp; Spin</option></select></label></div>
+<div class="range-label"><label for="aim">Aim offset</label><output id="aim-value">0°</output></div><input type="range" id="aim" min="-180" max="180" step=".25" value="0">
+<div class="range-label"><label for="power">Power</label><output id="power-value">100%</output></div><input type="range" id="power" min="2.5" max="110" step=".05" value="100">
+<div id="timing-meter" role="meter" aria-label="Strike timing" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><div id="clean-zone"></div><div id="timing-dot"></div></div>
+<button id="strike" type="button" class="tip-button tip-button--primary tip-button--block">Start swing</button>
+<details id="technical"><summary>Lab controls</summary><label class="check"><input id="manual" type="checkbox"> Set contact manually for testing</label><label id="contact-label">Contact <output id="contact-value">0</output><input id="contact" type="range" min="-1" max="1" value="0" step=".01"></label><p id="diagnostics"></p></details>
+</div>
+<p id="shot-status" role="status" aria-live="polite">Ready to play.</p>
+<div id="result" class="tip-card" hidden><h2>Hole complete</h2><p id="result-score"></p><button id="again" class="tip-button tip-button--primary tip-button--block" type="button">Play again</button></div>
+</section>
+</main></div>
+</body></html>

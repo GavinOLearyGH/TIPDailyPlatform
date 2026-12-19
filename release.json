@@ -1,8 +1,8 @@
 {
   "productId": "tipdaily",
-  "productVersion": "0.1.0-alpha.2",
-  "displayVersion": "V0.1B",
-  "phase": "multi-course-foundation",
+  "productVersion": "0.2.0-alpha.2",
+  "displayVersion": "V0.2B",
+  "phase": "course-construction-lab",
   "environment": "preview",
   "designSystemVersion": "1.1.0",
   "tipCoreVersion": "0.1.7",
@@ -28,7 +28,7 @@
   "productionApproval": null,
   "capabilities": {
     "courseSelection": true,
-    "gameplay": false,
+    "gameplay": true,
     "persistence": false,
     "network": false,
     "authentication": false,
@@ -36,6 +36,15 @@
     "productDiscovery": false,
     "installation": false,
     "syntheticInMemoryRecords": true,
-    "mockAccess": true
+    "mockAccess": true,
+    "labPractice": true,
+    "officialPlay": false
+  },
+  "engine": {
+    "buildId": "tipdaily-engine-0.1.0",
+    "artifactSha256": "42c8193caeda8adcbf1e687766d36d6884637f5e707ae0a6df5f1e22a91835d5",
+    "providerId": "tipdaily-standalone",
+    "providerVersion": "1.0.0",
+    "previewPracticeOnly": true
   }
 }
