@@ -60,7 +60,7 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
-  ...['tiplinks/index.html','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/data.generated.mjs'],
+  ...['tiplinks/index.html','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/data.generated.mjs','tiplinks/data-g2.generated.mjs','tiplinks/opening-g2.mjs','lab/main-tiplinks-g2.mjs'],
   ...['connected/index.html','connected/world.mjs','connected/data.generated.mjs'],
   ...['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'].map(n=>'terrain/'+n),
   'app/public-fixtures.generated.mjs','courses/catalog.mjs','storage/simulated-store.mjs','access/mock.mjs',
@@ -80,6 +80,9 @@ test('artifact contains only expected static preview files (only pinned lab engi
  assert.deepEqual(actual,[...expected,'artifact-manifest.json'].sort());
  for(const [p,hash] of Object.entries(manifest.sha256))assert.equal(createHash('sha256').update(await read('dist/'+p)).digest('hex'),hash,p);
  assert.deepEqual(await json('dist/release.json'),release);
+ assert.equal(manifest.sha256['tiplinks/data-g2.generated.mjs'],manifest.sha256['tiplinks/data.generated.mjs']);
+ assert.equal(manifest.sha256['tiplinks/opening-g2.mjs'],manifest.sha256['tiplinks/opening.mjs']);
+ assert.equal(manifest.sha256['lab/main-tiplinks-g2.mjs'],manifest.sha256['lab/main.mjs']);
 });
 test('app has no network, persistence or service-worker code and discovery remains off',async()=>{
  const html=(await read('dist/index.html')).toString();

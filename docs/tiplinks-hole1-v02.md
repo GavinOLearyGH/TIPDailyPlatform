@@ -12,6 +12,8 @@ Architectural practice preview, not an approved finished course. Scope: TIPDaily
 
 ## Preview and verification
 
+Revision-specific preview entry, landscape and geometry module URLs avoid mixing previously cached V0.1 data with V0.2; the browser checks the admitted geometry/package revision.
+
 Existing TIPLinks route: /TIPDailyPlatform/tiplinks/. Build and automated regressions include unchanged engine and contract byte pins, V0.1 routing, geometry grade, actual terrain seam and shot-camera visibility, playability of both lines and bunker, recovery and putting, deterministic scenery and budget. Browser suite checks normal-motion flight trace active and cleared after rest, Patchman preserved, and mobile portrait/landscape and desktop.
 
 ## Outstanding visual work

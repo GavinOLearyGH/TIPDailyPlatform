@@ -100,10 +100,15 @@ const connectedHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('‹ Course Lab','‹ World proof');
 await writeFile(join(dist,'connected/index.html'),connectedHtml);
 await writeFile(join(dist,'tiplinks/data.generated.mjs'),js('openingData',openingData));
+// Publish the paired TIPLinks module graph at revision-specific URLs. A returning
+// browser must not mix an older, cached geometry package with the new landscape.
+await cp(join(dist,'tiplinks/data.generated.mjs'),join(dist,'tiplinks/data-g2.generated.mjs'));
+await cp(join(dist,'tiplinks/opening.mjs'),join(dist,'tiplinks/opening-g2.mjs'));
+await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-g2.mjs'));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
  .replace('Playable Preview · V0.2B.6','Landscape &amp; architectural character · V0.2')
- .replace('src="../lab/main.mjs"','src="../lab/main.mjs?v=tiplinks-opening-v0.2"')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-g2.mjs"')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
  .replace('Two synthetic validation holes. Practice only.','Play the opening hole. Refined landscape practice preview.')
  .replace('Choose a test hole','Choose a hole')

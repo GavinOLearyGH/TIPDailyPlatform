@@ -8,7 +8,7 @@ try{
  browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1280,height:900}]){
   const ctx=await browser.newContext({viewport,hasTouch:viewport.width!==1280,reducedMotion:viewport.width===390?'no-preference':'reduce',serviceWorkers:'block'}),p=await ctx.newPage(),errors=[],external=[];
-  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
+  p.on('pageerror',e=>errors.push(e.message));await p.route(url=>/\/tiplinks\/(?:data\.generated|opening)\.mjs$/.test(url.pathname),r=>r.abort());p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
   // Include the mobile share URL that previously triggered the query/hash
   // guard and a decorated index.html URL with attempted route overrides.
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
@@ -23,6 +23,7 @@ try{
    await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption('wsw');await p.locator('#pin').selectOption('rear-right');await p.locator('#start').click();
    await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
    assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
+   assert.match(await p.locator('#diagnostics').textContent(),/tiplinks-opening-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/);
    const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
    if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-'+viewport.width+'.png'});
    await p.locator('#expand-course').click();assert.equal(await p.locator('#expand-course').getAttribute('aria-pressed'),'true');await p.locator('#expand-course').click();
