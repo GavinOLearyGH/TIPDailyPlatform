@@ -109,7 +109,7 @@ export function visualMaterial(x,z,h=elevation(x,z)){
 }
 const colors=Object.freeze({
  sea:[.16,.35,.40],sand:[.74,.65,.45],rock:[.43,.43,.39],
- marram:[.59,.54,.27],gorse:[.40,.40,.13],heather:[.39,.32,.31],
+ marram:[.62,.57,.32],gorse:[.48,.46,.19],heather:[.43,.39,.34],
  'ridge-grass':[.35,.45,.25],grass:[.40,.49,.26],mountain:[.34,.40,.39]
 });
 export function groundColor(x,z,h=elevation(x,z)){
@@ -118,10 +118,10 @@ export function groundColor(x,z,h=elevation(x,z)){
  let c=colors.grass.slice();
  const tint=(material,amount)=>{c=c.map((v,i)=>mix(v,colors[material][i],clamp(amount)))};
  tint('ridge-grass',w.ridge);
- tint('marram',w.marram*.9);tint('gorse',w.gorse*.9);tint('heather',w.heather*.82);
+ tint('marram',w.marram*.95);tint('gorse',w.gorse*.80);tint('heather',w.heather*.55);
  tint('sand',w.sand);tint('rock',w.rock);
  // The distant hills carry muted dark rock/grass, not an alpine snow line.
- tint('mountain',smooth(42,155,h)*smooth(2200,3100,x));
+ tint('mountain',smooth(100,325,h)*smooth(2200,3100,x)*(.85+.13*noise(x,z,160)));
  const variation=.045*noise(x,z,37)+.018*noise(x,z,12);
  return c.map((v,i)=>clamp(v+variation*(i===2?.75:1)));
 }
@@ -129,6 +129,7 @@ export const viewpoints=Object.freeze([
  {id:'estate',name:'Estate aerial',mode:'aerial',x:1040,z:790,yaw:1.26,pitch:.52,distance:2150},
  {id:'headland',name:'Headland',mode:'ground',x:350,z:245,yaw:2.0,pitch:.02},
  {id:'dunes',name:'Dune valley',mode:'ground',x:950,z:925,yaw:1.85,pitch:.035},
+ {id:'panorama',name:'Dune panorama',mode:'ground',x:950,z:1000,yaw:1.45,pitch:.015},
  {id:'lowland',name:'Inland valleys',mode:'ground',x:1430,z:1160,yaw:1.45,pitch:.015},
  {id:'ridge',name:'Inland ridge',mode:'ground',x:1570,z:265,yaw:4.08,pitch:-.045},
  {id:'shore',name:'Coastal edge',mode:'ground',x:605,z:1155,yaw:.7,pitch:.025},

@@ -1,10 +1,10 @@
-import {SITE,sampleHeight,viewpoints} from './model.mjs?v=0.2.0';
-import {createPlan} from './plan.mjs?v=0.2.0';
-import {createViewer} from './viewer.mjs?v=0.2.0';
+import {SITE,sampleHeight,viewpoints} from './model.mjs?v=0.2.1';
+import {createPlan} from './plan.mjs?v=0.2.1';
+import {createViewer} from './viewer.mjs?v=0.2.1';
 const $=id=>document.getElementById(id),world=$('world'),map=$('map'),stage=$('stage'),status=$('status');
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const plan=createPlan();
-let mode='aerial',camera={...viewpoints[0]},groundCamera={...viewpoints[2]},aerialCamera={...viewpoints[0]},viewer,raf;
+let mode='aerial',camera={...viewpoints[0]},groundCamera={...viewpoints.find(p=>p.id==='panorama')},aerialCamera={...viewpoints[0]},viewer,raf;
 for(const p of viewpoints){const option=document.createElement('option');option.value=p.id;option.textContent=p.name;$('viewpoint').append(option)}
 const custom=document.createElement('option');custom.value='custom';custom.textContent='Selected location';custom.hidden=true;$('viewpoint').append(custom);
 $('elevation-range').textContent='0–'+plan.stats.max.toFixed(1)+' m land';
@@ -37,7 +37,7 @@ function setPreset(p){
 }
 for(const m of ['aerial','ground','plan'])$(m).addEventListener('click',()=>switchMode(m));
 $('viewpoint').addEventListener('change',()=>{const p=viewpoints.find(v=>v.id===$('viewpoint').value);if(p)setPreset(p)});
-$('reset').addEventListener('click',()=>{groundCamera={...viewpoints[2]};aerialCamera={...viewpoints[0]};camera={...aerialCamera};mode='plan';status.textContent='';switchMode('aerial')});
+$('reset').addEventListener('click',()=>{groundCamera={...viewpoints.find(p=>p.id==='panorama')};aerialCamera={...viewpoints[0]};camera={...aerialCamera};mode='plan';status.textContent='';switchMode('aerial')});
 function zoom(f){if(mode==='aerial'){camera.distance=clamp(camera.distance*f,600,4400);queue()}}
 $('zoom-in').addEventListener('click',()=>zoom(.83));$('zoom-out').addEventListener('click',()=>zoom(1.2));
 world.addEventListener('wheel',e=>{if(mode==='aerial'){e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-250,250)*.0018))}},{passive:false});

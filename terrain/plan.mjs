@@ -1,4 +1,4 @@
-import {SITE,elevation,sampleHeight,viewpoints,noise} from './model.mjs?v=0.2.0';
+import {SITE,elevation,sampleHeight,viewpoints,noise} from './model.mjs?v=0.2.1';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const nx=SITE.width/SITE.step+1,nz=SITE.depth/SITE.step+1;
 export function createPlan(){
