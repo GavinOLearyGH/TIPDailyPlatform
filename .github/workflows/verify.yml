@@ -21,3 +21,4 @@ jobs:
       - run: npm run test:browser
       - run: npm run test:engine-browser
       - run: npm run test:lab-browser
+      - run: npm run test:terrain-browser

@@ -1,0 +1,51 @@
+import {SITE,elevation,sampleHeight,viewpoints,noise} from './model.mjs';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const nx=SITE.width/SITE.step+1,nz=SITE.depth/SITE.step+1;
+export function createPlan(){
+ const heights=new Float32Array(nx*nz);let min=Infinity,max=-Infinity,land=0,gentle=0;
+ for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+  const x=i*SITE.step,z=j*SITE.step,h=elevation(x,z);heights[j*nx+i]=h;min=Math.min(min,h);max=Math.max(max,h);
+  if(h>0){land++;if(Math.max(Math.abs(elevation(x+5,z)-h),Math.abs(elevation(x,z+5)-h))/5<.10)gentle++}
+ }
+ const base=document.createElement('canvas');base.width=nx;base.height=nz;
+ const ctx=base.getContext('2d'),pixels=ctx.createImageData(nx,nz);
+ for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+  const h=heights[j*nx+i],a=elevation(i*5-5,j*5),b=elevation(i*5,j*5+5),shade=clamp((a-h+b-h)*.025,-.14,.14);
+  const t=clamp(h/44),c=h<=0?[90+Math.max(0,h+18)*2,145+Math.max(0,h+18)*2,161+Math.max(0,h+18)*1.5]:[210-105*t,205-62*t,154-65*t];
+  pixels.data.set([...c.map(x=>clamp(Math.round(x+shade*255),0,255)),255],(j*nx+i)*4);
+ }
+ ctx.putImageData(pixels,0,0);
+ const contours=[];
+ for(let level=0;level<=45;level+=5){
+  const paths=[];
+  for(let j=0;j<nz-1;j++)for(let i=0;i<nx-1;i++){
+   const v=[heights[j*nx+i],heights[j*nx+i+1],heights[(j+1)*nx+i+1],heights[(j+1)*nx+i]];
+   const p=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],hits=[];
+   for(let a=0;a<4;a++){const b=(a+1)%4;if((v[a]>level)===(v[b]>level))continue;const t=(level-v[a])/(v[b]-v[a]);hits.push([p[a][0]+t*(p[b][0]-p[a][0]),p[a][1]+t*(p[b][1]-p[a][1])])}
+   if(hits.length===2)paths.push(hits);
+   if(hits.length===4){const center=v.reduce((s,h)=>s+h,0)/4;if((v[0]>level)===(center>level))paths.push([hits[0],hits[1]],[hits[2],hits[3]]);else paths.push([hits[0],hits[3]],[hits[1],hits[2]])}
+  }
+  contours.push({level,paths});
+ }
+ let bounds;
+ function render(canvas,state){
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
+  const c=canvas.getContext('2d');c.scale(dpr,dpr);const w=rect.width,h=rect.height;
+  const pad=w<500?14:26,scale=Math.min((w-2*pad)/SITE.width,(h-2*pad-50)/SITE.depth);
+  const x0=(w-SITE.width*scale)/2,z0=(h-SITE.depth*scale)/2;
+  bounds={x0,z0,scale};const X=x=>x0+x*scale,Z=z=>z0+z*scale;
+  c.fillStyle='#dce6e1';c.fillRect(0,0,w,h);c.drawImage(base,x0,z0,SITE.width*scale,SITE.depth*scale);
+  c.save();c.beginPath();c.rect(x0,z0,SITE.width*scale,SITE.depth*scale);c.clip();
+  for(const {level,paths} of contours){c.beginPath();for(const [a,b] of paths){c.moveTo(X(a[0]*5),Z(a[1]*5));c.lineTo(X(b[0]*5),Z(b[1]*5))}c.strokeStyle=level===0?'#f6f0d7':level%10===0?'#3d5a3a99':'#50654a70';c.lineWidth=level===0?1.4:level%10===0?.9:.5;c.stroke()}
+  const labels=[['ATLANTIC',70,815],['HEADLAND',345,165],['DUNES',735,900],['LOWLANDS',1450,1260],['INLAND RIDGE',1520,220]];
+  c.font=(w<500?'bold 9px':'bold 13px')+' system-ui';c.textAlign='center';c.textBaseline='middle';
+  for(const [name,x,z] of labels){const dx=X(x),dy=Z(z);c.lineWidth=3;c.strokeStyle='#e3e8cd';c.strokeText(name,dx,dy);c.fillStyle='#253c32';c.fillText(name,dx,dy)}
+  for(const v of viewpoints.filter(v=>v.mode==='ground')){c.beginPath();c.arc(X(v.x),Z(v.z),3.5,0,Math.PI*2);c.fillStyle='#fff9df';c.fill();c.strokeStyle='#173e30';c.lineWidth=1.5;c.stroke()}
+  if(state){c.beginPath();c.arc(X(state.x),Z(state.z),6,0,Math.PI*2);c.fillStyle='#cf8d43';c.fill();c.strokeStyle='white';c.lineWidth=2;c.stroke();}
+  c.restore();c.strokeStyle='#244333';c.lineWidth=1.2;c.strokeRect(x0,z0,SITE.width*scale,SITE.depth*scale);
+  const bar=250*scale,by=z0+SITE.depth*scale+17;c.fillStyle='#17392e';c.fillRect(x0,by,bar,3);c.fillRect(x0,by-3,1,8);c.fillRect(x0+bar,by-3,1,8);c.font='11px system-ui';c.textAlign='left';c.fillText('250 m',x0,by+14);
+  c.textAlign='right';c.fillText('2,000 m E–W',x0+SITE.width*scale,by+14);
+ }
+ function getPoint(canvas,event){if(!bounds)return null;const r=canvas.getBoundingClientRect(),x=(event.clientX-r.left-bounds.x0)/bounds.scale,z=(event.clientY-r.top-bounds.z0)/bounds.scale;return x>=0&&x<=SITE.width&&z>=0&&z<=SITE.depth?{x,z}:null}
+ return {render,getPoint,stats:{min,max,land,gentle,samples:heights.length}};
+}

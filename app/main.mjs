@@ -29,7 +29,8 @@ function home(){
  const checks=block('Foundation checks');
  checks.append(label('Daily competitions','Independent'),label('Simulated progress','Separate'),label('Archived configuration','Preserved'),label('Mock policy checks','4 models passed'));
  const lab=block('Course Lab');lab.append(node('p','Play the two original synthetic validation holes with the independent engine.'),link('Play test holes','lab/index.html','tip-button tip-button--primary tip-button--block'));
- main.replaceChildren(hero,lab,list,checks,releaseDetails());
+ const terrain=block('TIPLinks');terrain.append(node('p','Explore the continuous landscape before golf routing or hole design.'),link('Digital Terrain Study','terrain/index.html','tip-button tip-button--secondary tip-button--block'));
+ main.replaceChildren(hero,lab,terrain,list,checks,releaseDetails());
 }
 function releaseDetails(){
  const d=node('details',undefined,'tip-card release-details');d.append(node('summary','Release information'));
