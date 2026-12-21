@@ -1,4 +1,4 @@
-import {SITE,elevation,sampleHeight,groundColor,coastX,viewpoints} from './model.mjs';
+import {SITE,elevation,sampleHeight,groundColor,coastX,visualMaterial,noise} from './model.mjs?v=0.2.0';
 const rad=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function normalize(v){const a=Math.hypot(...v);return v.map(x=>x/a)}
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -23,7 +23,11 @@ void main(){
  gl_Position=uProjection*view;
 }`;
 const frag=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 varying vec3 vWorld,vColor,vNormal;
 varying float vWater,vDistance;
 uniform float uGround;
@@ -31,15 +35,15 @@ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 a=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(a),hash(a+vec2(1.,0.)),f.x),mix(hash(a+vec2(0.,1.)),hash(a+vec2(1.,1.)),f.x),f.y);}
 void main(){
  vec3 normal=normalize(vNormal);
- float light=.75+.28*max(0.,dot(normal,normalize(vec3(-.52,.65,.55))));
- float detail=(n(vWorld.xz*.22)-.5)*.07+(n(vWorld.xz*1.4)-.5)*.045;
+ float light=.52+.60*max(0.,dot(normal,normalize(vec3(-.60,.55,-.38))));
+ float detail=((n(vWorld.xz*.22)-.5)*.055+(n(vWorld.xz*1.4)-.5)*.035)*(1.-smoothstep(100.,1200.,vDistance));
  vec3 col=vColor*light+detail;
  if(vWater>.97){
   float ripples=sin(vWorld.x*.13+vWorld.z*.04+3.*n(vWorld.xz*.048))*.013;
   col=vColor+detail*.45+ripples;
  }
  vec3 haze=vec3(.66,.76,.78);
- float fog=smoothstep(mix(1900.,420.,uGround),mix(5700.,2900.,uGround),vDistance);
+ float fog=smoothstep(mix(2200.,850.,uGround),mix(9200.,8000.,uGround),vDistance);
  gl_FragColor=vec4(mix(col,haze,fog),1.);
 }`;
 export function createViewer(canvas){
@@ -70,8 +74,36 @@ export function createViewer(canvas){
   }
   let k=0;
   for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const a=j*cols+i,b=a+1,c=a+cols,e=c+1;idx.set([a,c,e,a,e,b],k);k+=6;}
+  uploadPatch(data,idx,x0,z0,w,d);
+ }
+ function uploadPatch(data,idx,x0,z0,w,d){
   const vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
   patches.push({vb,ib,count:idx.length,cx:x0+w/2,cz:z0+d/2,r:Math.hypot(w,d)/2});
+ }
+ // Sparse visual scrub only, attached to the same triangle-sampled world.
+ // Deliberately low clumps; no trees, collision volumes or hazard declarations.
+ function scrubPatch(x0,z0,w,d){
+  const data=[],ix=[];
+  for(let z=z0+8;z<z0+d;z+=16)for(let x=x0+8;x<x0+w;x+=16){
+   const px=x+5*noise(x+500,z,13),pz=z+5*noise(x,z-600,13),y=sampleHeight(px,pz);
+   if(y<2)continue;
+   const kind=visualMaterial(px,pz,y);
+   if(!['gorse','heather','marram'].includes(kind)||noise(x-100,z+900,13)<.14)continue;
+   const g=kind==='gorse',m=kind==='marram';
+   const color=g?[.34,.37,.11]:m?[.52,.49,.23]:[.34,.28,.29];
+   const h=(g?.69:m?.36:.28)+Math.abs(noise(px,pz,11))*(g?.68:.38);
+   const r=(g?1.1:m?.54:.7)+Math.abs(noise(px+300,pz,19))*(g?1.05:.65);
+   // Irregular low mound, with each lower ring vertex following local terrain.
+   const n=7,offset=data.length/10;
+   const push=(xx,yy,zz,norm,c)=>data.push(xx,yy,zz,...norm,...c,0);
+   push(px,y+h,pz,[0,1,0],color.map((v,i)=>v+(g&&i<2?.065:.018)));
+   for(let k=0;k<n;k++){
+    const a=2*Math.PI*k/n,rr=r*(.8+.21*noise(px+k*14,pz,17)),xx=px+Math.cos(a)*rr,zz=pz+Math.sin(a)*rr*.79;
+    push(xx,sampleHeight(xx,zz)+.09,zz,normalize([Math.cos(a),.65,Math.sin(a)]),color);
+   }
+   for(let k=0;k<n;k++)ix.push(offset,offset+1+k,offset+1+(k+1)%n);
+  }
+  if(ix.length)uploadPatch(new Float32Array(data),new Uint16Array(ix),x0,z0,w,d);
  }
  // 5 m mesh across the whole estate and a 500 m natural apron. Shared edges
  // use identical global sampling. The rendered apron is not part of the estate.
@@ -87,6 +119,7 @@ export function createViewer(canvas){
   }
   z+=depth;
  }
+ for(let z=0;z<SITE.depth;z+=500)for(let x=0;x<SITE.width;x+=500)scrubPatch(x,z,Math.min(500,SITE.width-x),Math.min(500,SITE.depth-z));
  // Ocean beyond the study: one large flat water surface, below the local mesh.
  const v=new Float32Array([-18000,-.08,-18000,0,1,0,.115,.29,.35,1, -500,-.08,-18000,0,1,0,.115,.29,.35,1,-18000,-.08,18000,0,1,0,.115,.29,.35,1,-500,-.08,18000,0,1,0,.115,.29,.35,1]);
  const vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array([0,2,3,0,3,1]),gl.STATIC_DRAW);

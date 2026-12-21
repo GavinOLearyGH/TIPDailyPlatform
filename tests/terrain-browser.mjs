@@ -13,13 +13,14 @@ try{
   await p.goto(base);await p.getByRole('link',{name:'Digital Terrain Study'}).click();
   await p.waitForFunction(()=>document.documentElement.dataset.terrainState==='ready',{},{timeout:60000});
   const stage=p.locator('#stage'),pixels=()=>p.locator('#world').screenshot();
-  assert.equal(await stage.getAttribute('data-view'),'aerial');assert.equal(await p.locator('#world').isVisible(),true);
+  assert.match(await p.locator('.eyebrow').textContent(),/V0.2/);assert.equal(await stage.getAttribute('data-view'),'aerial');assert.equal(await p.locator('#world').isVisible(),true);
   const initial=await pixels();
   await p.locator('#zoom-in').click();await p.waitForTimeout(350);assert.ok(!initial.equals(await pixels()),'actual aerial zoom pixels');
   await p.locator('#plan').click();await p.waitForTimeout(300);assert.equal(await stage.getAttribute('data-view'),'plan');assert.ok(!initial.equals(await p.locator('#map').screenshot()),'different topographic rendering');
   await p.locator('#viewpoint').selectOption('dunes');await p.waitForTimeout(300);assert.equal(await stage.getAttribute('data-view'),'ground');
   const ground=await pixels(),position=await p.locator('#position').textContent();await p.locator('[data-move="forward"]').click();await p.waitForTimeout(300);assert.notEqual(await p.locator('#position').textContent(),position);assert.ok(!ground.equals(await pixels()),'ground camera movement');
   await p.locator('#viewpoint').selectOption('ridge');await p.waitForTimeout(300);assert.ok(!ground.equals(await pixels()),'ridge differs from dunes');
+  const ridge=await pixels();await p.locator('#viewpoint').selectOption('mountain');await p.waitForTimeout(300);assert.ok(!ridge.equals(await pixels()),'mountain outlook differs from seaward ridge');
   await p.locator('#reset').click();await p.waitForTimeout(300);assert.equal(await stage.getAttribute('data-view'),'aerial');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
