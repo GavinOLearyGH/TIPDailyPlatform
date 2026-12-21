@@ -15,7 +15,7 @@ export async function compileLabs(source,{geometryFor=authorGeometry}={}){
   const hole={holeId:src.holeId,courseId:src.courseId,name:src.name,par:src.par,availability:'active',visibility:'public',frameId:'local',geometryRevision:src.geometryRevision,geometryArtifactId:'geometry',assetIds:[],tees,pins};
   validatePlacements(geometry,hole);
   for(const tee of tees){
-   const primary=tee.teeId==='standard',packageVersion=primary?'1.0.0':'1.1.0',revision=primary?'standard-v1':'forward-v1';
+   const primary=tee.teeId==='standard',packageVersion=primary?(src.packageVersion??'1.0.0'):'1.1.0',revision=primary?(src.layoutRevision??'standard-v1'):'forward-v1';
    const m={contractVersion:'1.0.0',courseId:src.courseId,packageVersion,purpose:'playable',lifecycle:'active',slug:src.slug,displayName:src.name,aliases:[],ownerRef:'the-irish-par',visibility:'public',timeZone:'UTC',localReset:'00:00',
      engine:{providerId:PROVIDER.id,providerVersion:PROVIDER.version,supportedBuilds:[ENGINE]},frame:{frameId:'local',units:'metres',horizontalAxes:'xz',upAxis:'+y',heading:'radians-from-positive-x-toward-positive-z',northHeadingRadians:src.northHeadingRadians,origin:{x:0,y:0,z:0},min:{x:geometry.bounds.minX,y:-50,z:geometry.bounds.minZ},max:{x:geometry.bounds.maxX,y:50,z:geometry.bounds.maxZ}},
      capabilities:{standalone:true,connectedWorld:false,drivingRange:false},holes:[hole],layouts:[{layoutId:'lab-practice',name:'Technical practice',revision,availability:'active',visibility:'public',slots:[{position:1,localNumber:1,holeId:hole.holeId,teeId:tee.teeId}]}],

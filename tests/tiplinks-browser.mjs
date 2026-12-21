@@ -7,14 +7,14 @@ let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1280,height:900}]){
-  const ctx=await browser.newContext({viewport,hasTouch:viewport.width!==1280,reducedMotion:'reduce',serviceWorkers:'block'}),p=await ctx.newPage(),errors=[],external=[];
+  const ctx=await browser.newContext({viewport,hasTouch:viewport.width!==1280,reducedMotion:viewport.width===390?'no-preference':'reduce',serviceWorkers:'block'}),p=await ctx.newPage(),errors=[],external=[];
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
   // Include the mobile share URL that previously triggered the query/hash
   // guard and a decorated index.html URL with attempted route overrides.
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
   await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
-  assert.equal(await p.locator('.hole-choice').count(),1);
+  assert.equal(await p.locator('.hole-choice').count(),1);assert.match(await p.locator('#setup .eyebrow').textContent(),/V0.2/);
   assert.equal(await p.locator('[data-slug="tiplinks-hole-1"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#pin').inputValue(),'centre');
   console.log('PASS TIPLinks route, inert link metadata and default selection '+route);
@@ -30,9 +30,15 @@ try{
    if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-green-'+viewport.width+'.png'});
    await p.locator('#shot-view').click();await p.locator('#plan-view').click();assert.equal(await p.locator('#hole-plan').isVisible(),true);await p.locator('#close-plan').click();
    await p.locator('#club').selectOption('Driver');await p.locator('#technical summary').click();await p.locator('#manual').check();await p.locator('#manual-strike').click();
+   if(viewport.width===390){await p.waitForFunction(()=>document.documentElement.dataset.labState==='shot'&&Number(document.querySelector('#course-view').dataset.flightTrailPoints)>2,{},{timeout:30000});console.log('PASS active ball flight trail visible');}
    await p.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState)&&document.querySelector('#strokes').textContent!=='0',{},{timeout:60000});
    assert.ok(['playing','complete'].includes(await p.locator('html').getAttribute('data-lab-state')),await p.locator('#shot-status').textContent());
+   assert.equal(await canvas.getAttribute('data-flight-trail-points'),'0');
    await p.locator('#last-shot-toggle').click();assert.equal(await p.locator('#shot-summary').isVisible(),true);
+   assert.match(await p.locator('#shot-total').textContent(),/yd/);
+   await p.locator('#last-shot-toggle').click();await p.locator('#face-pin').click();assert.equal(await canvas.getAttribute('data-flight-trail-points'),'0');
+   if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-rest-'+viewport.width+'.png'});
+   console.log('PASS no retained 3D trail after shot; Patchman retained');
    await p.locator('#leave').click();await p.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
   }
   assert.equal(shots.length,1);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await ctx.close();console.log('PASS TIPLinks hole rendering, HUD/plan/green/fullscreen/shot/Patchman/isolation '+viewport.width+'×'+viewport.height);

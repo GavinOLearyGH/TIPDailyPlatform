@@ -107,7 +107,7 @@ function shotGridVisible(b=ball()){return active.course.surface(b.x,b.z)==='gree
 function render(b=ball(),now=performance.now(),tick=clockTick){
  if(!renderer||contextLost||!active)return;
  lastRender=now;
- if(view==='plan'){drawFullPlan(b);return}
+ if(view==='plan'){canvas.dataset.flightTrailPoints='0';drawFullPlan(b);return}
  const course=active.course,p=pin(),isPutt=putting(),near=shotGridVisible(b),gridTime=reduced.matches?0:now;
  let camera;
  if(view==='green'||view==='flyover'){
@@ -118,6 +118,7 @@ function render(b=ball(),now=performance.now(),tick=clockTick){
    if(progress===1){view='green';el('stage').dataset.view='green';tour.read=landingRead(b,p,course.ground,{bounds:course.greenBounds,contains:(x,z)=>course.surface(x,z)==='green'});text('green-read-text','Green View · '+Physics.greenSpeedLabel(active.setup.greenSpeed));}
   }else if(tour.near)camera=puttingGreenCamera(b,p,course.ground,aspect,heading);
   else camera=flyoverCamera(course,tour.path,1,aspect);
+  canvas.dataset.flightTrailPoints='0';
   renderer.frame({...camera,ball:b,pin:p,time:gridTime,greenGrid:view==='green',gridRegion,puttingView:!!tour.near});
   hideMarkers();drawSlopes();return;
  }
@@ -126,7 +127,10 @@ function render(b=ball(),now=performance.now(),tick=clockTick){
  shotCameraState=camera;shotCameraTime=now;
  const aimDist=isPutt?Math.min(4,distance()):16,aim={x:b.x+Math.cos(heading)*aimDist,z:b.z+Math.sin(heading)*aimDist};
  aim.y=course.ground(aim.x,aim.z);
- const opacity=renderer.frame({...camera,ball:b,pin:p,aim:animating?null:{...aim,near:isPutt},trail:trajectory,orangeTrail,greenGrid:near&&!animating,gridRegion,puttingView:isPutt,time:gridTime,flying:animating});
+ // Flight trail is temporary 3D ink; the plan retains its independent shot trace.
+ const flightTrail=animating?trajectory:[];
+ canvas.dataset.flightTrailPoints=String(flightTrail.length);
+ const opacity=renderer.frame({...camera,ball:b,pin:p,aim:animating?null:{...aim,near:isPutt},trail:flightTrail,orangeTrail,greenGrid:near&&!animating,gridRegion,puttingView:isPutt,time:gridTime,flying:animating});
  // The shot renderer has priority. The miniature plan and wind HUD need
  // only a 10Hz refresh; avoid per-frame DOM projection and large 2D copies.
  if(animating){if(now-lastMapRender>=100){updateMap(b);updateWind(tick);lastMapRender=now}return}
@@ -308,7 +312,7 @@ function shoot(power,position){
 function animateShot(r,expected){
  const epoch=generation;let ticks=0;const clock=frameClock(performance.now(),Physics.stepTime,21600);
  function finish(){
-  animating=false;
+  animating=false;trajectory=[];
   if(JSON.stringify(r.state)!==JSON.stringify(expected.round)){contextLost=true;updateControls();text('shot-status','Engine replay mismatch — reset practice.');document.documentElement.dataset.labState='error';return}
   current=expected;refreshRound();const lastShot=expected.shots.at(-1).outcome;summary(lastShot);updateHud();
   text('shot-status',lastShot.metrics.contact+' · '+({out:'Out of bounds · One penalty',water:'Water · One penalty',holed:'Holed'}[lastShot.outcome]??'Ball at rest'));

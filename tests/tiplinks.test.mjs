@@ -1,8 +1,10 @@
-import test from 'node:test';import assert from 'node:assert/strict';
+import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
 import {compileLabs} from '../construction/compiler.mjs';
 import {createLabCatalog,ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {spec,sources,geometryFor,openingView,toWorld,fromWorld,rawHeight} from '../tiplinks/opening.mjs';
 import {groundAt,slopeAt,surfaceAt,edgeDistance} from '../construction/geometry.mjs';
+import {nativeGrass,linksColor,surfaceEdges} from '../tiplinks/landscape.mjs';
+import {shotViewCamera} from '../gameplay/cameras.mjs';
 import {createRound,Physics,Terrain} from '../engine/releases/0.1.0/index.mjs';
 import * as C from '../vendor/tipcore-course/course/1.0.0/index.mjs';
 const data=await compileLabs(sources,{geometryFor}),catalog=await createLabCatalog(data);
@@ -58,4 +60,34 @@ test('engine shot sequence reaches the green and putting remains playable',async
  const second=a.session.play(cmd(a,'8 Iron',1,heading(first))).round.ball;
  assert.equal(a.course.surface(second.x,second.z),'green');assert.ok(Math.hypot(p.x-second.x,p.z-second.z)<3);
  const final=a.session.play(cmd(a,'Putter',.275,heading(second)+.075));assert.equal(final.complete,true);assert.equal(final.round.strokes,3);assert.equal(final.round.penalties,0);
+});
+
+test('V0.2 has a distinct package revision, unchanged routing and playing outlines, and real playable side dunes',async()=>{
+ const a=await open(),g=a.geometry,m=a.pkg.manifest,v=openingView(a);
+ const sha=v=>createHash('sha256').update(C.canonicalJSON(v)).digest('hex');
+ assert.equal(m.packageVersion,'1.1.0');assert.equal(g.geometryRevision,'tiplinks-opening-g2');
+ // From V0.1 sealed package at 811f443d: no routing, pin, tee or boundary changes.
+ assert.equal(sha(g.surfaces),'1cd3030bdde3fd11ed0fac1fea3b790b0194305ca37c40a19f3b9ae0de29cdf0');
+ assert.equal(sha({bounds:g.bounds,aimPoints:g.aimPoints,pinZone:g.pinZone,tees:m.holes[0].tees,pins:m.holes[0].pins,frame:m.frame}),'c723a5538ca424caeeeb8374c3e45dd28207221d6fba14fda805aa73ef84a26f');
+ for(const [x,z] of [[34,31],[73,-34],[158,-38],[242,-34],[281,31]]){
+  assert.equal(surfaceAt(g,x,z),'rough');assert.ok(groundAt(g,x,z)-rawHeight(x,z)>1.8,'dune rises from estate');
+ }
+ for(let x=g.bounds.minX+1;x<g.bounds.maxX;x++)for(let z=g.bounds.minZ+1;z<g.bounds.maxZ;z++)assert.ok(slopeAt(g,x,z)<=.58,'local grade budget');
+ // Ground-only sampled sightlines for the normal safe routes, with the original camera.
+ for(const [start,end,mark] of [[{x:0,z:0},{x:151,z:-3},.1],[{x:151,z:-3},a.slot.pinPosition,1],[{x:216,z:0},a.slot.pinPosition,1]]){
+  const heading=Math.atan2(end.z-start.z,end.x-start.x),ball=Physics.newBall(start,a.course.ground),camera=shotViewCamera({ball,ground:a.course.ground,heading,putting:false,active:false});
+  const eye=camera.eye,y=a.course.ground(end.x,end.z)+mark;
+  for(let t=.02;t<.98;t+=.005){const x=eye[0]+t*(end.x-eye[0]),z=eye[2]+t*(end.z-eye[2]);assert.ok(eye[1]+t*(y-eye[1])-v.ground(x,z)>0,'safe sightline');}
+ }
+});
+test('reusable native grass field is deterministic, varied, clear of playable surfaces and bounded for mobile',async()=>{
+ const a=await open(),g=a.geometry,v=openingView(a),tufts=v.scenery.fescue,clear=surfaceEdges(g.surfaces);
+ assert.ok(tufts.length>=4500&&tufts.length<=7500);assert.deepEqual(tufts,nativeGrass({bounds:g.bounds,surfaces:g.surfaces,toWorld}));
+ assert.ok(tufts.length*6*3*24<=3240000,'maximum six-blade vertex buffer');
+ let min=1,max=0;const colors=new Set;
+ for(const t of tufts){assert.ok(clear(t.x,t.z)>=1.45);assert.ok(t.x>g.bounds.minX+1&&t.x<g.bounds.maxX-1&&t.z>g.bounds.minZ+1&&t.z<g.bounds.maxZ-1);assert.ok(t.radius<=.55&&t.height<=.75);min=Math.min(min,t.height);max=Math.max(max,t.height);colors.add(t.color.map(v=>Math.round(v*100)).join(','))}
+ assert.ok(min<.25&&max>.6&&colors.size>200);
+ const rgb=new Set;for(let x=0;x<120;x+=4)for(let z=-60;z<=60;z+=4){const p=toWorld(x,z);rgb.add(linksColor('rough',p.x,p.z).join(','));}
+ assert.ok(rgb.size>200,'continuous texture colour variation');
+ assert.equal(a.course.paintGroundDetails,undefined);assert.ok(typeof v.layers[0].course.paintGroundDetails==='function');assert.deepEqual(a.course.obstacles,[]);
 });

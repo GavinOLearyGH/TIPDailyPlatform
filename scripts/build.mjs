@@ -62,7 +62,7 @@ const appFiles = [
  ['access/mock.mjs','access/mock.mjs']
 ];
 for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
-for(const p of ['connected/world.mjs','tiplinks/opening.mjs'])appFiles.push([p,p]);
+for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs'])appFiles.push([p,p]);
 for(const p of ['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'])appFiles.push(['terrain/'+p,'terrain/'+p]);
 const inventory=await readJson('engine/releases/0.1.0/manifest.json');
 for(const p of Object.keys(inventory.files)){const path='engine/releases/0.1.0/'+p;appFiles.push([path,path]);}
@@ -102,10 +102,10 @@ await writeFile(join(dist,'connected/index.html'),connectedHtml);
 await writeFile(join(dist,'tiplinks/data.generated.mjs'),js('openingData',openingData));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Opening Sequence · V0.1')
- .replace('src="../lab/main.mjs"','src="../lab/main.mjs?v=tiplinks-opening-v0.1"')
+ .replace('Playable Preview · V0.2B.6','Landscape &amp; architectural character · V0.2')
+ .replace('src="../lab/main.mjs"','src="../lab/main.mjs?v=tiplinks-opening-v0.2"')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
- .replace('Two synthetic validation holes. Practice only.','Play the opening hole. Architectural practice preview.')
+ .replace('Two synthetic validation holes. Practice only.','Play the opening hole. Refined landscape practice preview.')
  .replace('Choose a test hole','Choose a hole')
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
