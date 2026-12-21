@@ -1,4 +1,4 @@
-import {SITE,elevation,sampleHeight,groundColor,coastX,visualMaterial,noise} from './model.mjs?v=0.2.0';
+import {SITE,elevation,sampleHeight,groundColor,coastX,visualMaterial,noise} from './model.mjs?v=0.2.1';
 const rad=Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function normalize(v){const a=Math.hypot(...v);return v.map(x=>x/a)}
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -44,7 +44,11 @@ void main(){
  }
  vec3 haze=vec3(.66,.76,.78);
  float fog=smoothstep(mix(2200.,850.,uGround),mix(9200.,8000.,uGround),vDistance);
- gl_FragColor=vec4(mix(col,haze,fog),1.);
+ // Natural atmosphere merges the outer land mesh into the sky rather than
+ // revealing its rectangular visual boundary. The study itself stays opaque.
+ float edge=max(smoothstep(6200.,8000.,vWorld.x),max(smoothstep(5600.,8050.,vWorld.z),1.-smoothstep(-6500.,-4400.,vWorld.z)));
+ float alpha=vWater>.97?1.:1.-edge;
+ gl_FragColor=vec4(mix(col,haze,max(fog,edge))*alpha,alpha);
 }`;
 export function createViewer(canvas){
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power'});
@@ -93,15 +97,20 @@ export function createViewer(canvas){
    const color=g?[.34,.37,.11]:m?[.52,.49,.23]:[.34,.28,.29];
    const h=(g?.69:m?.36:.28)+Math.abs(noise(px,pz,11))*(g?.68:.38);
    const r=(g?1.1:m?.54:.7)+Math.abs(noise(px+300,pz,19))*(g?1.05:.65);
-   // Irregular low mound, with each lower ring vertex following local terrain.
-   const n=7,offset=data.length/10;
+   // Three rounded shoulder rings create a low, irregular scrub clump
+   // rather than a pointy cone; every base vertex sits on the world surface.
+   const n=9,offset=data.length/10;
    const push=(xx,yy,zz,norm,c)=>data.push(xx,yy,zz,...norm,...c,0);
-   push(px,y+h,pz,[0,1,0],color.map((v,i)=>v+(g&&i<2?.065:.018)));
-   for(let k=0;k<n;k++){
-    const a=2*Math.PI*k/n,rr=r*(.8+.21*noise(px+k*14,pz,17)),xx=px+Math.cos(a)*rr,zz=pz+Math.sin(a)*rr*.79;
-    push(xx,sampleHeight(xx,zz)+.09,zz,normalize([Math.cos(a),.65,Math.sin(a)]),color);
+   const radii=[.76,1.,.66],levels=[.06,.42,.79];
+   for(let ring=0;ring<3;ring++)for(let k=0;k<n;k++){
+    const a=2*Math.PI*k/n,rr=r*radii[ring]*(.86+.20*noise(px+k*14,pz,17)),xx=px+Math.cos(a)*rr,zz=pz+Math.sin(a)*rr*.79;
+    const yLocal=sampleHeight(xx,zz)+h*levels[ring],normal=normalize([Math.cos(a),ring===0?.12:ring===1?.45:.95,Math.sin(a)]);
+    const c=color.map((v,i)=>v*(ring===0?.82:ring===1?1.:1.08)+(g&&ring===2&&i<2?.055:0));
+    push(xx,yLocal,zz,normal,c);
    }
-   for(let k=0;k<n;k++)ix.push(offset,offset+1+k,offset+1+(k+1)%n);
+   const top=offset+3*n;push(px,y+h,pz,[0,1,0],color.map((v,i)=>v+(g&&i<2?.075:.022)));
+   for(let ring=0;ring<2;ring++)for(let k=0;k<n;k++){const a=offset+ring*n+k,b=offset+ring*n+(k+1)%n;ix.push(a,b,b+n,a,b+n,a+n);}
+   for(let k=0;k<n;k++)ix.push(top,offset+2*n+k,offset+2*n+(k+1)%n);
   }
   if(ix.length)uploadPatch(new Float32Array(data),new Uint16Array(ix),x0,z0,w,d);
  }
