@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Controls,Execution,ShortGame,Physics,Wind} from '../engine/releases/0.1.0/index.mjs';
 import {swingClock,fitPull,wrapHeading,frameClock} from '../gameplay/swing.mjs';
-import {caddieMessage,puttingRead,landingRead,patchmanDistances} from '../gameplay/reads.mjs';
-import {flyoverPath,flyoverCamera,puttingGreenCamera} from '../gameplay/cameras.mjs';
+import {caddieMessage,puttingRead,landingRead,patchmanDistances,greenGridRegion} from '../gameplay/reads.mjs';
+import {flyoverPath,flyoverCamera,puttingGreenCamera,shotViewCamera} from '../gameplay/cameras.mjs';
+import {createVisuals} from '../engine/releases/0.1.0/core/visuals.mjs';
 import {compileLabs} from '../construction/compiler.mjs';
 import {createLabCatalog,setupFor} from '../construction/provider.mjs';
 const src=JSON.parse(await readFile(new URL('../construction/holes.json',import.meta.url)));
@@ -79,4 +80,79 @@ test('low frame rate accrues every simulation tick and retains catch-up debt, wi
  assert.equal(clock.advance(6000),240);
  clock.pause(10000);assert.equal(clock.advance(11000),240);
  assert.equal(clock.advance(20000,19000),240);
+});
+
+
+test('actual cached grid mesh and every animated flow phase leave the cup and rim uncovered',()=>{
+ const ground=(x,z)=>.025*x+.013*z;
+ const course={greenBounds:{minX:-5,maxX:5,minZ:-5,maxZ:5},ground,surface:(x,z)=>Math.abs(x)<=5&&Math.abs(z)<=5?'green':'fringe'};
+ // Inspect actual engine triangles, not just the region predicate. Testing
+ // all projected triangle edges includes a stroke that crosses the cup
+ // despite having both endpoints outside it.
+ const clearance=(verts,pin)=>{
+  let min=Infinity;
+  for(let i=0;i<verts.length;i+=18){
+   const points=[0,6,12].map(j=>[verts[i+j]-pin.x,verts[i+j+2]-pin.z]);
+   const cross=points.map(([x,z],j)=>{const [u,v]=points[(j+1)%3];return x*v-z*u});
+   if(cross.every(v=>v>=0)||cross.every(v=>v<=0))return 0;
+   for(let j=0;j<3;j++){
+    const [x,z]=points[j],[u,v]=points[(j+1)%3],dx=u-x,dz=v-z;
+    const t=Math.max(0,Math.min(1,-(x*dx+z*dz)/(dx*dx+dz*dz||1)));
+    min=Math.min(min,Math.hypot(x+t*dx,z+t*dz));
+   }
+  }
+  return min;
+ };
+ for(const pin of [{x:0,z:0},{x:.25,z:0},{x:.15,z:.22},{x:1.92,z:2.21}]){
+  let staticGrid,dynamic;
+  const gl={bindBuffer(){},bufferData(_,v){dynamic=v}};
+  const visuals=createVisuals({gl,uniform:{},draw(){},buffer(arr){staticGrid=arr;return {}},mobile:()=>1,ground,surface:course.surface,greenBounds:course.greenBounds});
+  const region=greenGridRegion(course,pin);
+  assert.equal(region.contains(pin.x,pin.z),false);assert.equal(region.contains(6,0),false);assert.equal(region.contains(-4,-4),true);
+  for(let tick=0;tick<108;tick++){
+   // Omit the real cup and ball to isolate the mesh and stream vertices.
+   visuals.drawFrame({ball:{mode:'holed'},gridTick:tick,gridRegion:region});
+   assert.ok(staticGrid.length>0&&dynamic.length>0);
+   assert.ok(clearance(staticGrid,pin)>.10,'static grid crosses cup collar');
+   assert.ok(clearance(dynamic,pin)>.10,'animated stream crosses cup collar');
+  }
+ }
+});
+
+test('reference shot camera retains putting setup during release and smoothly follows without moving the ball',()=>{
+ const ground=()=>0,ball={x:0,y:.022,z:0,mode:'rest',time:0},heading=0;
+ const input={ball,ground,heading,putting:true,active:false,elapsed:0};
+ const initial=shotViewCamera(input);assert.deepEqual(initial,Controls.shotCamera(ball,ground,heading,true,false));
+ const moving={...ball,x:.2,mode:'roll',time:.2};
+ const early=shotViewCamera({...input,ball:moving,active:true,previous:initial,elapsed:0.05});
+ const desired=Controls.shotCamera(moving,ground,heading,true,false);
+ assert.ok(early.eye[0]>initial.eye[0]&&early.eye[0]<desired.eye[0]);
+ const followBall={...moving,time:.4};const following=Controls.shotCamera(followBall,ground,heading,true,true);
+ const next=shotViewCamera({...input,ball:followBall,active:true,previous:early,elapsed:.05});
+ assert.ok(next.eye[0]>following.eye[0]&&next.eye[0]<early.eye[0]);
+ assert.deepEqual(shotViewCamera({...input,ball:followBall,active:true,previous:early,elapsed:2}).eye.map(x=>+x.toFixed(5)),following.eye.map(x=>+x.toFixed(5)));
+ assert.deepEqual(ball,{x:0,y:.022,z:0,mode:'rest',time:0});
+});
+
+test('iron flight, green roll, putt, and driver maintain exact calibrated tick counts and outcomes',async()=>{
+ for(const [slug,commands] of [['elevation-lab',[['6 Iron',.92,{air:1170,roll:1888}],['Putter',.24,{roll:465}]]],['progression-lab',[['Driver',.9,{air:1227,roll:604}]]]]){
+  const a=await open(slug);
+  for(const [club,power,expected] of commands){
+   const before=a.session.snapshot(),b=before.round.ball,p=a.slot.pinPosition;
+   const cmd={holeId:before.holeId,club,power,heading:Math.atan2(p.z-b.z,p.x-b.x),position:0,shotType:'',releaseTick:before.round.windTick};
+   const result=a.session.play(cmd),r=a.animationRound(before,cmd),phases={};
+   // Simulate a variable-rate renderer; the replay clock catches up to
+   // visible time even after a stall beyond the old 3s budget.
+   const clock=frameClock(0,Physics.stepTime,21600);
+   let elapsed=0,frame=0;
+   while(['air','roll','drop'].includes(r.state.ball.mode)){
+    elapsed+=[16,42,90,250,3250,17,33][frame++%7];
+    let budget=clock.advance(elapsed);
+    while(budget-->0&&['air','roll','drop'].includes(r.state.ball.mode)){
+     const mode=r.state.ball.mode;phases[mode]=(phases[mode]??0)+1;r.step();
+    }
+   }
+   assert.deepEqual(phases,expected);assert.deepEqual(r.state,result.round);
+  }
+ }
 });

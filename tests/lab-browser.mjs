@@ -28,12 +28,35 @@ try{
  await openGreen('#flyover');await checkGrid('Settled flyover Green View',true);assert.equal(await page.locator('#strokes').textContent(),'0');await page.locator('#shot-view').click();
  await page.emulateMedia({reducedMotion:'reduce'});
  await openGreen('#green-view');await checkGrid('Reduced-motion Green View',false);await page.locator('#shot-view').click();
+ // Measure the actual browser playback from the shot-state transition to
+ // the accepted result; include frame counts to detect instant settlement.
+ const timedShot=async(expectedMs,label)=>{
+  await page.evaluate(()=>{
+   window.shotTiming=null;
+   let start,frames=0,last,maxGap=0;
+   const sample=now=>{if(start===undefined||window.shotTiming)return;frames++;if(last!==undefined)maxGap=Math.max(maxGap,now-last);last=now;requestAnimationFrame(sample)};
+   const observer=new MutationObserver(()=>{
+    const state=document.documentElement.dataset.labState;
+    if(state==='shot'&&start===undefined){start=performance.now();requestAnimationFrame(sample)}
+    else if(start!==undefined&&['playing','complete','error'].includes(state)){
+     window.shotTiming={duration:performance.now()-start,frames,maxGap};observer.disconnect();
+    }
+   });
+   observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-lab-state']});
+  });
+  await page.locator('#manual-strike').click();
+  await page.waitForFunction(()=>window.shotTiming!==null,{},{timeout:45000});
+  const timing=await page.evaluate(()=>window.shotTiming);
+  assert.ok(timing.duration>=expectedMs-150&&timing.duration<expectedMs+2500,label+' expected '+expectedMs+'ms, '+JSON.stringify(timing));
+  assert.ok(timing.frames>=5,label+' should show successive frames: '+JSON.stringify(timing));
+  console.log('PASS '+label+' — simulated '+expectedMs+'ms, browser '+Math.round(timing.duration)+'ms, '+timing.frames+' frames, maximum frame gap '+Math.round(timing.maxGap)+'ms');
+ };
+ await page.emulateMedia({reducedMotion:'no-preference'});
  // A deterministic 92% 6-iron lands on the synthetic par-3 green without
  // holing. Exercise the putting grid and dedicated view from a real lie.
  await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
  await page.locator('#test-power').evaluate(input=>{input.value='92';input.dispatchEvent(new Event('input',{bubbles:true}))});
- await page.locator('#manual-strike').click();
- await page.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState)&&Number(document.querySelector('#strokes').textContent)>0);
+ await timedShot(3058/240*1000,'6-iron flight and green roll');
  assert.equal(await page.locator('html').getAttribute('data-lab-state'),'playing',await page.locator('#shot-status').textContent());
  assert.equal(await page.locator('#lie').textContent(),'Green');assert.equal(await page.locator('#club').inputValue(),'Putter');assert.equal(await page.locator('#strokes').textContent(),'1');
  const remaining=await page.locator('#distance').textContent();
@@ -43,13 +66,16 @@ try{
  await openGreen('#flyover');await checkGrid('Putting Green View',true);
  await page.locator('#shot-view').click();assert.equal(await page.locator('#distance').textContent(),remaining);assert.equal(await page.locator('#strokes').textContent(),'1');
  console.log('PASS animated Green View pixels — direct, settled flyover, putting, near-green shot, static reduced motion; no extra strokes');
+ await page.locator('#face-pin').click();
+ await page.locator('#test-power').evaluate(input=>{input.value='24';input.dispatchEvent(new Event('input',{bubbles:true}))});
+ await timedShot(465/240*1000,'24% putt');
+ assert.equal(await page.locator('html').getAttribute('data-lab-state'),'playing');
+ assert.equal(await page.locator('#strokes').textContent(),'2');assert.equal(await page.locator('#lie').textContent(),'Green');
  await page.locator('#reset').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing'&&document.querySelector('#strokes').textContent==='0');
  await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
- const start=Date.now();await page.locator('#manual-strike').click();
- await page.waitForFunction(()=>['complete','error'].includes(document.documentElement.dataset.labState),{},{timeout:45000});
+ await timedShot(1426/240*1000,'6-iron ace');
  assert.equal(await page.locator('html').getAttribute('data-lab-state'),'complete',await page.locator('#shot-status').textContent());
  assert.equal(await page.locator('#strokes').textContent(),'1');assert.deepEqual(errors,[]);
- assert.ok(Date.now()-start<45000,'normal-motion shot should settle even under software rendering');
  await context.close();console.log('PASS normal-motion WebGL replay — complete ace, visible elapsed engine clock');
  for(const [width,height] of [[667,375],[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600]]){
   const mobile=width<=768,context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});

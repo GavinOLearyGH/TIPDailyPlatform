@@ -27,3 +27,33 @@ The Course Lab's in-play universal header now shares the stage's left edge and w
 ## V0.2B.3 — Green View animation alignment
 
 The Springhaven controller continuously supplies the current render time to the renderer during green readings. In the independent Platform player the idle loop previously omitted the settled Green View, freezing the existing moving downhill-flow markers. Both direct and putting Green View and the ordinary near-green shot view now redraw at the engine's existing 50 ms grid-tick cadence; the flyover keeps drawing after arrival. The controller supplies the stable, terrain-clipped green region to the unchanged engine grid API, matching the reference's raised/clearer grid geometry. Slope labels stay stationary and are reprojected on layout change rather than recreated each frame. Reduced-motion views keep a static grid; hidden tabs do not render it. Synthetic course terrain palettes, heightfields, pins, physics, engine identity and the Course Data Contract are unchanged. Browser tests compare actual rendered canvas screenshots for movement and stillness, including a controlled non-ace approach to the green, flyover arrival and returning to shot without accepting a stroke.
+
+## V0.2B.4 — Cup clearance and shot motion
+
+The reported cup obstruction is a rendering-depth problem, not a pin-placement
+or physics problem. The region grid's raised lines (+40 mm) and flow marks
+(+50 mm) can pass over the cup (+13 mm). A 450 mm render-only exclusion
+around the active pin protects the cup and rim, including the segment and
+flow-marker extent. The grid remains clipped to the actual green. This changes
+neither the course surface nor the engine cup, capture radius, pin, or terrain.
+
+Read-only comparison against Springhaven's current Daily Challenge found the
+same Git blob identities for physics, controls and round modules. Its player
+holds the putting view at release and delays the follow camera until 0.3 s,
+easing the camera at 9/s; the lab previously snapped straight into follow mode.
+Restore that presentation and use the renderer's visible ball position.
+Update the minimap/wind at at most 10 Hz during shots, bypass inactive marker
+DOM work, and limit the visual trail to 34 samples in the reference cadence.
+The accepted simulation and replay still execute every 240 Hz engine step, with
+a 90-second catch-up bound and the existing hidden-tab pause. No pace multiplier,
+new physics values or shortened roll tails.
+
+Controlled calm, Stimp 11, standard tee / centre pin: 92% 6-iron 1,170 airborne
+ticks (4.875 s), 1,888 rolling ticks (7.867 s); subsequent 24% putt 465 ticks
+(1.938 s); 90% driver 1,227 airborne ticks (5.113 s), 604 rolling ticks
+(2.517 s). Replay states exactly equal the accepted engine state. Geometry
+tests inspect actual grid triangles through 108 phases at several pin offsets;
+browser timing tests compare real elapsed replay against calibrated ticks.
+Device perception and FPS still require physical mobile review; synthetic
+geometry naturally influences bounce and roll duration. Do not tune the engine
+to compensate for the course lab's temporary geometry.
