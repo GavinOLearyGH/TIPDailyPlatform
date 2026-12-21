@@ -9,8 +9,15 @@ try{
  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1280,height:900}]){
   const ctx=await browser.newContext({viewport,hasTouch:viewport.width!==1280,reducedMotion:'reduce',serviceWorkers:'block'}),p=await ctx.newPage(),errors=[],external=[];
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
-  await p.goto(base+'connected/');await p.waitForFunction(()=>document.documentElement.dataset.labState==='ready',{},{timeout:60000});
+  // Include the mobile share URL that previously triggered the query/hash
+  // guard and a decorated index.html URL with attempted route overrides.
+  const route=viewport.width===390?'connected/?utm_source=chatgpt.com#preview':viewport.width===844?'connected/index.html?course=fixture-b&hole=unknown&pin=right#other':'connected/';
+  await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
+  assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
   assert.equal(await p.locator('.hole-choice').count(),2);
+  assert.equal(await p.locator('[data-slug="world-test-a"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await p.locator('#pin').inputValue(),'centre');
+  console.log('PASS connected route, inert link metadata and default selection '+route);
   const shots=[];
   for(const slug of ['world-test-a','world-test-b']){
    await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#start').click();

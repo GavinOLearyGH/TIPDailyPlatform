@@ -91,7 +91,8 @@ await writeFile(join(dist,'lab/data.generated.mjs'),js('labData',labData));
 await writeFile(join(dist,'connected/data.generated.mjs'),js('connectedData',connectedData));
 const connectedHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — Connected World Proof')
- .replace('Playable Preview · V0.2B.6','Architectural study · V0.3')
+ .replace('Playable Preview · V0.2B.6','Architectural study · V0.3.1')
+ .replace('src="../lab/main.mjs"','src="../lab/main.mjs?v=connected-v0.3.1"')
  .replace('>Course Lab</h1>','>Connected World Proof</h1>')
  .replace('Two synthetic validation holes. Practice only.','Two neutral test corridors on one temporary estate surface. Independent practice; not TIPLinks holes.')
  .replace('‹ Course Lab','‹ World proof');

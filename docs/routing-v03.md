@@ -143,3 +143,6 @@ All coordinates E,S metre pairs, 5m terrain sampling / triangular interpolation.
 | 18 | (1740, 795) → (1560, 736) → (1405, 815) | 797.2 | 132.0 | 6.0 |
 
 References: TIPLinks Landscape Master Plan V0.1, Digital Terrain Study V0.2, Routing Master Plans V0.1/V0.2, Course Data Contract V1.0, TIPDaily Engine 0.1.0, Platform V0.2B construction framework and gameplay alignment. V0.3 is a working study; prior architectural research remains the design basis.
+
+### V0.3.1 — Mobile shared-link compatibility
+The connected preview now admits its fixed, validated catalog even when the landing URL has a query string or fragment (for example share attribution). These values are never interpreted as course, hole, pin, mode or configuration input. The original Course Lab route guard remains unchanged. The connected HTML version-tags the shared controller URL to avoid stale mobile browser caches. Browser regression covers clean links, mobile tracking metadata and attempted route overrides. No engine, contract, terrain or gameplay changes.
