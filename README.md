@@ -1,4 +1,4 @@
-# TIPDaily Platform — V0.2B.1 gameplay experience alignment
+# TIPDaily Platform — V0.2B.2 gameplay interface refinement
 
 Independent multi-course virtual golf platform for The Irish Par (TIP Games). Two original synthetic validation holes (par 3 and par 4) using exactly TIPDaily Engine 0.1.0. No TIPLinks routing, official play, real player data, auth, services or production deployment. Springhaven remains permanently independent.
 

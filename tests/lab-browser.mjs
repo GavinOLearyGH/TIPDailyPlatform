@@ -19,9 +19,43 @@ try{
   const playing=async()=>{await page.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState));assert.equal(await state(),'playing',await page.locator('#setup-status').textContent())};
   const settle=async()=>{await page.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState));assert.notEqual(await state(),'error',await page.locator('#shot-status').textContent());assert.ok(Number(await page.locator('#strokes').textContent())>=1)};
   await overflow();assert.equal(await page.locator('.tip-app-header__row').evaluate(x=>Math.round(x.getBoundingClientRect().height)),64);
+  const assertViewLayout=async(expanded)=>{
+   const boxes=await page.evaluate(()=>{
+    const box=selector=>{
+     const el=document.querySelector(selector);if(!el||!el.getClientRects().length)return null;
+     const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height};
+    };
+    return {stage:box('#stage'),header:box('.tip-app-header__row'),crest:box('.tip-app-header__mark'),map:box('#plan-view'),
+     face:box('#face-pin'),green:box('#green-view'),fly:box('#flyover'),expand:box('#expand-course'),
+     club:box('#club'),shot:box('#shot-type-control'),last:box('#last-shot-toggle'),
+     enterIcon:box('.enter-fullscreen-icon'),exitIcon:box('.exit-fullscreen-icon'),viewport:{w:innerWidth,h:innerHeight}};
+   });
+   const {stage,header,crest,map,face,green,fly,expand,club,shot,last,enterIcon,exitIcon,viewport}=boxes;
+   const near=(a,b)=>Math.abs(a-b)<=1;
+   const overlap=(a,b)=>a&&b&&a.x<b.right-1&&a.right>b.x+1&&a.y<b.bottom-1&&a.bottom>b.y+1;
+   const rail=[map,green,fly,expand].filter(Boolean);
+   const debug=JSON.stringify({width,height,expanded,boxes});
+   if(!expanded){assert.ok(near(header.x,stage.x)&&near(header.right,stage.right)&&near(crest.x,stage.x),debug)}
+   else assert.ok(near(stage.x,0)&&near(stage.y,0)&&near(stage.w,viewport.w)&&near(stage.h,viewport.h),debug);
+   for(const [i,b] of rail.entries()){
+    assert.ok(near(b.x,map.x)&&near(b.right,map.right)&&b.x>stage.x+stage.w/2&&b.bottom<=stage.bottom+1&&b.h>=44,debug);
+    if(i)assert.ok(b.y>=rail[i-1].bottom-1,debug);
+    for(const shotControl of [club,shot,last])assert.ok(!overlap(b,shotControl),debug);
+   }
+   assert.ok(face.x<stage.x+stage.w/2&&face.right<map.x,debug);
+   assert.equal(!!enterIcon,!expanded,debug);assert.equal(!!exitIcon,expanded,debug);
+   assert.equal(await page.locator('#expand-course').getAttribute('aria-pressed'),String(expanded));
+   assert.equal(await page.locator('#expand-course').getAttribute('aria-label'),expanded?'Exit fullscreen':'Fullscreen');
+   assert.equal(await page.locator('#expand-course').getAttribute('title'),expanded?'Exit fullscreen':'Fullscreen');
+  };
   for(const [slug,club] of [['elevation-lab','7 Iron'],['progression-lab','Driver']]){
    await page.locator('[data-slug="'+slug+'"]').click();await page.locator('#wind').selectOption(slug==='elevation-lab'?'calm':'cross');await page.locator('#wind-model').selectOption(slug==='elevation-lab'?'fixed':'gust-v3');
    await page.locator('#start').click();await playing();await overflow();
+   await assertViewLayout(false);
+   await page.locator('#expand-course').click();await assertViewLayout(true);
+   await page.locator('#expand-course').click();await assertViewLayout(false);
+   await page.locator('#expand-course').click();await page.keyboard.press('Escape');await assertViewLayout(false);
+   assert.equal(await page.locator('#strokes').textContent(),'0');
    assert.match(await page.locator('#hud-hole').textContent(),/Hole 1 · Par [34]/);if(slug==='progression-lab')assert.match(await page.locator('#wind-text').textContent(),/mph/);assert.match(await page.locator('#distance').textContent(),/Pin /);
    assert.ok(await page.locator('#club option[value="'+club+'"]').textContent().then(s=>s.includes('yd')));
    await page.locator('#face-pin').click();
@@ -47,10 +81,10 @@ try{
    assert.ok(await page.locator('#strike-panel').isVisible());
    if(club==='Driver'&&g.bottom-g.y>=58){assert.ok(Number(await page.locator('#power').getAttribute('aria-valuenow'))>100);assert.ok(await page.locator('#strike-panel').evaluate(n=>n.classList.contains('overdrive')))}
    await pointer('up',g.x,end);await settle();
-   const summary=page.locator('#last-shot-toggle');await summary.click();assert.ok(await page.locator('#shot-summary').isVisible());assert.notEqual(await page.locator('#shot-total').textContent(),'—');await page.locator('#close-summary').click();
+   const summary=page.locator('#last-shot-toggle');await summary.click();assert.ok(await page.locator('#shot-summary').isVisible());assert.notEqual(await page.locator('#shot-total').textContent(),'—');await page.locator('#close-summary').click();await assertViewLayout(height<=460);
    // Return from full-screen in short landscape.
    if(height<=460)await page.locator('#expand-course').click();
-   await page.locator('#reset').click();await playing();assert.equal(await page.locator('#strokes').textContent(),'0');
+   await page.locator('#reset').click();await playing();assert.equal(await page.locator('#strokes').textContent(),'0');await assertViewLayout(false);
    // Preview-only controlled ace proves completion and result/reset through the public UI.
    if(slug==='elevation-lab'){
     await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
@@ -62,7 +96,7 @@ try{
    await page.locator('#leave').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
   }
   assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.storageCalls),[]);assert.ok(requests.every(x=>x.startsWith(url)),JSON.stringify(requests));
-  await context.close();console.log('PASS '+width+' × '+height+' — both holes; '+(mobile?'touch':'pointer')+' pull/release, cancellation, tee overdrive, map, flyover, Patchman, completion/reset, isolation');
+  await context.close();console.log('PASS '+width+' × '+height+' — both holes; '+(mobile?'touch':'pointer')+' pull/release, cancellation, tee overdrive, map, flyover, Patchman, completion/reset, right-side rail, header alignment, fullscreen icons/toggle, isolation');
  }
  // Exercise the normal-motion renderer too: the software WebGL runner is
  // deliberately a useful low-FPS regression for the visible elapsed clock.
