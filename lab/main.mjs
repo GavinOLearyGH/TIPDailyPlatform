@@ -173,7 +173,7 @@ function openGreen(fly=false){
  setView(fly&&!near?'flyover':'green');el('shot-view').focus({preventScroll:true});
 }
 function expand(value){
- el('stage').classList.toggle('expanded',value);el('expand-course').setAttribute('aria-pressed',String(value));el('expand-course').setAttribute('aria-label',value?'Exit fullscreen':'Fullscreen');document.body.classList.toggle('game-expanded',value);if(active&&renderer)render();
+ el('stage').classList.toggle('expanded',value);el('expand-course').setAttribute('aria-pressed',String(value));el('expand-course').setAttribute('aria-label',value?'Exit fullscreen':'Fullscreen');el('expand-course').title=value?'Exit fullscreen':'Fullscreen';document.body.classList.toggle('game-expanded',value);if(active&&renderer)render();
 }
 function cleanup(){
  generation++;cancelAnimationFrame(animationId);swing=null;drag=null;turnDrag=null;keyStarted=undefined;charge=0;animating=false;contextLost=false;facePulse=null;trajectory=[];mapTrail=[];orangeTrail=false;anchor=null;view='shot';tour=null;
