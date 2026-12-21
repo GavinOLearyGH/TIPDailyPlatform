@@ -3,12 +3,12 @@ import {labData} from './data.generated.mjs';
 import {createLabCatalog,ENGINE} from '../construction/provider.mjs';
 import {createRenderer,makeAtlas,createRound,Controls,Physics,Execution,ClubLie,ShortGame,ShotHUD,ViewControls,Wind,canPlayShortShot,estimateShortCarry,fullBag} from '../engine/releases/0.1.0/index.mjs';
 import {swingClock,fitPull,wrapHeading,frameClock} from '../gameplay/swing.mjs';
-import {puttingRead,landingRead,caddieMessage,patchmanDistances,patchmanShotDetail} from '../gameplay/reads.mjs';
-import {flyoverPath,flyoverCamera,puttingGreenCamera} from '../gameplay/cameras.mjs';
+import {puttingRead,landingRead,caddieMessage,patchmanDistances,patchmanShotDetail,greenGridRegion} from '../gameplay/reads.mjs';
+import {flyoverPath,flyoverCamera,puttingGreenCamera,shotViewCamera} from '../gameplay/cameras.mjs';
 mountProductHeader(document.querySelector('#header'),{currentId:'tipdaily',environment:'test',homeHref:'../',discoveryEnabled:false,beforeNavigate:()=>false});
 const el=id=>document.getElementById(id),text=(id,v)=>el(id).textContent=v;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),bearing=(a,b)=>Math.atan2(b.z-a.z,b.x-a.x),yards=m=>Math.round(m/.9144),feet=m=>(m/.3048).toFixed(1);
-let catalog,selected,active,renderer,canvas,atlas,gridRegion,current,readRound,wind,heading=0,charge=0,swing,drag,turnDrag,keyStarted,keyOverdrive=false,animationId,generation=0,animating=false,contextLost=false,lastSetup,shotCount=0,view='shot',tour,anchor,facePulse,trajectory=[],mapTrail=[],orangeTrail=false,clockTick=0,lastClock=0,frameTime=0,lastRender=0;
+let catalog,selected,active,renderer,canvas,atlas,gridRegion,current,readRound,wind,heading=0,charge=0,swing,drag,turnDrag,keyStarted,keyOverdrive=false,animationId,generation=0,animating=false,contextLost=false,lastSetup,shotCount=0,view='shot',tour,anchor,facePulse,trajectory=[],mapTrail=[],orangeTrail=false,clockTick=0,lastClock=0,lastRender=0,lastMapRender=0,shotCameraState=null,shotCameraTime=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function drawPlan(canvas,g,marker=null,ball=null){const w=canvas.clientWidth||300,h=canvas.clientHeight||110,dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.fillStyle=g.palette.rough;ctx.fillRect(0,0,w,h);const b=g.bounds,s=Math.min((w-12)/(b.maxX-b.minX),(h-12)/(b.maxZ-b.minZ)),ox=(w-s*(b.maxX-b.minX))/2,oz=(h-s*(b.maxZ-b.minZ))/2,px=x=>ox+(x-b.minX)*s,pz=z=>oz+(z-b.minZ)*s;
  const shape=(ring,color)=>{ctx.beginPath();ring.forEach(([x,z],i)=>i?ctx.lineTo(px(x),pz(z)):ctx.moveTo(px(x),pz(z)));ctx.closePath();ctx.fillStyle=color;ctx.fill()};
@@ -91,18 +91,18 @@ function shotRead(now){
  ShotHUD.drawStrikeMeter(el,!!swing&&!putting()&&ready(),club(),charge,lie().id,swing?.clock(now)??0,!type(),readRound.precisionShot(club(),type()),chip&&{...chip,label:ShortGame.chipProfile(type()).label});
 }
 function updateMap(b){
- const a={x:b.x+Math.cos(heading)*Math.min(distance(),40),z:b.z+Math.sin(heading)*Math.min(distance(),40)};
+ const a=animating?null:{x:b.x+Math.cos(heading)*Math.min(distance(),40),z:b.z+Math.sin(heading)*Math.min(distance(),40)};
  ShotHUD.drawShotMap(el('map'),atlas,active.course,{ball:b,trail:mapTrail,orangeTrail,aim:a,targets:[pin()],start:active.slot.teePosition});
 }
 function hideMarkers(){
  for(const id of ['ball-ring','aim-ring','face-pin-pulse','pull-line','pull-handle','pull-aim'])el(id).hidden=true;
 }
 function shotGridVisible(b=ball()){return active.course.surface(b.x,b.z)==='green'||(!animating&&distance()<=10)}
-function render(b=ball(),now=performance.now()){
+function render(b=ball(),now=performance.now(),tick=clockTick){
  if(!renderer||contextLost||!active)return;
  lastRender=now;
  if(view==='plan'){drawFullPlan(b);return}
- const course=active.course,p=pin(),isPutt=putting()&&!animating,near=shotGridVisible(b),gridTime=reduced.matches?0:now;
+ const course=active.course,p=pin(),isPutt=putting(),near=shotGridVisible(b),gridTime=reduced.matches?0:now;
  let camera;
  if(view==='green'||view==='flyover'){
   const aspect=Math.max(.25,canvas.clientWidth/canvas.clientHeight);
@@ -115,10 +115,15 @@ function render(b=ball(),now=performance.now()){
   renderer.frame({...camera,ball:b,pin:p,time:gridTime,greenGrid:view==='green',gridRegion,puttingView:!!tour.near});
   hideMarkers();drawSlopes();return;
  }
- camera=Controls.shotCamera(b,course.ground,heading,isPutt,animating);
+ camera=shotViewCamera({ball:b,visible:renderer.ballPosition(b),ground:course.ground,heading,putting:isPutt,
+  active:animating,previous:shotCameraState,elapsed:(now-shotCameraTime)/1000});
+ shotCameraState=camera;shotCameraTime=now;
  const aimDist=isPutt?Math.min(4,distance()):16,aim={x:b.x+Math.cos(heading)*aimDist,z:b.z+Math.sin(heading)*aimDist};
  aim.y=course.ground(aim.x,aim.z);
  const opacity=renderer.frame({...camera,ball:b,pin:p,aim:animating?null:{...aim,near:isPutt},trail:trajectory,orangeTrail,greenGrid:near&&!animating,gridRegion,puttingView:isPutt,time:gridTime,flying:animating});
+ // The shot renderer has priority. The miniature plan and wind HUD need
+ // only a 10Hz refresh; avoid per-frame DOM projection and large 2D copies.
+ if(animating){if(now-lastMapRender>=100){updateMap(b);updateWind(tick);lastMapRender=now}return}
  anchor=ready()?renderer.project({...renderer.ballPosition(b),y:renderer.ballPosition(b).y+.022}):null;
  marker('ball-ring',anchor);el('ball-ring').classList.toggle('grabbed',!!drag);
  const aimPoint=ready()&&opacity>.02?renderer.projectVisible({...aim,y:aim.y+.06}):null;marker('aim-ring',aimPoint);el('aim-ring').style.opacity=String(opacity??1);
@@ -127,7 +132,7 @@ function render(b=ball(),now=performance.now()){
   const t=(now-facePulse)/950,pt=t<1?renderer.projectVisible({...p,y:course.ground(p.x,p.z)+.9}):null;
   marker('face-pin-pulse',pt);el('face-pin-pulse').style.opacity=String(Math.max(0,1-t));el('face-pin-pulse').style.transform='translate(-50%,-50%) scale('+(1+Math.min(t,1)*.7)+')';if(t>=1)facePulse=null;
  }else marker('face-pin-pulse',null);
- updateMap(b);
+ updateMap(b);lastMapRender=now;
 }
 function drawFullPlan(b){
  const cv=el('hole-plan'),dpr=Math.min(2,devicePixelRatio||1);
@@ -183,7 +188,7 @@ function expand(value){
  el('stage').classList.toggle('expanded',value);el('expand-course').setAttribute('aria-pressed',String(value));el('expand-course').setAttribute('aria-label',value?'Exit fullscreen':'Fullscreen');el('expand-course').title=value?'Exit fullscreen':'Fullscreen';document.body.classList.toggle('game-expanded',value);if(active&&renderer)render();
 }
 function cleanup(){
- generation++;cancelAnimationFrame(animationId);swing=null;drag=null;turnDrag=null;keyStarted=undefined;charge=0;animating=false;contextLost=false;facePulse=null;trajectory=[];mapTrail=[];orangeTrail=false;anchor=null;view='shot';tour=null;
+ generation++;cancelAnimationFrame(animationId);swing=null;drag=null;turnDrag=null;keyStarted=undefined;charge=0;animating=false;contextLost=false;facePulse=null;trajectory=[];mapTrail=[];orangeTrail=false;anchor=null;shotCameraState=null;shotCameraTime=0;lastMapRender=0;view='shot';tour=null;
  const old=el('course-view'),gl=old.dataset.initialized==='true'?old.getContext('webgl'):null,fresh=old.cloneNode(false);
  delete fresh.dataset.initialized;old.replaceWith(fresh);renderer=null;gridRegion=null;gl?.getExtension('WEBGL_lose_context')?.loseContext();expand(false);active=null;
 }
@@ -192,7 +197,7 @@ function initRenderer(){
  // Reuse a stable region for the engine's raised, cached grid geometry,
  // clipped to the actual playable green rather than its bounding rectangle.
  const course=active.course;
- gridRegion={bounds:course.greenBounds,contains:(x,z)=>course.surface(x,z)==='green'};
+ gridRegion=greenGridRegion(course,pin());
  renderer=createRenderer(canvas,active.course,atlas,undefined,{sky:lastSetup.precipitation==='wet'?'rain':'clear',day:'2027-03-14'},{flagColor:active.geometry.flagColor});
  canvas.dataset.initialized='true';
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(e.target!==el('course-view'))return;contextLost=true;animating=false;cancelSwing();document.documentElement.dataset.labState='error';text('shot-status','Graphics context lost. Reset the hole to restart practice.')});
@@ -290,7 +295,7 @@ function shoot(power,position){
  }
 }
 function animateShot(r,expected){
- const epoch=generation;let ticks=0;const clock=frameClock(performance.now(),Physics.stepTime);
+ const epoch=generation;let ticks=0;const clock=frameClock(performance.now(),Physics.stepTime,21600);
  function finish(){
   animating=false;
   if(JSON.stringify(r.state)!==JSON.stringify(expected.round)){contextLost=true;updateControls();text('shot-status','Engine replay mismatch — reset practice.');document.documentElement.dataset.labState='error';return}
@@ -306,11 +311,15 @@ function animateShot(r,expected){
   if(document.hidden){clock.pause(now);animationId=requestAnimationFrame(frame);return}
   let budget=reduced.matches?21600:clock.advance(now,lastClock);
   while(budget-->0&&['air','roll','drop'].includes(r.state.ball.mode)&&ticks<21600){
-   r.step();ticks++;if(ticks%18===0){if(r.state.ball.mode==='air')trajectory.push({...r.state.ball});mapTrail.push({...r.state.ball});if(trajectory.length>100)trajectory.shift();if(mapTrail.length>300)mapTrail.shift()}
+   r.step();ticks++;if(ticks%10===0){
+    if(r.state.ball.mode==='air')trajectory.push({...r.state.ball});
+    if(trajectory.length>34)trajectory.shift();
+   }
+   if(ticks%18===0){mapTrail.push({...r.state.ball});if(mapTrail.length>300)mapTrail.shift()}
   }
   if(!['air','roll','drop'].includes(r.state.ball.mode)){finish();return}
   if(ticks>=21600||r.state.windTick>expected.round.windTick+1){animating=false;contextLost=true;updateControls();text('shot-status','Replay exceeded verified duration. Reset hole.');document.documentElement.dataset.labState='error';return}
-  render(r.state.ball,now);updateWind(r.state.windTick);animationId=requestAnimationFrame(frame);
+  render(r.state.ball,now,r.state.windTick);animationId=requestAnimationFrame(frame);
  }
  animationId=requestAnimationFrame(frame);
 }
@@ -329,6 +338,6 @@ el('manual').onchange=()=>{el('manual-controls').hidden=!el('manual').checked;ca
 el('manual-strike').onclick=()=>{if(!el('manual').checked)return;shoot(Controls.shotPower(Number(el('test-power').value)/100,overdrive()),Number(el('contact').value))};
 window.addEventListener('keydown',e=>{if(e.code!=='Escape'||!active)return;if(!el('shot-summary').hidden)closeSummary();else if(view!=='shot')setView('shot');else if(busy())cancelSwing(true);else if(el('stage').classList.contains('expanded'))expand(false);if(renderer&&!animating)render()});
 window.addEventListener('resize',()=>{if(active&&!animating)render();else if(!active)drawSetupPlan()});
-window.addEventListener('blur',()=>{if(active&&busy())cancelSwing(true);lastClock=performance.now()});
+window.addEventListener('blur',()=>{if(active&&busy())cancelSwing(true);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&busy())cancelSwing(true);lastClock=performance.now()});
 try{if(location.search||location.hash)throw Error('Unsupported lab route');catalog=await createLabCatalog(labData);selectCards();choose(catalog.list[0].slug);text('setup-status','Validated · Engine 0.1.0 · In-memory practice');document.documentElement.dataset.labState='ready'}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}

@@ -1,6 +1,14 @@
 // Generic, presentation-only green and shot readings based on Daily Challenge. No course-specific data.
 import {groundGradient,mix} from '../engine/releases/0.1.0/core/physics.mjs';
 
+// The engine draws region grid strokes at +.04m and moving downhill marks
+// at +.05m, above the cup at +.013m. Exclude a presentation-only collar;
+// .45m also accounts for the .5m grid segments and moving marker extent.
+export function greenGridRegion(course,pin){
+    return Object.freeze({bounds:course.greenBounds,
+        contains:(x,z)=>course.surface(x,z)==='green'&&Math.hypot(x-pin.x,z-pin.z)>=.45});
+}
+
 export function puttingRead(ball,pin,ground,onGreen=()=>true){
     const span=Math.hypot(pin.x-ball.x,pin.z-ball.z);
     const elevation=Math.round((ground(pin.x,pin.z)-ground(ball.x,ball.z))/.0254);

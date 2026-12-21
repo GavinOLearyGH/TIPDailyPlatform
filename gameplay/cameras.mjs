@@ -1,4 +1,5 @@
 // Generic camera math extracted from the reference flyover. No original course routing.
+import {shotCamera} from '../engine/releases/0.1.0/core/controls.mjs';
 import {clamp,ease,mix} from '../engine/releases/0.1.0/core/physics.mjs';
 const distance=(a,b)=>Math.hypot(b.x-a.x,b.z-a.z);
 const between=(a,b,t)=>({x:mix(a.x,b.x,t),z:mix(a.z,b.z,t)});
@@ -101,3 +102,16 @@ export function puttingGreenCamera(ball,pin,ground,aspect,aimHeading){
     };
 }
 
+
+// The reference uses the putting lens throughout a putt, defers following
+// until .3s after release, and eases the camera (9/s). Only view state is
+// interpolated; the ball's position, velocity and clock remain engine-owned.
+export function shotViewCamera({ball,visible=ball,ground,heading,putting,active,previous,elapsed}){
+    const offset=visible.y-ball.y;
+    const desired=shotCamera(visible,offset?(x,z)=>ground(x,z)+offset:ground,
+        heading,putting,active&&ball.time>.3&&ball.mode!=='drop');
+    if(!active||!previous)return desired;
+    const smoothing=1-Math.exp(-Math.max(0,elapsed)*9);
+    return {eye:previous.eye.map((v,i)=>mix(v,desired.eye[i],smoothing)),
+        target:previous.target.map((v,i)=>mix(v,desired.target[i],smoothing))};
+}
