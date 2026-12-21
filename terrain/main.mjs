@@ -1,6 +1,6 @@
-import {SITE,sampleHeight,viewpoints} from './model.mjs';
-import {createPlan} from './plan.mjs';
-import {createViewer} from './viewer.mjs';
+import {SITE,sampleHeight,viewpoints} from './model.mjs?v=0.2.0';
+import {createPlan} from './plan.mjs?v=0.2.0';
+import {createViewer} from './viewer.mjs?v=0.2.0';
 const $=id=>document.getElementById(id),world=$('world'),map=$('map'),stage=$('stage'),status=$('status');
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const plan=createPlan();

@@ -1,4 +1,4 @@
-import {SITE,elevation,sampleHeight,viewpoints,noise} from './model.mjs';
+import {SITE,elevation,sampleHeight,viewpoints,noise} from './model.mjs?v=0.2.0';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const nx=SITE.width/SITE.step+1,nz=SITE.depth/SITE.step+1;
 export function createPlan(){
@@ -11,12 +11,12 @@ export function createPlan(){
  const ctx=base.getContext('2d'),pixels=ctx.createImageData(nx,nz);
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
   const h=heights[j*nx+i],a=elevation(i*5-5,j*5),b=elevation(i*5,j*5+5),shade=clamp((a-h+b-h)*.025,-.14,.14);
-  const t=clamp(h/44),c=h<=0?[90+Math.max(0,h+18)*2,145+Math.max(0,h+18)*2,161+Math.max(0,h+18)*1.5]:[210-105*t,205-62*t,154-65*t];
+  const t=clamp(h/Math.max(1,max)),c=h<=0?[90+Math.max(0,h+18)*2,145+Math.max(0,h+18)*2,161+Math.max(0,h+18)*1.5]:[210-105*t,205-62*t,154-65*t];
   pixels.data.set([...c.map(x=>clamp(Math.round(x+shade*255),0,255)),255],(j*nx+i)*4);
  }
  ctx.putImageData(pixels,0,0);
  const contours=[];
- for(let level=0;level<=45;level+=5){
+ for(let level=0;level<=Math.floor(max/5)*5;level+=5){
   const paths=[];
   for(let j=0;j<nz-1;j++)for(let i=0;i<nx-1;i++){
    const v=[heights[j*nx+i],heights[j*nx+i+1],heights[(j+1)*nx+i+1],heights[(j+1)*nx+i]];
@@ -37,7 +37,7 @@ export function createPlan(){
   c.fillStyle='#dce6e1';c.fillRect(0,0,w,h);c.drawImage(base,x0,z0,SITE.width*scale,SITE.depth*scale);
   c.save();c.beginPath();c.rect(x0,z0,SITE.width*scale,SITE.depth*scale);c.clip();
   for(const {level,paths} of contours){c.beginPath();for(const [a,b] of paths){c.moveTo(X(a[0]*5),Z(a[1]*5));c.lineTo(X(b[0]*5),Z(b[1]*5))}c.strokeStyle=level===0?'#f6f0d7':level%10===0?'#3d5a3a99':'#50654a70';c.lineWidth=level===0?1.4:level%10===0?.9:.5;c.stroke()}
-  const labels=[['ATLANTIC',180,815],['HEADLAND',345,165],['DUNES',735,900],['LOWLANDS',1450,1260],['INLAND RIDGE',1520,220]];
+  const labels=[['ATLANTIC',180,815],['HEADLAND',345,165],['DUNES',735,900],['VALLEYS',1450,1260],['INLAND RIDGE',1520,220]];
   c.font=(w<500?'bold 9px':'bold 13px')+' system-ui';c.textAlign='center';c.textBaseline='middle';
   for(const [name,x,z] of labels){const dx=X(x),dy=Z(z);c.lineWidth=3;c.strokeStyle='#e3e8cd';c.strokeText(name,dx,dy);c.fillStyle='#253c32';c.fillText(name,dx,dy)}
   for(const v of viewpoints.filter(v=>v.mode==='ground')){c.beginPath();c.arc(X(v.x),Z(v.z),3.5,0,Math.PI*2);c.fillStyle='#fff9df';c.fill();c.strokeStyle='#173e30';c.lineWidth=1.5;c.stroke()}

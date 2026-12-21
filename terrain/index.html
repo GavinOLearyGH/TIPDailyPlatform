@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <title>TIPLinks | Digital Terrain Study</title>
 <link rel="icon" href="../vendor/tipcore/assets/identity/favicon.ico"><link rel="stylesheet" href="../vendor/tipcore/design/tokens.css"><link rel="stylesheet" href="../vendor/tipcore/design/focus.css"><link rel="stylesheet" href="terrain.css">
-<script type="module" src="main.mjs"></script>
+<script type="module" src="main.mjs?v=0.2.0"></script>
 </head>
 <body>
 <header class="mast"><a href="../" class="back">‹ TIPDaily Platform</a><span>The Irish Par</span></header>
 <main>
-<section class="intro"><div><p class="eyebrow">TIPLINKS · DIGITAL TERRAIN STUDY V0.1</p><h1>The land before the golf.</h1><p>Explore the continuous Atlantic landscape, from its exposed headland to the sheltered inland valleys.</p></div><div class="summary"><strong>2,000 × 1,550 m</strong><span>Study envelope · includes sea</span></div></section>
+<section class="intro"><div><p class="eyebrow">TIPLINKS · DIGITAL TERRAIN STUDY V0.2</p><h1>The land before the golf.</h1><p>Explore more dramatic Atlantic duneland, sheltered valleys, rocky headland and an original mountain skyline.</p></div><div class="summary"><strong>2,000 × 1,550 m</strong><span>Study envelope · includes sea</span></div></section>
 <section class="explorer" aria-label="Terrain explorer">
 <div class="toolbar"><div class="segmented" role="group" aria-label="View type"><button id="aerial" aria-pressed="true">Aerial</button><button id="ground" aria-pressed="false">Ground view</button><button id="plan" aria-pressed="false">Topo plan</button></div><button id="reset" class="subtle">Reset view</button></div>
 <div class="stage" id="stage" data-view="aerial">
@@ -27,7 +27,7 @@
 <p class="hint" id="hint">Drag to orbit · use + / − to zoom. Switch to ground view to explore the land at eye level.</p>
 <p id="status" role="status"></p>
 </section>
-<section class="details"><div><h2>One shared world</h2><p>The headland, dunes, lowlands and inland ridge are generated from one metre-based terrain field. Ground views use the same geometry as the aerial. The study contains no holes or golf routing.</p></div><dl><div><dt>Elevation</dt><dd id="elevation-range">—</dd></div><div><dt>Terrain samples</dt><dd id="sample-count">—</dd></div><div><dt>Tile size</dt><dd>250 m · 5 m grid</dd></div><div><dt>North / datum</dt><dd>−Z / sea level 0 m</dd></div></dl></section>
+<section class="details"><div><h2>One shared world</h2><p>One true-scale terrain field links the headland, dune crests, valleys and inland ridge. The mountains lie outside the estate; the plan covers the original parcel only. No holes or routing.</p></div><dl><div><dt>Estate elevation</dt><dd id="elevation-range">—</dd></div><div><dt>Terrain samples</dt><dd id="sample-count">—</dd></div><div><dt>Tile size</dt><dd>250 m · 5 m grid</dd></div><div><dt>North / datum</dt><dd>−Z / sea level 0 m</dd></div></dl></section>
 <p class="foot">Concept terrain for architectural review · No engine or Course Data Contract changes · TIPDaily Engine 0.1.0 remains independent.</p>
 </main>
 </body></html>
