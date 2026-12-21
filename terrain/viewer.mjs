@@ -19,7 +19,7 @@ varying vec3 vWorld,vColor,vNormal;
 varying float vWater,vDistance;
 void main(){
  vec4 view=uView*vec4(aPosition,1.);
- vWorld=aPosition;vColor=aColor;vNormal=aNormal;vWater=aWater;vDistance=length(view.xyz);
+ vWorld=aPosition;vColor=aColor;vNormal=aNormal;vWater=aWater;vDistance=-view.z;
  gl_Position=uProjection*view;
 }`;
 const frag=`

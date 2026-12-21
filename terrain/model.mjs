@@ -73,9 +73,9 @@ export function groundColor(x,z,h=elevation(x,z)){
  return c.map((v,i)=>clamp(v+variation*(i===2?.75:1)));
 }
 export const viewpoints=Object.freeze([
- {id:'estate',name:'Estate aerial',mode:'aerial',x:1080,z:775,yaw:-.95,pitch:.66,distance:2350},
+ {id:'estate',name:'Estate aerial',mode:'aerial',x:1080,z:775,yaw:-.95,pitch:.92,distance:2350},
  {id:'headland',name:'Headland',mode:'ground',x:350,z:245,yaw:4.7,pitch:-.015},
- {id:'dunes',name:'Dune valley',mode:'ground',x:711,z:1054,yaw:5.65,pitch:-.015},
+ {id:'dunes',name:'Dune valley',mode:'ground',x:711,z:1054,yaw:1.20,pitch:-.015},
  {id:'lowland',name:'Open lowlands',mode:'ground',x:1430,z:1160,yaw:4.7,pitch:-.015},
  {id:'ridge',name:'Inland ridge',mode:'ground',x:1570,z:265,yaw:3.85,pitch:-.015},
  {id:'shore',name:'Coastal edge',mode:'ground',x:605,z:1155,yaw:4.7,pitch:-.015}
