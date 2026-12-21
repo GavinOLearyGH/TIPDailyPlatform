@@ -1,0 +1,1552 @@
+{
+  "V03": [
+    {
+      "n": 1,
+      "par": 4,
+      "yards": 294,
+      "metres": 269.3,
+      "bearing": 54.8,
+      "direction": "NE",
+      "wind": "tail",
+      "teeH": 15.8,
+      "greenH": 26.8,
+      "delta": 11,
+      "relief": 12.1,
+      "maxgrade": 10,
+      "separation": 83.8,
+      "neighbor": 2,
+      "coast": 710,
+      "next": 83.8,
+      "endpoint_grades": [
+        3.9,
+        6.3
+      ],
+      "coords": [
+        [
+          1300,
+          735
+        ],
+        [
+          1420,
+          645
+        ],
+        [
+          1520,
+          580
+        ]
+      ],
+      "tee_disk_p90": 5.8,
+      "tee_disk_max": 7.2,
+      "green_disk_p90": 10.9,
+      "green_disk_max": 11.5,
+      "tee_to_target_los": 2,
+      "tee_sea": -18,
+      "green_sea": -16.4,
+      "bend_deg": 3.8,
+      "flight_heading": 53.1,
+      "first": {
+        "dist_yd": 165,
+        "xy": [
+          1420.7,
+          644.5
+        ],
+        "p90": 7.4,
+        "cross_p90": 5,
+        "max": 9.9,
+        "height": 19.4,
+        "point": [
+          1420.7344766078793,
+          644.5225902048784
+        ],
+        "tangent": [
+          0.838443616300637,
+          -0.5449883505954141
+        ],
+        "los": 0.4,
+        "score": 10.45
+      },
+      "first_sea": -17.5,
+      "first_to_target_los": 1.9,
+      "edge": 480,
+      "exact_sep": 83.81527307120105,
+      "exact_neighbor": 2,
+      "cameraTee": {
+        "eye": [
+          1298,
+          17.43,
+          736.5
+        ],
+        "clearance": 0.428,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1418.6,
+          21.04,
+          645.86
+        ],
+        "clearance": 1.781,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 2,
+      "par": 5,
+      "yards": 482,
+      "metres": 440.5,
+      "bearing": 0,
+      "direction": "N",
+      "wind": "cross",
+      "teeH": 27.6,
+      "greenH": 51.2,
+      "delta": 23.6,
+      "relief": 24.4,
+      "maxgrade": 12.6,
+      "separation": 65.2,
+      "neighbor": 3,
+      "coast": 1033.9,
+      "next": 65.2,
+      "endpoint_grades": [
+        6,
+        7.4
+      ],
+      "coords": [
+        [
+          1600,
+          605
+        ],
+        [
+          1695,
+          385
+        ],
+        [
+          1705,
+          330
+        ],
+        [
+          1600,
+          230
+        ]
+      ],
+      "tee_disk_p90": 8.4,
+      "tee_disk_max": 9.2,
+      "green_disk_p90": 10.4,
+      "green_disk_max": 10.9,
+      "tee_to_target_los": -7.5,
+      "tee_sea": -13.9,
+      "green_sea": -19.4,
+      "bend_deg": 56.7,
+      "flight_heading": 23.4,
+      "first": {
+        "dist_yd": 190,
+        "xy": [
+          1668.9,
+          445.5
+        ],
+        "p90": 9.4,
+        "cross_p90": 5.7,
+        "max": 10.2,
+        "height": 43.8,
+        "point": [
+          1668.875207727848,
+          445.4995189460364
+        ],
+        "tangent": [
+          0.39643601629971864,
+          -0.9180623535361906
+        ],
+        "los": 0.1,
+        "score": 11.625000000000002
+      },
+      "first_sea": -21.2,
+      "first_to_target_los": -3.3,
+      "second": {
+        "dist_yd": 320,
+        "xy": [
+          1704.5,
+          332.9
+        ],
+        "p90": 9.2,
+        "cross_p90": 8.4,
+        "max": 10.2,
+        "height": 49.1,
+        "point": [
+          1704.4760733942974,
+          332.88159633136485
+        ],
+        "tangent": [
+          0.17888543819998318,
+          -0.9838699100999074
+        ],
+        "los": 0.21
+      },
+      "second_to_target_los": 0.6,
+      "edge": 230,
+      "exact_sep": 65.19202405202648,
+      "exact_neighbor": 3,
+      "cameraTee": {
+        "eye": [
+          1599.01,
+          29.23,
+          607.3
+        ],
+        "clearance": 0.093,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1706.28,
+          50.74,
+          334.65
+        ],
+        "clearance": 0.564,
+        "inPortraitFrame": true
+      },
+      "cameraSecondLanding": {
+        "eye": [
+          1668.15,
+          45.4,
+          447.88
+        ],
+        "clearance": 0.203,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 3,
+      "par": 3,
+      "yards": 167,
+      "metres": 152.3,
+      "bearing": 246.8,
+      "direction": "WSW",
+      "wind": "head",
+      "teeH": 52.4,
+      "greenH": 48.3,
+      "delta": -4.1,
+      "relief": 4.3,
+      "maxgrade": 5.3,
+      "separation": 60.4,
+      "neighbor": 4,
+      "coast": 975.1,
+      "next": 60.4,
+      "endpoint_grades": [
+        6.1,
+        4.6
+      ],
+      "coords": [
+        [
+          1535,
+          235
+        ],
+        [
+          1395,
+          295
+        ]
+      ],
+      "tee_disk_p90": 7.2,
+      "tee_disk_max": 7.6,
+      "green_disk_p90": 8,
+      "green_disk_max": 9.6,
+      "tee_to_target_los": 0.5,
+      "tee_sea": -18.8,
+      "green_sea": -20.1,
+      "bend_deg": 0,
+      "flight_heading": 246.8,
+      "edge": 235,
+      "exact_sep": 60.41522986797286,
+      "exact_neighbor": 4,
+      "cameraTee": {
+        "eye": [
+          1537.3,
+          54.05,
+          234.02
+        ],
+        "clearance": 0.372,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 4,
+      "par": 4,
+      "yards": 411,
+      "metres": 375.7,
+      "bearing": 260,
+      "direction": "W",
+      "wind": "head",
+      "teeH": 43.6,
+      "greenH": 8.2,
+      "delta": -35.4,
+      "relief": 35.4,
+      "maxgrade": 18.1,
+      "separation": 60.4,
+      "neighbor": 3,
+      "coast": 571.3,
+      "next": 117.2,
+      "endpoint_grades": [
+        9.4,
+        6.4
+      ],
+      "coords": [
+        [
+          1340,
+          320
+        ],
+        [
+          1160,
+          350
+        ],
+        [
+          970,
+          385
+        ]
+      ],
+      "tee_disk_p90": 10.1,
+      "tee_disk_max": 10.3,
+      "green_disk_p90": 7.9,
+      "green_disk_max": 8.2,
+      "tee_to_target_los": 1.8,
+      "tee_sea": -21.9,
+      "green_sea": -30.5,
+      "bend_deg": 1,
+      "flight_heading": 260.5,
+      "first": {
+        "dist_yd": 180,
+        "xy": [
+          1177.6,
+          347.1
+        ],
+        "p90": 13.6,
+        "cross_p90": 3.6,
+        "max": 16.9,
+        "height": 24.3,
+        "point": [
+          1177.6474512886198,
+          347.05875811856333
+        ],
+        "tangent": [
+          -0.9863939238321437,
+          0.1643989873053573
+        ],
+        "los": 0.19
+      },
+      "first_sea": -27.89,
+      "first_to_target_los": 1.88,
+      "edge": 320,
+      "exact_sep": 60.41522986797286,
+      "exact_neighbor": 3,
+      "cameraTee": {
+        "eye": [
+          1342.47,
+          45.25,
+          319.59
+        ],
+        "clearance": -0.082,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1180.06,
+          25.91,
+          346.65
+        ],
+        "clearance": 1.436,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 5,
+      "par": 5,
+      "yards": 536,
+      "metres": 490.5,
+      "bearing": 294.7,
+      "direction": "WNW",
+      "wind": "cross",
+      "teeH": 8.1,
+      "greenH": 30.2,
+      "delta": 22.1,
+      "relief": 22.8,
+      "maxgrade": 12.8,
+      "separation": 106.9,
+      "neighbor": 6,
+      "coast": 174.2,
+      "next": 106.9,
+      "endpoint_grades": [
+        0.2,
+        1.4
+      ],
+      "coords": [
+        [
+          895,
+          295
+        ],
+        [
+          750,
+          240
+        ],
+        [
+          450,
+          90
+        ]
+      ],
+      "tee_disk_p90": 1.7,
+      "tee_disk_max": 1.8,
+      "green_disk_p90": 4,
+      "green_disk_max": 5.1,
+      "tee_to_target_los": -1.9,
+      "tee_sea": -30.1,
+      "green_sea": -6.5,
+      "bend_deg": 5.8,
+      "flight_heading": 290.8,
+      "first": {
+        "dist_yd": 185,
+        "xy": [
+          737.4,
+          233.7
+        ],
+        "p90": 6,
+        "cross_p90": 3.5,
+        "max": 7.2,
+        "height": 11.2,
+        "point": [
+          737.4034457368879,
+          233.70172286844394
+        ],
+        "tangent": [
+          -0.8944271909999159,
+          -0.4472135954999579
+        ],
+        "los": 0.41
+      },
+      "first_sea": -27,
+      "first_to_target_los": -3.9,
+      "second": {
+        "dist_yd": 375,
+        "xy": [
+          582,
+          156
+        ],
+        "p90": 13,
+        "cross_p90": 5,
+        "max": 13.3,
+        "height": 26.6,
+        "point": [
+          582.0092432813265,
+          156.00462164066323
+        ],
+        "tangent": [
+          -0.8944271909999159,
+          -0.4472135954999579
+        ],
+        "los": 0.47
+      },
+      "second_to_target_los": 0.38,
+      "edge": 90,
+      "exact_sep": 106.88779163215975,
+      "exact_neighbor": 6,
+      "cameraTee": {
+        "eye": [
+          897.33,
+          9.71,
+          295.91
+        ],
+        "clearance": 0.412,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          584.24,
+          28.21,
+          157.12
+        ],
+        "clearance": 0.29,
+        "inPortraitFrame": true
+      },
+      "cameraSecondLanding": {
+        "eye": [
+          739.64,
+          12.81,
+          234.82
+        ],
+        "clearance": 0.471,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 6,
+      "par": 3,
+      "yards": 125,
+      "metres": 114,
+      "bearing": 195.3,
+      "direction": "SSW",
+      "wind": "cross",
+      "teeH": 32.1,
+      "greenH": 37.3,
+      "delta": 5.2,
+      "relief": 5.2,
+      "maxgrade": 10.2,
+      "separation": 106.9,
+      "neighbor": 5,
+      "coast": 82.6,
+      "next": 144.2,
+      "endpoint_grades": [
+        4.2,
+        9.2
+      ],
+      "coords": [
+        [
+          345,
+          110
+        ],
+        [
+          315,
+          220
+        ]
+      ],
+      "tee_disk_p90": 4.8,
+      "tee_disk_max": 5.8,
+      "green_disk_p90": 9.3,
+      "green_disk_max": 10.2,
+      "tee_to_target_los": 0.8,
+      "tee_sea": 0.4,
+      "green_sea": 0.3,
+      "bend_deg": 0,
+      "flight_heading": 195.3,
+      "edge": 110,
+      "exact_sep": 106.88779163215975,
+      "exact_neighbor": 5,
+      "cameraTee": {
+        "eye": [
+          345.66,
+          33.77,
+          107.59
+        ],
+        "clearance": 0.766,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 7,
+      "par": 4,
+      "yards": 445,
+      "metres": 406.8,
+      "bearing": 149.2,
+      "direction": "SSE",
+      "wind": "cross",
+      "teeH": 34.1,
+      "greenH": 32.8,
+      "delta": -1.3,
+      "relief": 8.9,
+      "maxgrade": 14.9,
+      "separation": 86,
+      "neighbor": 8,
+      "coast": 154.2,
+      "next": 86,
+      "endpoint_grades": [
+        9.7,
+        8.4
+      ],
+      "coords": [
+        [
+          435,
+          300
+        ],
+        [
+          560,
+          400
+        ],
+        [
+          635,
+          635
+        ]
+      ],
+      "tee_disk_p90": 10.1,
+      "tee_disk_max": 11.3,
+      "green_disk_p90": 12.8,
+      "green_disk_max": 17,
+      "tee_to_target_los": -0.7,
+      "tee_sea": -7,
+      "green_sea": -0.4,
+      "bend_deg": 33.6,
+      "flight_heading": 128.7,
+      "first": {
+        "dist_yd": 200,
+        "xy": [
+          566.9,
+          421.7
+        ],
+        "p90": 10.2,
+        "cross_p90": 8.6,
+        "max": 11.6,
+        "height": 26.6,
+        "point": [
+          566.932691834087,
+          421.7224344134725
+        ],
+        "tangent": [
+          0.30404017379319664,
+          0.9526592112186828
+        ],
+        "los": 0.5
+      },
+      "first_sea": -16.36,
+      "first_to_target_los": 0.07,
+      "edge": 300,
+      "exact_sep": 86.02325267042627,
+      "exact_neighbor": 8,
+      "cameraTee": {
+        "eye": [
+          433.16,
+          35.71,
+          298.3
+        ],
+        "clearance": 0.498,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          566.14,
+          28.21,
+          419.32
+        ],
+        "clearance": 0.053,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 8,
+      "par": 4,
+      "yards": 337,
+      "metres": 308.4,
+      "bearing": 122.6,
+      "direction": "ESE",
+      "wind": "cross",
+      "teeH": 29.8,
+      "greenH": 13.7,
+      "delta": -16.1,
+      "relief": 16.2,
+      "maxgrade": 10.8,
+      "separation": 85.7,
+      "neighbor": 9,
+      "coast": 157.8,
+      "next": 106.9,
+      "endpoint_grades": [
+        5.7,
+        3.2
+      ],
+      "coords": [
+        [
+          685,
+          705
+        ],
+        [
+          825,
+          745
+        ],
+        [
+          935,
+          865
+        ]
+      ],
+      "tee_disk_p90": 7.5,
+      "tee_disk_max": 9.5,
+      "green_disk_p90": 11.7,
+      "green_disk_max": 16.3,
+      "tee_to_target_los": -0.1,
+      "tee_sea": 0.3,
+      "green_sea": -14.6,
+      "bend_deg": 31.5,
+      "flight_heading": 105.9,
+      "first": {
+        "dist_yd": 195,
+        "xy": [
+          847.1,
+          769.1
+        ],
+        "p90": 16.7,
+        "cross_p90": 14.6,
+        "max": 20.2,
+        "height": 18.8,
+        "point": [
+          847.1001160516802,
+          769.1092175109239
+        ],
+        "tangent": [
+          0.6757246285173463,
+          0.7371541402007414
+        ],
+        "los": 0.4,
+        "score": 20.349999999999998
+      },
+      "first_sea": -10.1,
+      "first_to_target_los": 1.9,
+      "edge": 685,
+      "exact_sep": 85.69416879833612,
+      "exact_neighbor": 9,
+      "cameraTee": {
+        "eye": [
+          682.68,
+          31.41,
+          704.08
+        ],
+        "clearance": 0.371,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          845.41,
+          20.39,
+          767.26
+        ],
+        "clearance": 1.53,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 9,
+      "par": 4,
+      "yards": 301,
+      "metres": 275.7,
+      "bearing": 91.1,
+      "direction": "E",
+      "wind": "tail",
+      "teeH": 25.7,
+      "greenH": 24.6,
+      "delta": -1.1,
+      "relief": 2.2,
+      "maxgrade": 7.2,
+      "separation": 73.8,
+      "neighbor": 10,
+      "coast": 372.5,
+      "next": 91.9,
+      "endpoint_grades": [
+        0.4,
+        5.3
+      ],
+      "coords": [
+        [
+          955,
+          760
+        ],
+        [
+          1105,
+          820
+        ],
+        [
+          1205,
+          765
+        ]
+      ],
+      "tee_disk_p90": 4.4,
+      "tee_disk_max": 5.1,
+      "green_disk_p90": 7.8,
+      "green_disk_max": 8.7,
+      "tee_to_target_los": 1.6,
+      "tee_sea": -7,
+      "green_sea": -12.3,
+      "bend_deg": 50.6,
+      "flight_heading": 111.8,
+      "first": {
+        "dist_yd": 195,
+        "xy": [
+          1119.7,
+          811.9
+        ],
+        "p90": 14.1,
+        "cross_p90": 12.8,
+        "max": 16.1,
+        "height": 25.5,
+        "point": [
+          1119.6792939986099,
+          811.9263883007646
+        ],
+        "tangent": [
+          0.8762159086766471,
+          -0.4819187497721559
+        ],
+        "los": 0.6,
+        "score": 17.3
+      },
+      "first_sea": -9,
+      "first_to_target_los": 0.3,
+      "edge": 730,
+      "exact_sep": 73.824115301167,
+      "exact_neighbor": 10,
+      "cameraTee": {
+        "eye": [
+          952.62,
+          27.31,
+          759.25
+        ],
+        "clearance": 0.623,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1117.51,
+          27.07,
+          813.1
+        ],
+        "clearance": 0.253,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 10,
+      "par": 4,
+      "yards": 330,
+      "metres": 302.2,
+      "bearing": 230.6,
+      "direction": "SW",
+      "wind": "head",
+      "teeH": 22.2,
+      "greenH": 31.4,
+      "delta": 9.2,
+      "relief": 11.3,
+      "maxgrade": 12.6,
+      "separation": 73.8,
+      "neighbor": 9,
+      "coast": 432.1,
+      "next": 132.4,
+      "endpoint_grades": [
+        5.8,
+        4
+      ],
+      "coords": [
+        [
+          1270,
+          830
+        ],
+        [
+          1140,
+          885
+        ],
+        [
+          1045,
+          1015
+        ]
+      ],
+      "tee_disk_p90": 6.3,
+      "tee_disk_max": 6.5,
+      "green_disk_p90": 7.7,
+      "green_disk_max": 9.6,
+      "tee_to_target_los": -0.8,
+      "tee_sea": -11.8,
+      "green_sea": 0.3,
+      "bend_deg": 30.9,
+      "flight_heading": 247.1,
+      "first": {
+        "dist_yd": 220,
+        "xy": [
+          1104.6,
+          933.5
+        ],
+        "p90": 11.6,
+        "cross_p90": 9.7,
+        "max": 12.9,
+        "height": 32.3,
+        "point": [
+          1104.5918902990386,
+          933.4532027486839
+        ],
+        "tangent": [
+          -0.59001658934231,
+          0.807391122257898
+        ],
+        "los": 0.33
+      },
+      "first_sea": -0.76,
+      "first_to_target_los": 0.13,
+      "edge": 535,
+      "exact_sep": 73.824115301167,
+      "exact_neighbor": 9,
+      "cameraTee": {
+        "eye": [
+          1272.12,
+          23.83,
+          828.67
+        ],
+        "clearance": 0.277,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1106.08,
+          33.88,
+          931.48
+        ],
+        "clearance": 0.05,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 11,
+      "par": 4,
+      "yards": 400,
+      "metres": 365.8,
+      "bearing": 224.3,
+      "direction": "SW",
+      "wind": "head",
+      "teeH": 16,
+      "greenH": 14.3,
+      "delta": -1.8,
+      "relief": 8.6,
+      "maxgrade": 10.3,
+      "separation": 60,
+      "neighbor": 12,
+      "coast": 145.4,
+      "next": 81.4,
+      "endpoint_grades": [
+        3.9,
+        0.4
+      ],
+      "coords": [
+        [
+          915,
+          1040
+        ],
+        [
+          740,
+          1070
+        ],
+        [
+          705,
+          1255
+        ]
+      ],
+      "tee_disk_p90": 5.9,
+      "tee_disk_max": 7.6,
+      "green_disk_p90": 8.8,
+      "green_disk_max": 11.6,
+      "tee_to_target_los": 1.8,
+      "tee_sea": -7.2,
+      "green_sea": -14.3,
+      "bend_deg": 69.6,
+      "flight_heading": 260.3,
+      "first": {
+        "dist_yd": 190,
+        "xy": [
+          743.8,
+          1069.4
+        ],
+        "p90": 14.4,
+        "cross_p90": 8.4,
+        "max": 17.7,
+        "height": 22.8,
+        "point": [
+          743.7619319377623,
+          1069.355097382098
+        ],
+        "tangent": [
+          -0.9856222548132667,
+          0.1689638151108457
+        ],
+        "los": 0.27
+      },
+      "first_sea": 0.28,
+      "first_to_target_los": 0.62,
+      "edge": 295,
+      "exact_sep": 60,
+      "exact_neighbor": 12,
+      "cameraTee": {
+        "eye": [
+          917.46,
+          17.64,
+          1039.58
+        ],
+        "clearance": 0.267,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          744.31,
+          24.41,
+          1066.95
+        ],
+        "clearance": 0.444,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 12,
+      "par": 3,
+      "yards": 153,
+      "metres": 140,
+      "bearing": 90,
+      "direction": "E",
+      "wind": "tail",
+      "teeH": 12,
+      "greenH": 27.5,
+      "delta": 15.4,
+      "relief": 15.4,
+      "maxgrade": 17.4,
+      "separation": 60,
+      "neighbor": 11,
+      "coast": 154.4,
+      "next": 133.1,
+      "endpoint_grades": [
+        2.8,
+        2.9
+      ],
+      "coords": [
+        [
+          650,
+          1315
+        ],
+        [
+          790,
+          1315
+        ]
+      ],
+      "tee_disk_p90": 6.3,
+      "tee_disk_max": 6.8,
+      "green_disk_p90": 13.3,
+      "green_disk_max": 16.9,
+      "tee_to_target_los": 0.2,
+      "tee_sea": -14.5,
+      "green_sea": -3.9,
+      "bend_deg": 0,
+      "flight_heading": 90,
+      "edge": 235,
+      "exact_sep": 60,
+      "exact_neighbor": 11,
+      "cameraTee": {
+        "eye": [
+          647.5,
+          13.67,
+          1315
+        ],
+        "clearance": 0.247,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 13,
+      "par": 4,
+      "yards": 272,
+      "metres": 248.6,
+      "bearing": 82.6,
+      "direction": "E",
+      "wind": "tail",
+      "teeH": 10.9,
+      "greenH": 27.4,
+      "delta": 16.5,
+      "relief": 17.4,
+      "maxgrade": 14.2,
+      "separation": 65,
+      "neighbor": 14,
+      "coast": 408,
+      "next": 65,
+      "endpoint_grades": [
+        6,
+        4.7
+      ],
+      "coords": [
+        [
+          900,
+          1390
+        ],
+        [
+          1015,
+          1420
+        ],
+        [
+          1130,
+          1360
+        ]
+      ],
+      "tee_disk_p90": 9.1,
+      "tee_disk_max": 9.3,
+      "green_disk_p90": 8.3,
+      "green_disk_max": 9,
+      "tee_to_target_los": -1.3,
+      "tee_sea": -19.6,
+      "green_sea": -11.1,
+      "bend_deg": 42.2,
+      "flight_heading": 104.6,
+      "first": {
+        "dist_yd": 190,
+        "xy": [
+          1063.7,
+          1394.6
+        ],
+        "p90": 13.8,
+        "cross_p90": 5,
+        "max": 20.4,
+        "height": 24.7,
+        "point": [
+          1063.6622987494513,
+          1394.6109745655037
+        ],
+        "tangent": [
+          0.8865848461654546,
+          -0.4625660066950198
+        ],
+        "los": 0.25
+      },
+      "first_sea": -11.19,
+      "first_to_target_los": 1.1,
+      "edge": 130,
+      "exact_sep": 65,
+      "exact_neighbor": 14,
+      "cameraTee": {
+        "eye": [
+          897.5,
+          12.52,
+          1389.93
+        ],
+        "clearance": 0.248,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1061.48,
+          26.35,
+          1395.76
+        ],
+        "clearance": 1.078,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 14,
+      "par": 5,
+      "yards": 456,
+      "metres": 416.7,
+      "bearing": 96,
+      "direction": "E",
+      "wind": "tail",
+      "teeH": 21.4,
+      "greenH": 7.8,
+      "delta": -13.6,
+      "relief": 14.6,
+      "maxgrade": 16.2,
+      "separation": 65,
+      "neighbor": 13,
+      "coast": 671.1,
+      "next": 103.1,
+      "endpoint_grades": [
+        6.7,
+        3.2
+      ],
+      "coords": [
+        [
+          1190,
+          1385
+        ],
+        [
+          1350,
+          1485
+        ],
+        [
+          1570,
+          1425
+        ]
+      ],
+      "tee_disk_p90": 9.2,
+      "tee_disk_max": 9.5,
+      "green_disk_p90": 6.2,
+      "green_disk_max": 7.3,
+      "tee_to_target_los": 1.8,
+      "tee_sea": -15.1,
+      "green_sea": -22.1,
+      "bend_deg": 47.3,
+      "flight_heading": 122,
+      "first": {
+        "dist_yd": 195,
+        "xy": [
+          1341.2,
+          1479.5
+        ],
+        "p90": 3.6,
+        "cross_p90": 2.4,
+        "max": 4.7,
+        "height": 7.6,
+        "point": [
+          1341.2048815905391,
+          1479.503050994087
+        ],
+        "tangent": [
+          0.8479983040050879,
+          0.5299989400031799
+        ],
+        "los": 0.5,
+        "score": 4.2
+      },
+      "first_sea": -17.5,
+      "first_to_target_los": 1.7,
+      "second": {
+        "dist_yd": 365,
+        "xy": [
+          1490,
+          1446.8
+        ],
+        "p90": 3.2,
+        "cross_p90": 2.8,
+        "max": 4,
+        "height": 6.9,
+        "point": [
+          1489.9644401920687,
+          1446.8278799476177
+        ],
+        "tangent": [
+          0.9647638212377322,
+          -0.2631174057921088
+        ],
+        "los": 0.3,
+        "score": 3.9000000000000004
+      },
+      "second_to_target_los": 1.8,
+      "edge": 65,
+      "exact_sep": 65,
+      "exact_neighbor": 13,
+      "cameraTee": {
+        "eye": [
+          1187.88,
+          23.02,
+          1383.68
+        ],
+        "clearance": 0.509,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1487.59,
+          8.51,
+          1447.46
+        ],
+        "clearance": 1.655,
+        "inPortraitFrame": true
+      },
+      "cameraSecondLanding": {
+        "eye": [
+          1338.76,
+          9.23,
+          1480.04
+        ],
+        "clearance": 0.234,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 15,
+      "par": 4,
+      "yards": 429,
+      "metres": 392.6,
+      "bearing": 281,
+      "direction": "W",
+      "wind": "head",
+      "teeH": 13.2,
+      "greenH": 26.2,
+      "delta": 13,
+      "relief": 17.6,
+      "maxgrade": 14.2,
+      "separation": 60.2,
+      "neighbor": 16,
+      "coast": 645.9,
+      "next": 60.2,
+      "endpoint_grades": [
+        3.6,
+        11
+      ],
+      "coords": [
+        [
+          1595,
+          1325
+        ],
+        [
+          1405,
+          1280
+        ],
+        [
+          1210,
+          1250
+        ]
+      ],
+      "tee_disk_p90": 5.3,
+      "tee_disk_max": 5.7,
+      "green_disk_p90": 13.6,
+      "green_disk_max": 14.5,
+      "tee_to_target_los": 2,
+      "tee_sea": -21.8,
+      "green_sea": -11.4,
+      "bend_deg": 4.6,
+      "flight_heading": 283.3,
+      "first": {
+        "dist_yd": 200,
+        "xy": [
+          1417,
+          1282.9
+        ],
+        "p90": 4.1,
+        "cross_p90": 4,
+        "max": 4.9,
+        "height": 9.3,
+        "point": [
+          1417.0430770238272,
+          1282.8523077161697
+        ],
+        "tangent": [
+          -0.9730802874900093,
+          -0.23046638387921273
+        ],
+        "los": 0.4,
+        "score": 5.3999999999999995
+      },
+      "first_sea": -22.8,
+      "first_to_target_los": 2,
+      "edge": 225,
+      "exact_sep": 60.207972893961475,
+      "exact_neighbor": 16,
+      "cameraTee": {
+        "eye": [
+          1597.43,
+          14.81,
+          1325.58
+        ],
+        "clearance": 0.409,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1419.47,
+          10.92,
+          1283.29
+        ],
+        "clearance": 1.823,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 16,
+      "par": 3,
+      "yards": 173,
+      "metres": 158.1,
+      "bearing": 71.6,
+      "direction": "ENE",
+      "wind": "tail",
+      "teeH": 25.8,
+      "greenH": 14.8,
+      "delta": -11,
+      "relief": 11.1,
+      "maxgrade": 12,
+      "separation": 60.2,
+      "neighbor": 15,
+      "coast": 635.2,
+      "next": 105.5,
+      "endpoint_grades": [
+        3.9,
+        1.3
+      ],
+      "coords": [
+        [
+          1215,
+          1190
+        ],
+        [
+          1365,
+          1140
+        ]
+      ],
+      "tee_disk_p90": 6.2,
+      "tee_disk_max": 7,
+      "green_disk_p90": 3.6,
+      "green_disk_max": 4.4,
+      "tee_to_target_los": 1.6,
+      "tee_sea": -6.2,
+      "green_sea": -17.2,
+      "bend_deg": 0,
+      "flight_heading": 71.6,
+      "edge": 360,
+      "exact_sep": 60.207972893961475,
+      "exact_neighbor": 15,
+      "cameraTee": {
+        "eye": [
+          1212.63,
+          27.45,
+          1190.79
+        ],
+        "clearance": 1.322,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 17,
+      "par": 4,
+      "yards": 392,
+      "metres": 358,
+      "bearing": 54.7,
+      "direction": "NE",
+      "wind": "tail",
+      "teeH": 15,
+      "greenH": 19.4,
+      "delta": 4.4,
+      "relief": 5,
+      "maxgrade": 5.9,
+      "separation": 85.1,
+      "neighbor": 18,
+      "coast": 847.8,
+      "next": 85.1,
+      "endpoint_grades": [
+        0.6,
+        4.2
+      ],
+      "coords": [
+        [
+          1455,
+          1085
+        ],
+        [
+          1600,
+          1010
+        ],
+        [
+          1745,
+          880
+        ]
+      ],
+      "tee_disk_p90": 1.6,
+      "tee_disk_max": 1.7,
+      "green_disk_p90": 7.1,
+      "green_disk_max": 7.9,
+      "tee_to_target_los": 1.8,
+      "tee_sea": -17.4,
+      "green_sea": -19.1,
+      "bend_deg": 14.5,
+      "flight_heading": 62.7,
+      "first": {
+        "dist_yd": 165,
+        "xy": [
+          1589,
+          1015.7
+        ],
+        "p90": 3.4,
+        "cross_p90": 1.8,
+        "max": 4.9,
+        "height": 15.9,
+        "point": [
+          1589.0107251287968,
+          1015.6841076920016
+        ],
+        "tangent": [
+          0.8882176431559488,
+          -0.45942291887376663
+        ],
+        "los": 0.4,
+        "score": 5.65
+      },
+      "first_sea": -20.2,
+      "first_to_target_los": 1.8,
+      "edge": 255,
+      "exact_sep": 85.14693182963201,
+      "exact_neighbor": 18,
+      "cameraTee": {
+        "eye": [
+          1452.78,
+          16.66,
+          1086.15
+        ],
+        "clearance": 0.428,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1587.11,
+          17.56,
+          1017.34
+        ],
+        "clearance": 1.66,
+        "inPortraitFrame": true
+      }
+    },
+    {
+      "n": 18,
+      "par": 4,
+      "yards": 397,
+      "metres": 363.4,
+      "bearing": 266.6,
+      "direction": "W",
+      "wind": "head",
+      "teeH": 23,
+      "greenH": 16.8,
+      "delta": -6.2,
+      "relief": 7.2,
+      "maxgrade": 6,
+      "separation": 85.1,
+      "neighbor": 17,
+      "coast": 797.2,
+      "next": 132,
+      "endpoint_grades": [
+        6.8,
+        0.3
+      ],
+      "coords": [
+        [
+          1740,
+          795
+        ],
+        [
+          1560,
+          736
+        ],
+        [
+          1405,
+          815
+        ]
+      ],
+      "tee_disk_p90": 7.3,
+      "tee_disk_max": 7.4,
+      "green_disk_p90": 3.1,
+      "green_disk_max": 4.3,
+      "tee_to_target_los": 1.9,
+      "tee_sea": -17.6,
+      "green_sea": -17.9,
+      "bend_deg": 45.2,
+      "flight_heading": 288.1,
+      "first": {
+        "dist_yd": 210,
+        "xy": [
+          1557.7,
+          737.2
+        ],
+        "p90": 6.3,
+        "cross_p90": 1.8,
+        "max": 7.9,
+        "height": 18.3,
+        "point": [
+          1557.6824629920998,
+          737.1811962814459
+        ],
+        "tangent": [
+          -0.8909517481386963,
+          0.45409798776101296
+        ],
+        "los": 0.3,
+        "score": 7.65
+      },
+      "first_sea": -18.2,
+      "first_to_target_los": 1.9,
+      "edge": 260,
+      "exact_sep": 85.14693182963201,
+      "exact_neighbor": 17,
+      "cameraTee": {
+        "eye": [
+          1742.38,
+          24.62,
+          795.76
+        ],
+        "clearance": 0.337,
+        "inPortraitFrame": true
+      },
+      "cameraApproach": {
+        "eye": [
+          1559.93,
+          19.92,
+          736.07
+        ],
+        "clearance": 1.603,
+        "inPortraitFrame": true
+      }
+    }
+  ],
+  "terrain_grid_sha256": "66c0e6e46cc5317bf0d2a1876a121a01deb29b44b11d92647ee171197f127559"
+}

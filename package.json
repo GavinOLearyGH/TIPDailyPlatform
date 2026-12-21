@@ -15,6 +15,7 @@
     "test:engine-browser": "node tests/engine-browser.mjs",
     "test:lab-browser": "node tests/lab-browser.mjs",
     "test:terrain-browser": "node tests/terrain-browser.mjs",
-    "compile:courses": "node scripts/compile-courses.mjs"
+    "compile:courses": "node scripts/compile-courses.mjs",
+    "test:connected-browser": "node tests/connected-browser.mjs"
   }
 }

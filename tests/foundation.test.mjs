@@ -60,6 +60,7 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['connected/index.html','connected/world.mjs','connected/data.generated.mjs'],
   ...['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'].map(n=>'terrain/'+n),
   'app/public-fixtures.generated.mjs','courses/catalog.mjs','storage/simulated-store.mjs','access/mock.mjs',
   ...['index','canonical','schema','clock','package','context','scope','access-policy'].map(n=>'vendor/tipcore-course/course/1.0.0/'+n+'.mjs'),

@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+import {createPreviewServer} from '../scripts/preview.mjs';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const server=createPreviewServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port+'/TIPDailyPlatform/';
+let browser;
+try{
+ browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1280,height:900}]){
+  const ctx=await browser.newContext({viewport,hasTouch:viewport.width!==1280,reducedMotion:'reduce',serviceWorkers:'block'}),p=await ctx.newPage(),errors=[],external=[];
+  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
+  await p.goto(base+'connected/');await p.waitForFunction(()=>document.documentElement.dataset.labState==='ready',{},{timeout:60000});
+  assert.equal(await p.locator('.hole-choice').count(),2);
+  const shots=[];
+  for(const slug of ['world-test-a','world-test-b']){
+   await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#start').click();
+   await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
+   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
+   const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
+   if(process.env.CONNECTED_SCREENSHOTS)await p.screenshot({path:process.env.CONNECTED_SCREENSHOTS+'/'+slug+'-'+viewport.width+'.png'});
+   await p.locator('#expand-course').click();assert.equal(await p.locator('#expand-course').getAttribute('aria-pressed'),'true');await p.locator('#expand-course').click();
+   await p.locator('#flyover').click();await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='green');assert.ok(!pix.equals(await canvas.screenshot()),'flyover/green view changes canvas');
+   if(process.env.CONNECTED_SCREENSHOTS)await p.screenshot({path:process.env.CONNECTED_SCREENSHOTS+'/'+slug+'-green-'+viewport.width+'.png'});
+   await p.locator('#shot-view').click();await p.locator('#plan-view').click();assert.equal(await p.locator('#hole-plan').isVisible(),true);await p.locator('#close-plan').click();
+   await p.locator('#club').selectOption(slug==='world-test-a'?'6 Iron':'Driver');await p.locator('#technical summary').click();await p.locator('#manual').check();await p.locator('#manual-strike').click();
+   await p.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState)&&document.querySelector('#strokes').textContent!=='0',{},{timeout:60000});
+   assert.ok(['playing','complete'].includes(await p.locator('html').getAttribute('data-lab-state')),await p.locator('#shot-status').textContent());
+   await p.locator('#last-shot-toggle').click();assert.equal(await p.locator('#shot-summary').isVisible(),true);
+   await p.locator('#leave').click();await p.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
+  }
+  assert.ok(!shots[0].equals(shots[1]));assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await ctx.close();console.log('PASS connected two-hole rendering, HUD/plan/green/fullscreen/shot/Patchman/isolation '+viewport.width+'×'+viewport.height);
+ }
+}finally{await browser?.close();await new Promise(r=>server.close(r))}

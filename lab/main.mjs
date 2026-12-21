@@ -1,5 +1,7 @@
 import {mountProductHeader} from '../vendor/tipcore/components/product-menu/product-menu.mjs';
 import {labData} from './data.generated.mjs';
+const connected=/\/connected\/(?:index\.html)?$/.test(location.pathname);
+let buildConnectedView;
 import {createLabCatalog,ENGINE} from '../construction/provider.mjs';
 import {createRenderer,makeAtlas,createRound,Controls,Physics,Execution,ClubLie,ShortGame,ShotHUD,ViewControls,Wind,canPlayShortShot,estimateShortCarry,fullBag} from '../engine/releases/0.1.0/index.mjs';
 import {swingClock,fitPull,wrapHeading,frameClock} from '../gameplay/swing.mjs';
@@ -205,7 +207,8 @@ function initRenderer(){
  // clipped to the actual playable green rather than its bounding rectangle.
  const course=active.course;
  gridRegion=greenGridRegion(course,pin());
- renderer=createRenderer(canvas,active.course,atlas,undefined,{sky:lastSetup.precipitation==='wet'?'rain':'clear',day:'2027-03-14'},{flagColor:active.geometry.flagColor});
+ const scene=connected?buildConnectedView(active,catalog):undefined;
+ renderer=createRenderer(canvas,active.course,scene?makeAtlas(course,scene):atlas,scene,{sky:lastSetup.precipitation==='wet'?'rain':'clear',day:'2027-03-14'},{flagColor:active.geometry.flagColor});
  canvas.dataset.initialized='true';
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(e.target!==el('course-view'))return;contextLost=true;animating=false;cancelSwing();document.documentElement.dataset.labState='error';text('shot-status','Graphics context lost. Reset the hole to restart practice.')});
  bindCanvas();
@@ -354,4 +357,4 @@ window.addEventListener('keydown',e=>{if(e.code!=='Escape'||!active)return;if(!e
 window.addEventListener('resize',()=>{if(active&&!animating)render();else if(!active)drawSetupPlan()});
 window.addEventListener('blur',()=>{if(active&&busy())cancelSwing(true);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&busy())cancelSwing(true);lastClock=performance.now()});
-try{if(location.search||location.hash)throw Error('Unsupported lab route');catalog=await createLabCatalog(labData);selectCards();choose(catalog.list[0].slug);text('setup-status','Validated · Engine 0.1.0 · In-memory practice');document.documentElement.dataset.labState='ready'}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}
+try{if(location.search||location.hash)throw Error('Unsupported lab route');if(connected){const [{connectedData},world]=await Promise.all([import('../connected/data.generated.mjs'),import('../connected/world.mjs')]);buildConnectedView=world.connectedView;catalog=await createLabCatalog(connectedData)}else catalog=await createLabCatalog(labData);selectCards();choose(catalog.list[0].slug);text('setup-status',connected?'Validated · Shared terrain · Independent practice':'Validated · Engine 0.1.0 · In-memory practice');document.documentElement.dataset.labState='ready'}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}

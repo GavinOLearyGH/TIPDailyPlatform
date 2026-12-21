@@ -1,12 +1,12 @@
 import * as C from '../vendor/tipcore-course/course/1.0.0/index.mjs';
-import {authorGeometry,groundAt,validatePlacements} from './geometry.mjs';
+import {authorGeometry,groundAt,validatePlacements,validateGeometry} from './geometry.mjs';
 import {ENGINE,PROVIDER,createLabCatalog} from './provider.mjs';
 const policy=id=>({id,version:'1.0.0'});
 const modes=['play1','play3','play9','play18','choose-hole','driving-range','cross-country'];
-export async function compileLabs(source){
+export async function compileLabs(source,{geometryFor=authorGeometry}={}){
  const packages=[],artifacts=[],admitted=[];
  for(const src of source){
-  const geometry=authorGeometry(src),serialized=C.canonicalJSON(geometry),bytes=new TextEncoder().encode(serialized),sha=await C.sha256Bytes(bytes);
+  const geometry=validateGeometry(geometryFor(src)),serialized=C.canonicalJSON(geometry),bytes=new TextEncoder().encode(serialized),sha=await C.sha256Bytes(bytes);
   if(bytes.length>1024*1024)throw Error('Geometry budget exceeded');
   artifacts.push([sha,serialized]);
   const position=({x,z})=>({x,y:groundAt(geometry,x,z),z});
