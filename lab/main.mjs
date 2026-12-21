@@ -166,7 +166,11 @@ function cancelSwing(restoreTurn=false){
  for(const id of ['pull-line','pull-handle','pull-aim'])el(id).hidden=true;
  if(active)updateControls();
 }
-function closeSummary(){el('shot-summary').hidden=true;el('last-shot-toggle').setAttribute('aria-expanded','false')}
+function closeSummary(restoreFocus=false){
+ const wasOpen=!el('shot-summary').hidden;
+ el('shot-summary').hidden=true;el('last-shot-toggle').setAttribute('aria-expanded','false');
+ if(wasOpen&&restoreFocus&&!el('last-shot-toggle').hidden)el('last-shot-toggle').focus({preventScroll:true});
+}
 function summary(last){
  closeSummary();const m=last?.metrics,d=patchmanDistances(m);
  for(const [id,key] of [['shot-carry','carry'],['shot-roll','bounceRoll'],['shot-total','total']])text(id,d[key]);
@@ -336,10 +340,17 @@ el('face-pin').onclick=()=>{if(!ready()||busy())return;startHeading(true);facePu
 el('flyover').onclick=()=>openGreen(true);el('green-view').onclick=()=>openGreen(false);
 el('expand-course').onclick=()=>{cancelSwing();expand(!el('stage').classList.contains('expanded'));canvas.focus({preventScroll:true})};
 el('club').onchange=()=>{cancelSwing();updateHud();render()};el('shot-type').onchange=()=>{cancelSwing();updateHud();render()};
-el('last-shot-toggle').onclick=()=>{const open=el('shot-summary').hidden;el('shot-summary').hidden=!open;el('last-shot-toggle').setAttribute('aria-expanded',String(open))};el('close-summary').onclick=()=>{closeSummary();el('last-shot-toggle').focus()};
+el('last-shot-toggle').onclick=()=>{
+ if(el('last-shot-toggle').hidden)return;
+ if(!el('shot-summary').hidden){closeSummary(true);return}
+ el('shot-summary').hidden=false;el('last-shot-toggle').setAttribute('aria-expanded','true');
+};
+el('stage').addEventListener('pointerdown',e=>{
+ if(!e.target.closest('#shot-summary,#last-shot-toggle'))closeSummary();
+});
 el('manual').onchange=()=>{el('manual-controls').hidden=!el('manual').checked;cancelSwing()};el('contact').oninput=()=>text('contact-value',el('contact').value);el('test-power').oninput=()=>text('test-power-value',el('test-power').value+'%');
 el('manual-strike').onclick=()=>{if(!el('manual').checked)return;shoot(Controls.shotPower(Number(el('test-power').value)/100,overdrive()),Number(el('contact').value))};
-window.addEventListener('keydown',e=>{if(e.code!=='Escape'||!active)return;if(!el('shot-summary').hidden)closeSummary();else if(view!=='shot')setView('shot');else if(busy())cancelSwing(true);else if(el('stage').classList.contains('expanded'))expand(false);if(renderer&&!animating)render()});
+window.addEventListener('keydown',e=>{if(e.code!=='Escape'||!active)return;if(!el('shot-summary').hidden)closeSummary(true);else if(view!=='shot')setView('shot');else if(busy())cancelSwing(true);else if(el('stage').classList.contains('expanded'))expand(false);if(renderer&&!animating)render()});
 window.addEventListener('resize',()=>{if(active&&!animating)render();else if(!active)drawSetupPlan()});
 window.addEventListener('blur',()=>{if(active&&busy())cancelSwing(true);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&busy())cancelSwing(true);lastClock=performance.now()});

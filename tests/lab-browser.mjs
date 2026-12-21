@@ -216,7 +216,34 @@ try{
    assert.ok(await page.locator('#strike-panel').isVisible());
    if(club==='Driver'&&g.bottom-g.y>=58){assert.ok(Number(await page.locator('#power').getAttribute('aria-valuenow'))>100);assert.ok(await page.locator('#strike-panel').evaluate(n=>n.classList.contains('overdrive')))}
    await pointer('up',g.x,end);await settle();
-   const summary=page.locator('#last-shot-toggle');await summary.click();assert.ok(await page.locator('#shot-summary').isVisible());assert.notEqual(await page.locator('#shot-total').textContent(),'—');await page.locator('#close-summary').click();await assertViewLayout(height<=460);
+   const summary=page.locator('#last-shot-toggle'),panel=page.locator('#shot-summary');
+   const assertPatchman=async()=>{
+    assert.ok(await panel.isVisible());assert.equal(await summary.getAttribute('aria-expanded'),'true');
+    const layout=await page.evaluate(()=>{
+     const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
+     const data=['shot-carry','shot-roll','shot-total'].map(id=>({rect:rect(id),text:document.getElementById(id).textContent}));
+     return {panel:rect('shot-summary'),button:rect('last-shot-toggle'),stage:rect('stage'),anchorTop:document.querySelector('.last-shot-anchor').getBoundingClientRect().top,data,
+      total:document.getElementById('last-shot-distance').textContent,detail:document.getElementById('shot-summary-detail').textContent,
+      close:!!document.getElementById('close-summary'),controls:['club','shot-type-control'].filter(id=>!document.getElementById(id).hidden).map(rect)};
+    });
+    const {panel:p,button:b,stage:s,data,detail,total,close,controls}=layout,debug=JSON.stringify({width,height,layout});
+    assert.ok(!close&&detail.includes('Shot ')&&data.every(d=>d.text!=='—')&&data[2].text===total,debug);
+    assert.ok(p.width<=310.5&&p.width<s.width*.8&&p.height<=176.5,debug);
+    assert.ok(Math.abs(p.right-b.right)<=1&&Math.abs(layout.anchorTop-p.bottom-6)<=1&&layout.anchorTop<=b.top+1,debug);
+    assert.ok(p.left>=s.left&&p.right<=s.right&&p.top>=s.top&&p.bottom<=s.bottom,debug);
+    assert.ok(data.every(d=>d.rect.left>=p.left&&d.rect.right<=p.right+1)&&data[0].rect.right<=data[1].rect.left+1&&data[1].rect.right<=data[2].rect.left+1,debug);
+    assert.ok(controls.every(c=>p.bottom<=c.top+1||p.left>=c.right-1||p.right<=c.left+1||p.top>=c.bottom-1),debug);
+   };
+   const assertPatchmanClosed=async()=>{assert.ok(await panel.isHidden());assert.equal(await summary.getAttribute('aria-expanded'),'false')};
+   await summary.click();await assertPatchman();await summary.click();await assertPatchmanClosed();
+   await summary.click();await page.keyboard.press('Escape');await assertPatchmanClosed();assert.ok(await summary.evaluate(n=>document.activeElement===n));
+   // The panel follows Last Shot on a live layout change (including
+   // landscape's reserved rail); opening fullscreen also dismisses it.
+   if(width===390&&height===844||width===1363){
+    await summary.click();await assertPatchman();await page.locator('#expand-course').click();await assertPatchmanClosed();await assertViewLayout(true);
+    await summary.click();await assertPatchman();await summary.click();await assertPatchmanClosed();await page.locator('#expand-course').click();
+   }
+   await assertViewLayout(height<=460);
    // Return from full-screen in short landscape.
    if(height<=460)await page.locator('#expand-course').click();
    await page.locator('#reset').click();await playing();assert.equal(await page.locator('#strokes').textContent(),'0');await assertViewLayout(false);
@@ -231,6 +258,6 @@ try{
    await page.locator('#leave').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
   }
   assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.storageCalls),[]);assert.ok(requests.every(x=>x.startsWith(url)),JSON.stringify(requests));
-  await context.close();console.log('PASS '+width+' × '+height+' — both holes; '+(mobile?'touch':'pointer')+' pull/release, cancellation, tee overdrive, map, flyover, Patchman, completion/reset, right-side rail, header alignment, fullscreen icons/toggle, isolation');
+  await context.close();console.log('PASS '+width+' × '+height+' — both holes; '+(mobile?'touch':'pointer')+' pull/release, cancellation, tee overdrive, map, flyover, compact anchored Patchman, completion/reset, right-side rail, header alignment, fullscreen icons/toggle, isolation');
  }
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}

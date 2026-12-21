@@ -16,7 +16,7 @@ const engine=await json('engine/baseline.json');
 const registry=await json('vendor/tipcore/registry/products.json');
 test('release is explicitly preview-only and only approved lab gameplay and foundation capabilities are enabled',()=>{
  assert.equal(release.productId,'tipdaily');
- assert.equal(release.displayVersion,'V0.2B.5');
+ assert.equal(release.displayVersion,'V0.2B.6');
  assert.equal(release.environment,'preview');
  assert.equal(release.previewPath,'/TIPDailyPlatform/');
  assert.equal(release.productionApproval,null);

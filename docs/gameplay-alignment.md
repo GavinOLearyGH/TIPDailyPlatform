@@ -71,3 +71,17 @@ windows or physical device vibration. Reduced motion retains static status
 colors and the functional strike marker but suppresses decorative motion.
 Cancel and release clear the feedback. No engine files, shot clock, pull
 mapping, contact window, power bonus, trail rules, or course data are changed.
+
+## V0.2B.6 — Compact Patchman disclosure
+
+Place the existing shot readout inside a positioned Last Shot anchor, so the
+panel's lower-right edge follows the actual button in portrait, landscape
+and fullscreen. When the left controls stack, keep the panel above the full
+control row so they remain reachable. Cap the panel at 310 CSS pixels and use a compact responsive
+three-column distance layout. Keep all original detail, including shot count,
+club, power, contact, starting lie and outcome, plus carry, bounce + roll and
+total travel. No metric computation or scoring logic changes. The Last Shot
+button opens and closes the disclosure; Escape restores focus, and a pointer
+press elsewhere on the stage, starting another shot, changing view, or reset
+dismisses it. Remove the redundant close button. Preserve keyboard and touch
+access and permit scrolling rather than truncating unusually long shot data.
