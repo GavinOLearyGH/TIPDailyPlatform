@@ -60,6 +60,7 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['tiplinks/index.html','tiplinks/opening.mjs','tiplinks/data.generated.mjs'],
   ...['connected/index.html','connected/world.mjs','connected/data.generated.mjs'],
   ...['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'].map(n=>'terrain/'+n),
   'app/public-fixtures.generated.mjs','courses/catalog.mjs','storage/simulated-store.mjs','access/mock.mjs',

@@ -7,6 +7,7 @@ import {probeFoundation} from '../competition/probe.mjs';
 import * as Course from '../vendor/tipcore-course/course/1.0.0/index.mjs';
 import {compileLabs} from '../construction/compiler.mjs';
 import {sources as connectedSources,geometryFor as connectedGeometry} from '../connected/world.mjs';
+import {sources as openingSources,geometryFor as openingGeometry} from '../tiplinks/opening.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
 import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
@@ -42,6 +43,7 @@ const trustedEngine=await verifyEngine();
 if(!Course.same(trustedEngine,ENGINE)||release.engine.buildId!==ENGINE.buildId||release.engine.artifactSha256!==ENGINE.artifactSha256||release.engine.providerId!==PROVIDER.id||release.engine.providerVersion!==PROVIDER.version||release.engine.previewPracticeOnly!==true)throw Error('Lab engine trust mismatch');
 const labData=await compileLabs(Course.parseContractJSON(await readFile(join(root,'construction/holes.json'),'utf8')));
 const connectedData=await compileLabs(connectedSources,{geometryFor:connectedGeometry});
+const openingData=await compileLabs(openingSources,{geometryFor:openingGeometry});
 const f=await loadFixtures(),summary=await probeFoundation(f);
 for(const pkg of [f.a,f.a2])await Course.assertPublicPackageAdmission(pkg,pkg.manifest.artifacts.map(x=>x.path),{includeManifest:true});
 const allowedDescriptors=new Set([f.a,f.a2].flatMap(pkg=>pkg.manifest.artifacts.map(x=>x.path)));
@@ -60,7 +62,7 @@ const appFiles = [
  ['access/mock.mjs','access/mock.mjs']
 ];
 for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
-for(const p of ['connected/world.mjs'])appFiles.push([p,p]);
+for(const p of ['connected/world.mjs','tiplinks/opening.mjs'])appFiles.push([p,p]);
 for(const p of ['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'])appFiles.push(['terrain/'+p,'terrain/'+p]);
 const inventory=await readJson('engine/releases/0.1.0/manifest.json');
 for(const p of Object.keys(inventory.files)){const path='engine/releases/0.1.0/'+p;appFiles.push([path,path]);}
@@ -97,6 +99,17 @@ const connectedHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('Two synthetic validation holes. Practice only.','Two neutral test corridors on one temporary estate surface. Independent practice; not TIPLinks holes.')
  .replace('‹ Course Lab','‹ World proof');
 await writeFile(join(dist,'connected/index.html'),connectedHtml);
+await writeFile(join(dist,'tiplinks/data.generated.mjs'),js('openingData',openingData));
+const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
+ .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
+ .replace('Playable Preview · V0.2B.6','Opening Sequence · V0.1')
+ .replace('src="../lab/main.mjs"','src="../lab/main.mjs?v=tiplinks-opening-v0.1"')
+ .replace('>Course Lab</h1>','>TIPLinks</h1>')
+ .replace('Two synthetic validation holes. Practice only.','Play the opening hole. Architectural practice preview.')
+ .replace('Choose a test hole','Choose a hole')
+ .replace('‹ Course Lab','‹ TIPLinks')
+ .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
+await writeFile(join(dist,'tiplinks/index.html'),openingHtml);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
@@ -107,5 +120,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:openingData.admitted,sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');

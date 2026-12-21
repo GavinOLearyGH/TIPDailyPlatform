@@ -29,7 +29,7 @@ function home(){
  const checks=block('Foundation checks');
  checks.append(label('Daily competitions','Independent'),label('Simulated progress','Separate'),label('Archived configuration','Preserved'),label('Mock policy checks','4 models passed'));
  const lab=block('Course Lab');lab.append(node('p','Play the two original synthetic validation holes with the independent engine.'),link('Play test holes','lab/index.html','tip-button tip-button--primary tip-button--block'));
- const terrain=block('TIPLinks');terrain.append(node('p','Explore the continuous landscape before golf routing or hole design.'),link('Digital Terrain Study','terrain/index.html','tip-button tip-button--secondary tip-button--block'));
+ const terrain=block('TIPLinks');terrain.append(node('p','Play the first architectural hole on the continuous TIPLinks estate.'),link('Play Hole 1','tiplinks/index.html','tip-button tip-button--primary tip-button--block'),link('Digital Terrain Study','terrain/index.html','tip-button tip-button--secondary tip-button--block'));
  main.replaceChildren(hero,lab,terrain,list,checks,releaseDetails());
 }
 function releaseDetails(){

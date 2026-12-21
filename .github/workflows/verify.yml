@@ -34,3 +34,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:terrain-browser
       - run: npm run test:connected-browser
+      - run: npm run test:tiplinks-browser

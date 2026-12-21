@@ -54,9 +54,10 @@ export async function createLabCatalog({packages,artifacts,admitted}){
  function overview(slug){return byId.get(slug)?.[0]?.g}
  const list=current.map(p=>({slug:p.manifest.slug,name:p.manifest.displayName,par:p.manifest.holes[0].par,tees:p.manifest.holes[0].tees,pins:p.manifest.holes[0].pins}));
  async function open({slug,teeId,pinId,stimp=11,wind='calm',windModel='fixed',precipitation='neutral',sessionId='lab-practice'}){
-  const {pkg,g}=get(slug,teeId),m=pkg.manifest,h=m.holes[0];const pin=h.pins.find(p=>p.pinId===pinId);check(pin&&speed.has(stimp)&&['calm','cross','head','tail'].includes(wind)&&['fixed',Wind.windModel].includes(windModel)&&['neutral','dry','wet'].includes(precipitation),'invalid practice setup');
-  // Wind-to in common x/z frame: pure profiles, no live feed. Course north is explicit; rotate world cardinal names when authoring future profiles.
-  const v={calm:[0,0],cross:[0,3.57632],head:[-3.57632,0],tail:[3.57632,0]}[wind];
+  const {pkg,g}=get(slug,teeId),m=pkg.manifest,h=m.holes[0];const pin=h.pins.find(p=>p.pinId===pinId);check(pin&&speed.has(stimp)&&['calm','cross','head','tail','wsw'].includes(wind)&&['fixed',Wind.windModel].includes(windModel)&&['neutral','dry','wet'].includes(precipitation),'invalid practice setup');
+  // Configured wind-to in local x/z. WSW blows toward ENE (67.5° clockwise from north).
+  const direction=m.frame.northHeadingRadians+3*Math.PI/8;
+  const v={calm:[0,0],cross:[0,3.57632],head:[-3.57632,0],tail:[3.57632,0],wsw:[3.57632*Math.cos(direction),3.57632*Math.sin(direction)]}[wind];
   const conditions=await C.sealConditions({contractVersion:'1.0.0',snapshotId:'lab-'+wind+'-'+windModel+'-'+stimp+'-'+pinId+'-'+precipitation,course:C.courseReference(pkg),realm:REALM,clock:C.challengeWindow('2027-03-14',m.timeZone),
    ...m.conditions,windModel:{id:windModel,version:windModel==='fixed'?'1.0.0':'3.0.0'},source:'configured',seed:windModel==='fixed'?'lab-fixed':'lab-gust',temperatureC:15,precipitation,greenSpeed:stimp,windVector:{x:v[0],y:0,z:v[1]},pins:[{holeId:h.holeId,pinId,position:pin.position}]},pkg);
   const context=await C.createContext({pkg,conditions,realm:REALM,engine:ENGINE,provider:PROVIDER,kind:'practice',modeId:'choose-hole',layoutId:m.layouts[0].layoutId,holeIds:[h.holeId],practiceSessionId:sessionId},{at:AT});
