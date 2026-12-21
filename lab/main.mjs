@@ -78,6 +78,9 @@ function updateControls(){
 }
 function updatePower(){
  ShotHUD.updatePowerRail(el,charge);
+ // The engine owns the perfect timing window; only expose its full-power
+ // state on the rail while a qualifying driver swing is being held.
+ el('power').classList.toggle('full-power',!!swing&&ready()&&!type()&&Execution.perfectTimingWindow(club(),charge,lie().id)>0);
  let read='';
  if(active&&ready()&&charge>=.025){
   if(putting())read=readRound.texasWedgeReady(lie())?(Physics.estimateTexasWedge(charge,lie().surface,readRound.settings.wetness)/.9144).toFixed(1)+' yd flat':feet(Physics.estimatePutt(charge,1))+' ft flat';
@@ -159,7 +162,7 @@ function drawSlopes(){
 function cancelSwing(restoreTurn=false){
  if(restoreTurn&&turnDrag)heading=turnDrag.heading;
  swing=null;drag=null;turnDrag=null;keyStarted=undefined;keyOverdrive=false;charge=0;
- el('strike-panel').hidden=true;el('ball-ring').classList.remove('grabbed');
+ el('strike-panel').hidden=true;el('strike-panel').classList.remove('full-power','overdrive');el('ball-ring').classList.remove('grabbed');
  for(const id of ['pull-line','pull-handle','pull-aim'])el(id).hidden=true;
  if(active)updateControls();
 }

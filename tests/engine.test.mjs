@@ -95,5 +95,5 @@ test('V0.2B deployable artifact contains only exact independently pinned engine 
  const dist=await readdir(new URL('../dist/',import.meta.url),{recursive:true});
  assert.ok(!dist.some(f=>f.startsWith('engine/testing')||f.includes('vector-')||f==='engine/baseline.json'));
  const manifest=await load('../dist/artifact-manifest.json');const pinned=await load('../engine/releases/0.1.0/manifest.json');for(const [path,sha] of Object.entries(pinned.files))assert.equal(manifest.sha256['engine/releases/0.1.0/'+path],sha);
- const r=await load('../dist/release.json');assert.equal(r.displayVersion,'V0.2B.4');assert.equal(r.capabilities.gameplay,true);
+ const r=await load('../dist/release.json');assert.equal(r.displayVersion,'V0.2B.5');assert.equal(r.capabilities.gameplay,true);
 });

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createPreviewServer} from '../scripts/preview.mjs';
+import {Execution} from '../engine/releases/0.1.0/index.mjs';
+import {fitPull} from '../gameplay/swing.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const server=createPreviewServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/TIPDailyPlatform/';
@@ -76,7 +78,70 @@ try{
  await timedShot(1426/240*1000,'6-iron ace');
  assert.equal(await page.locator('html').getAttribute('data-lab-state'),'complete',await page.locator('#shot-status').textContent());
  assert.equal(await page.locator('#strokes').textContent(),'1');assert.deepEqual(errors,[]);
- await context.close();console.log('PASS normal-motion WebGL replay — complete ace, visible elapsed engine clock');
+ console.log('PASS normal-motion WebGL replay — complete ace, visible elapsed engine clock');
+ // On a real touch gesture, visit the 100% detent, then the Overdrive
+ // extension. Verify both actual animations AND the unchanged engine widths.
+ await page.locator('#leave').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
+ await page.locator('[data-slug="progression-lab"]').click();await page.locator('#wind-model').selectOption('fixed');
+ await page.locator('#start').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing');
+ await page.locator('#club').selectOption('Driver');await page.locator('#expand-course').click();await page.locator('#face-pin').click();
+ await page.locator('#ball-ring').waitFor({state:'visible'});
+ const cdp=await context.newCDPSession(page);
+ const g=await page.evaluate(()=>{const b=document.querySelector('#ball-ring').getBoundingClientRect(),c=document.querySelector('#course-view').getBoundingClientRect(),v=window.visualViewport;return {x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2),vh:v?.height??innerHeight,bottom:Math.min(c.bottom,(v?.offsetTop??0)+(v?.height??innerHeight))}});
+ const pull=fitPull({y:g.y,travel:Math.max(110,Math.min(200,g.vh-g.y-20))},g.bottom,true);
+ assert.ok(pull.overdrive,JSON.stringify(g));
+ const touch=(kind,y)=>cdp.send('Input.dispatchTouchEvent',{type:kind,touchPoints:['touchStart','touchMove'].includes(kind)?[{x:g.x,y,radiusX:2,radiusY:2,id:1}]:[]});
+ const readCues=()=>page.evaluate(()=>{
+  const power=document.querySelector('#power'),panel=document.querySelector('#strike-panel'),zone=document.querySelector('#strike-zone'),perfect=document.querySelector('#strike-perfect');
+  return {power:Number(power.getAttribute('aria-valuenow')),rail:power.className,panel:panel.className,zone:parseFloat(zone.style.width),perfect:parseFloat(perfect.style.width),perfectVisible:!perfect.hidden,
+   railMotion:getComputedStyle(power).animationName,panelMotion:getComputedStyle(panel).animationName};
+ });
+ const expectWidths=(state,power,perfect)=>{
+  assert.ok(Math.abs(state.zone-Execution.executionWindow('Driver',power,'teed')*100)<.0001,JSON.stringify(state));
+  assert.ok(Math.abs(state.perfect-perfect*100)<.0001&&state.perfectVisible,JSON.stringify(state));
+ };
+ await page.evaluate(()=>{window.driverCues=[];document.addEventListener('animationstart',e=>{if(['power','strike-panel'].includes(e.target.id))window.driverCues.push(e.target.id+':'+e.animationName)})});
+ await touch('touchStart',g.y);
+ const detent=Math.round(g.y+pull.travel+5);
+ await touch('touchMove',detent);
+ await page.waitForFunction(()=>document.querySelector('#power').getAttribute('aria-valuenow')==='100'&&document.querySelector('#strike-panel').classList.contains('full-power'));
+ await page.waitForFunction(()=>['power:full-power-pulse','strike-panel:full-power-pulse'].every(x=>window.driverCues.includes(x)));
+ let feedback=await readCues();assert.equal(feedback.rail,'full-power');assert.equal(feedback.panel,'full-power');
+ expectWidths(feedback,1,Execution.perfectTimingWindow('Driver',1,'teed'));
+ await touch('touchMove',Math.floor(g.bottom-3));
+ await page.waitForFunction(()=>document.querySelector('#power').getAttribute('aria-valuenow')==='110'&&document.querySelector('#strike-panel').classList.contains('overdrive'));
+ await page.waitForFunction(()=>['power:overdrive-shake','strike-panel:overdrive-outline-pulse'].every(x=>window.driverCues.includes(x)));
+ feedback=await readCues();assert.equal(feedback.rail,'overdrive');assert.equal(feedback.panel,'overdrive');
+ expectWidths(feedback,1.1,Execution.perfectOverdriveWindow('Driver',1.1,'teed'));
+ const sample=await page.evaluate(async()=>{
+  const power=document.querySelector('#power'),panel=document.querySelector('#strike-panel');
+  const shake=power.getAnimations().find(a=>a.animationName==='overdrive-shake'),pulse=panel.getAnimations().find(a=>a.animationName==='overdrive-outline-pulse');
+  if(!shake||!pulse)return null;
+  await Promise.all([shake.ready,pulse.ready]);
+  shake.pause();pulse.pause();await Promise.all([shake.ready,pulse.ready]);
+  shake.currentTime=37.5;pulse.currentTime=250;
+  const a={transform:getComputedStyle(power).transform,shadow:getComputedStyle(panel).boxShadow};
+  shake.currentTime=112.5;pulse.currentTime=0;
+  const b={transform:getComputedStyle(power).transform,shadow:getComputedStyle(panel).boxShadow};
+  shake.play();pulse.play();
+  return {a,b};
+ });
+ assert.ok(sample&&sample.a.transform!==sample.b.transform&&sample.a.shadow!==sample.b.shadow,JSON.stringify(sample));
+ const marker=await page.locator('#strike-marker').evaluate(n=>n.style.left);
+ await page.waitForFunction(marker=>document.querySelector('#strike-marker').style.left!==marker,marker);
+ // Returning to the detent re-arms the gold cue; no shot is committed.
+ await page.evaluate(()=>window.driverCues=[]);await touch('touchMove',detent);
+ await page.waitForFunction(()=>['power:full-power-pulse','strike-panel:full-power-pulse'].every(x=>window.driverCues.includes(x)));
+ await touch('touchMove',Math.floor(g.bottom-3));await page.waitForFunction(()=>document.querySelector('#strike-panel').classList.contains('overdrive'));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ feedback=await readCues();assert.equal(feedback.railMotion,'none');assert.equal(feedback.panelMotion,'none');assert.equal(feedback.rail,'overdrive');
+ expectWidths(feedback,1.1,Execution.perfectOverdriveWindow('Driver',1.1,'teed'));
+ await touch('touchCancel',g.y);await page.waitForFunction(()=>document.querySelector('#power').getAttribute('aria-valuenow')==='0'&&document.querySelector('#strike-panel').hidden);
+ feedback=await readCues();assert.equal(feedback.rail,'');assert.equal(feedback.panel,'');
+ assert.equal(await page.locator('#strokes').textContent(),'0');
+ assert.deepEqual(errors,[]);
+ console.log('PASS 100% Driver and 110% Overdrive touch — both gold pulses, repeating shake and glow, unchanged calibrated stripes/marker, re-entry, reduced motion and cancellation');
+ await context.close();
  for(const [width,height] of [[667,375],[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600]]){
   const mobile=width<=768,context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
   await context.addInitScript(()=>{window.storageCalls=[];for(const name of ['getItem','setItem','removeItem','clear','key']){const old=Storage.prototype[name];Storage.prototype[name]=function(...args){window.storageCalls.push(name);return old.apply(this,args)}}});

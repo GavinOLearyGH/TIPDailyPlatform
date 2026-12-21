@@ -57,3 +57,17 @@ browser timing tests compare real elapsed replay against calibrated ticks.
 Device perception and FPS still require physical mobile review; synthetic
 geometry naturally influences bounce and roll duration. Do not tune the engine
 to compensate for the course lab's temporary geometry.
+
+## V0.2B.5 — Driver timing feedback
+
+The engine's original ShotHUD already exposes the full-power and Overdrive
+classes, gold perfect-timing stripe, calibrated window widths and moving strike
+marker. The lab had only a muted generic panel glow and no power-rail shake.
+Restore the reference 400 ms full-power cue, 1.1 s repeating Overdrive outline
+and 150 ms power gauge vibration. Additionally show the same full-power gold
+cue on the gauge itself when the engine confirms a perfect-timing window for
+a held Driver shot. The glow and vibration are visual feedback, not timing
+windows or physical device vibration. Reduced motion retains static status
+colors and the functional strike marker but suppresses decorative motion.
+Cancel and release clear the feedback. No engine files, shot clock, pull
+mapping, contact window, power bonus, trail rules, or course data are changed.
