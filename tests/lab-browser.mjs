@@ -7,7 +7,7 @@ const url='http://127.0.0.1:'+server.address().port+'/TIPDailyPlatform/';
 let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
- for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600],[667,375]]){
+ for(const [width,height] of [[667,375],[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600]]){
   const mobile=width<=768,context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
   await context.addInitScript(()=>{window.storageCalls=[];for(const name of ['getItem','setItem','removeItem','clear','key']){const old=Storage.prototype[name];Storage.prototype[name]=function(...args){window.storageCalls.push(name);return old.apply(this,args)}}});
   const page=await context.newPage(),errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
