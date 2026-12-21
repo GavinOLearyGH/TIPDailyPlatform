@@ -7,6 +7,50 @@ const url='http://127.0.0.1:'+server.address().port+'/TIPDailyPlatform/';
 let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ // Exercise the normal-motion renderer too: the software WebGL runner is
+ // deliberately a useful low-FPS regression for the visible elapsed clock.
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference',serviceWorkers:'block'});
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(url+'lab/index.html');await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
+ await page.locator('#wind-model').selectOption('fixed');await page.locator('#start').click();
+ await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing');
+ // Compare actual rendered pixels, not simply a scheduled callback. Green
+ // View's camera and labels are settled, so only downhill-flow marks move.
+ const gridPixels=()=>page.locator('#course-view').screenshot({animations:'allow'});
+ const checkGrid=async(label,moving)=>{
+  const first=await gridPixels();
+  await page.waitForTimeout(550);
+  const next=await gridPixels();
+  assert.equal(first.equals(next),!moving,label+' canvas pixels '+(moving?'must change':'must remain static'));
+ };
+ const openGreen=async(id)=>{await page.locator(id).click();await page.waitForFunction(()=>document.querySelector('#stage').dataset.view==='green')};
+ await openGreen('#green-view');await checkGrid('Tee Green View',true);assert.equal(await page.locator('#strokes').textContent(),'0');await page.locator('#shot-view').click();
+ await openGreen('#flyover');await checkGrid('Settled flyover Green View',true);assert.equal(await page.locator('#strokes').textContent(),'0');await page.locator('#shot-view').click();
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await openGreen('#green-view');await checkGrid('Reduced-motion Green View',false);await page.locator('#shot-view').click();
+ // A deterministic 92% 6-iron lands on the synthetic par-3 green without
+ // holing. Exercise the putting grid and dedicated view from a real lie.
+ await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
+ await page.locator('#test-power').evaluate(input=>{input.value='92';input.dispatchEvent(new Event('input',{bubbles:true}))});
+ await page.locator('#manual-strike').click();
+ await page.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState)&&Number(document.querySelector('#strokes').textContent)>0);
+ assert.equal(await page.locator('html').getAttribute('data-lab-state'),'playing',await page.locator('#shot-status').textContent());
+ assert.equal(await page.locator('#lie').textContent(),'Green');assert.equal(await page.locator('#club').inputValue(),'Putter');assert.equal(await page.locator('#strokes').textContent(),'1');
+ const remaining=await page.locator('#distance').textContent();
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.locator('#face-pin-pulse').waitFor({state:'hidden'});
+ await checkGrid('Ordinary putting view',true);
+ await openGreen('#flyover');await checkGrid('Putting Green View',true);
+ await page.locator('#shot-view').click();assert.equal(await page.locator('#distance').textContent(),remaining);assert.equal(await page.locator('#strokes').textContent(),'1');
+ console.log('PASS animated Green View pixels — direct, settled flyover, putting, near-green shot, static reduced motion; no extra strokes');
+ await page.locator('#reset').click();await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing'&&document.querySelector('#strokes').textContent==='0');
+ await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
+ const start=Date.now();await page.locator('#manual-strike').click();
+ await page.waitForFunction(()=>['complete','error'].includes(document.documentElement.dataset.labState),{},{timeout:45000});
+ assert.equal(await page.locator('html').getAttribute('data-lab-state'),'complete',await page.locator('#shot-status').textContent());
+ assert.equal(await page.locator('#strokes').textContent(),'1');assert.deepEqual(errors,[]);
+ assert.ok(Date.now()-start<45000,'normal-motion shot should settle even under software rendering');
+ await context.close();console.log('PASS normal-motion WebGL replay — complete ace, visible elapsed engine clock');
  for(const [width,height] of [[667,375],[320,568],[375,667],[390,844],[430,932],[768,1024],[1363,936],[390,600]]){
   const mobile=width<=768,context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
   await context.addInitScript(()=>{window.storageCalls=[];for(const name of ['getItem','setItem','removeItem','clear','key']){const old=Storage.prototype[name];Storage.prototype[name]=function(...args){window.storageCalls.push(name);return old.apply(this,args)}}});
@@ -98,18 +142,4 @@ try{
   assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.storageCalls),[]);assert.ok(requests.every(x=>x.startsWith(url)),JSON.stringify(requests));
   await context.close();console.log('PASS '+width+' × '+height+' — both holes; '+(mobile?'touch':'pointer')+' pull/release, cancellation, tee overdrive, map, flyover, Patchman, completion/reset, right-side rail, header alignment, fullscreen icons/toggle, isolation');
  }
- // Exercise the normal-motion renderer too: the software WebGL runner is
- // deliberately a useful low-FPS regression for the visible elapsed clock.
- const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference',serviceWorkers:'block'});
- const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(url+'lab/index.html');await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
- await page.locator('#wind-model').selectOption('fixed');await page.locator('#start').click();
- await page.waitForFunction(()=>document.documentElement.dataset.labState==='playing');
- await page.locator('#club').selectOption('6 Iron');await page.locator('#face-pin').click();await page.locator('#technical summary').click();await page.locator('#manual').check();
- const start=Date.now();await page.locator('#manual-strike').click();
- await page.waitForFunction(()=>['complete','error'].includes(document.documentElement.dataset.labState),{},{timeout:45000});
- assert.equal(await page.locator('html').getAttribute('data-lab-state'),'complete',await page.locator('#shot-status').textContent());
- assert.equal(await page.locator('#strokes').textContent(),'1');assert.deepEqual(errors,[]);
- assert.ok(Date.now()-start<45000,'normal-motion shot should settle even under software rendering');
- await context.close();console.log('PASS normal-motion WebGL replay — complete ace, visible elapsed engine clock');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}

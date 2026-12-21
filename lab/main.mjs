@@ -8,7 +8,7 @@ import {flyoverPath,flyoverCamera,puttingGreenCamera} from '../gameplay/cameras.
 mountProductHeader(document.querySelector('#header'),{currentId:'tipdaily',environment:'test',homeHref:'../',discoveryEnabled:false,beforeNavigate:()=>false});
 const el=id=>document.getElementById(id),text=(id,v)=>el(id).textContent=v;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),bearing=(a,b)=>Math.atan2(b.z-a.z,b.x-a.x),yards=m=>Math.round(m/.9144),feet=m=>(m/.3048).toFixed(1);
-let catalog,selected,active,renderer,canvas,atlas,current,readRound,wind,heading=0,charge=0,swing,drag,turnDrag,keyStarted,keyOverdrive=false,animationId,generation=0,animating=false,contextLost=false,lastSetup,shotCount=0,view='shot',tour,anchor,facePulse,trajectory=[],mapTrail=[],orangeTrail=false,clockTick=0,lastClock=0,frameTime=0,lastRender=0;
+let catalog,selected,active,renderer,canvas,atlas,gridRegion,current,readRound,wind,heading=0,charge=0,swing,drag,turnDrag,keyStarted,keyOverdrive=false,animationId,generation=0,animating=false,contextLost=false,lastSetup,shotCount=0,view='shot',tour,anchor,facePulse,trajectory=[],mapTrail=[],orangeTrail=false,clockTick=0,lastClock=0,frameTime=0,lastRender=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function drawPlan(canvas,g,marker=null,ball=null){const w=canvas.clientWidth||300,h=canvas.clientHeight||110,dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.fillStyle=g.palette.rough;ctx.fillRect(0,0,w,h);const b=g.bounds,s=Math.min((w-12)/(b.maxX-b.minX),(h-12)/(b.maxZ-b.minZ)),ox=(w-s*(b.maxX-b.minX))/2,oz=(h-s*(b.maxZ-b.minZ))/2,px=x=>ox+(x-b.minX)*s,pz=z=>oz+(z-b.minZ)*s;
  const shape=(ring,color)=>{ctx.beginPath();ring.forEach(([x,z],i)=>i?ctx.lineTo(px(x),pz(z)):ctx.moveTo(px(x),pz(z)));ctx.closePath();ctx.fillStyle=color;ctx.fill()};
@@ -97,10 +97,12 @@ function updateMap(b){
 function hideMarkers(){
  for(const id of ['ball-ring','aim-ring','face-pin-pulse','pull-line','pull-handle','pull-aim'])el(id).hidden=true;
 }
+function shotGridVisible(b=ball()){return active.course.surface(b.x,b.z)==='green'||(!animating&&distance()<=10)}
 function render(b=ball(),now=performance.now()){
  if(!renderer||contextLost||!active)return;
+ lastRender=now;
  if(view==='plan'){drawFullPlan(b);return}
- const course=active.course,p=pin(),isPutt=putting()&&!animating,near=course.surface(b.x,b.z)==='green'||(!animating&&distance()<=10);
+ const course=active.course,p=pin(),isPutt=putting()&&!animating,near=shotGridVisible(b),gridTime=reduced.matches?0:now;
  let camera;
  if(view==='green'||view==='flyover'){
   const aspect=Math.max(.25,canvas.clientWidth/canvas.clientHeight);
@@ -110,13 +112,13 @@ function render(b=ball(),now=performance.now()){
    if(progress===1){view='green';el('stage').dataset.view='green';tour.read=landingRead(b,p,course.ground,{bounds:course.greenBounds,contains:(x,z)=>course.surface(x,z)==='green'});text('green-read-text','Green View · '+Physics.greenSpeedLabel(active.setup.greenSpeed));}
   }else if(tour.near)camera=puttingGreenCamera(b,p,course.ground,aspect,heading);
   else camera=flyoverCamera(course,tour.path,1,aspect);
-  renderer.frame({...camera,ball:b,pin:p,time:now,greenGrid:view==='green',puttingView:!!tour.near});
+  renderer.frame({...camera,ball:b,pin:p,time:gridTime,greenGrid:view==='green',gridRegion,puttingView:!!tour.near});
   hideMarkers();drawSlopes();return;
  }
  camera=Controls.shotCamera(b,course.ground,heading,isPutt,animating);
  const aimDist=isPutt?Math.min(4,distance()):16,aim={x:b.x+Math.cos(heading)*aimDist,z:b.z+Math.sin(heading)*aimDist};
  aim.y=course.ground(aim.x,aim.z);
- const opacity=renderer.frame({...camera,ball:b,pin:p,aim:animating?null:{...aim,near:isPutt},trail:trajectory,orangeTrail,greenGrid:near&&!animating,puttingView:isPutt,time:now,flying:animating});
+ const opacity=renderer.frame({...camera,ball:b,pin:p,aim:animating?null:{...aim,near:isPutt},trail:trajectory,orangeTrail,greenGrid:near&&!animating,gridRegion,puttingView:isPutt,time:gridTime,flying:animating});
  anchor=ready()?renderer.project({...renderer.ballPosition(b),y:renderer.ballPosition(b).y+.022}):null;
  marker('ball-ring',anchor);el('ball-ring').classList.toggle('grabbed',!!drag);
  const aimPoint=ready()&&opacity>.02?renderer.projectVisible({...aim,y:aim.y+.06}):null;marker('aim-ring',aimPoint);el('aim-ring').style.opacity=String(opacity??1);
@@ -134,8 +136,13 @@ function drawFullPlan(b){
  ShotHUD.drawShotMap(cv,atlas,active.course,{ball:b,trail:mapTrail,orangeTrail,aim,targets:[target],start:active.slot.teePosition});
 }
 function drawSlopes(){
- const layer=el('slope-markers');layer.replaceChildren();layer.hidden=view!=='green'||!tour?.read?.slopes.length;
- if(layer.hidden)return;
+ const layer=el('slope-markers');
+ if(view!=='green'||!tour?.read?.slopes.length){layer.hidden=true;return}
+ // Green View's camera is stationary. The moving grid is drawn in WebGL;
+ // project the unchanged slope labels only when the canvas layout changes.
+ const layout=canvas.clientWidth+':'+canvas.clientHeight;
+ if(tour.slopeLayout===layout&&!layer.hidden)return;
+ tour.slopeLayout=layout;layer.replaceChildren();layer.hidden=false;
  for(const slope of tour.read.slopes){
   const pt=renderer.project({...slope.at,y:slope.at.y+.07});
   if(!pt||pt.x<18||pt.x>canvas.clientWidth-18||pt.y<48||pt.y>canvas.clientHeight-18)continue;
@@ -178,23 +185,33 @@ function expand(value){
 function cleanup(){
  generation++;cancelAnimationFrame(animationId);swing=null;drag=null;turnDrag=null;keyStarted=undefined;charge=0;animating=false;contextLost=false;facePulse=null;trajectory=[];mapTrail=[];orangeTrail=false;anchor=null;view='shot';tour=null;
  const old=el('course-view'),gl=old.dataset.initialized==='true'?old.getContext('webgl'):null,fresh=old.cloneNode(false);
- delete fresh.dataset.initialized;old.replaceWith(fresh);renderer=null;gl?.getExtension('WEBGL_lose_context')?.loseContext();expand(false);active=null;
+ delete fresh.dataset.initialized;old.replaceWith(fresh);renderer=null;gridRegion=null;gl?.getExtension('WEBGL_lose_context')?.loseContext();expand(false);active=null;
 }
 function initRenderer(){
- canvas=el('course-view');atlas=makeAtlas(active.course);renderer=createRenderer(canvas,active.course,atlas,undefined,{sky:lastSetup.precipitation==='wet'?'rain':'clear',day:'2027-03-14'},{flagColor:active.geometry.flagColor});
+ canvas=el('course-view');atlas=makeAtlas(active.course);
+ // Reuse a stable region for the engine's raised, cached grid geometry,
+ // clipped to the actual playable green rather than its bounding rectangle.
+ const course=active.course;
+ gridRegion={bounds:course.greenBounds,contains:(x,z)=>course.surface(x,z)==='green'};
+ renderer=createRenderer(canvas,active.course,atlas,undefined,{sky:lastSetup.precipitation==='wet'?'rain':'clear',day:'2027-03-14'},{flagColor:active.geometry.flagColor});
  canvas.dataset.initialized='true';
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(e.target!==el('course-view'))return;contextLost=true;animating=false;cancelSwing();document.documentElement.dataset.labState='error';text('shot-status','Graphics context lost. Reset the hole to restart practice.')});
  bindCanvas();
 }
 function idleFrame(now){
  if(!active||contextLost||animating)return;
- if(!document.hidden&&view==='shot'&&!current.complete)clockTick=Math.min(current.round.windTick+240*3600*6,clockTick+Math.max(0,now-lastClock)/1000/Physics.stepTime);
+ if(document.hidden){lastClock=now;animationId=requestAnimationFrame(idleFrame);return}
+ if(view==='shot'&&!current.complete)clockTick=Math.min(current.round.windTick+240*3600*6,clockTick+Math.max(0,now-lastClock)/1000/Physics.stepTime);
  lastClock=now;
  if(keyStarted!==undefined&&swing){charge=swing.setPower(Controls.keyboardPower(now-keyStarted,keyOverdrive&&overdrive()),now);updatePower()}
  shotRead(now);updateWind();
- // Match responsive reference cues without constantly rebuilding terrain.
+ // The engine computes its slope-flow phase at 50 ms intervals. Keep the
+ // stationary Green View and near-green shot grid live at that cadence.
+ // Don't animate static reading views for reduced-motion users.
  const movingCue=!!drag||!!turnDrag||!!facePulse||view==='flyover';
- if((movingCue&&now-lastRender>=32)||(!reduced.matches&&view==='shot'&&now-lastRender>=100)){lastRender=now;render(ball(),now)}
+ const liveGrid=!reduced.matches&&(view==='green'||(view==='shot'&&shotGridVisible()));
+ const interval=movingCue?32:liveGrid?50:!reduced.matches&&view==='shot'?100:Infinity;
+ if(now-lastRender>=interval)render(ball(),now);
  animationId=requestAnimationFrame(idleFrame);
 }
 async function start(config){
