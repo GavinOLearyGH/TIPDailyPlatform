@@ -13,7 +13,7 @@ function draw(){
  raf=null;
  const selected=mode==='plan'?groundCamera:camera;
  if(mode==='plan')plan.render(map,selected);else viewer?.render(camera);
- const bearing=(selected.yaw*180/Math.PI%360+360)%360;
+ const bearing=mode==='plan'?0:(selected.yaw*180/Math.PI%360+360)%360;
  $('bearing').style.transform='rotate('+(-bearing)+'deg)';
  $('scene-label').textContent=mode==='plan'?'Topographic plan':camera.name;
  $('position').textContent=mode==='aerial'?'True-scale terrain · no vertical exaggeration':mode==='plan'?'Tap land to explore':'E '+Math.round(camera.x)+' m · S '+Math.round(camera.z)+' m · '+sampleHeight(camera.x,camera.z).toFixed(1)+' m elevation';

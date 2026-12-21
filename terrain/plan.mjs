@@ -37,7 +37,7 @@ export function createPlan(){
   c.fillStyle='#dce6e1';c.fillRect(0,0,w,h);c.drawImage(base,x0,z0,SITE.width*scale,SITE.depth*scale);
   c.save();c.beginPath();c.rect(x0,z0,SITE.width*scale,SITE.depth*scale);c.clip();
   for(const {level,paths} of contours){c.beginPath();for(const [a,b] of paths){c.moveTo(X(a[0]*5),Z(a[1]*5));c.lineTo(X(b[0]*5),Z(b[1]*5))}c.strokeStyle=level===0?'#f6f0d7':level%10===0?'#3d5a3a99':'#50654a70';c.lineWidth=level===0?1.4:level%10===0?.9:.5;c.stroke()}
-  const labels=[['ATLANTIC',70,815],['HEADLAND',345,165],['DUNES',735,900],['LOWLANDS',1450,1260],['INLAND RIDGE',1520,220]];
+  const labels=[['ATLANTIC',180,815],['HEADLAND',345,165],['DUNES',735,900],['LOWLANDS',1450,1260],['INLAND RIDGE',1520,220]];
   c.font=(w<500?'bold 9px':'bold 13px')+' system-ui';c.textAlign='center';c.textBaseline='middle';
   for(const [name,x,z] of labels){const dx=X(x),dy=Z(z);c.lineWidth=3;c.strokeStyle='#e3e8cd';c.strokeText(name,dx,dy);c.fillStyle='#253c32';c.fillText(name,dx,dy)}
   for(const v of viewpoints.filter(v=>v.mode==='ground')){c.beginPath();c.arc(X(v.x),Z(v.z),3.5,0,Math.PI*2);c.fillStyle='#fff9df';c.fill();c.strokeStyle='#173e30';c.lineWidth=1.5;c.stroke()}
