@@ -14,7 +14,7 @@
 <main id="main" class="lab-shell">
 <section id="setup">
 <a class="back" href="../">Platform catalog</a>
-<p class="eyebrow">Playable Preview · V0.2B.5</p><h1 tabindex="-1">Course Lab</h1><p class="muted">Two synthetic validation holes. Practice only.</p>
+<p class="eyebrow">Playable Preview · V0.2B.6</p><h1 tabindex="-1">Course Lab</h1><p class="muted">Two synthetic validation holes. Practice only.</p>
 <div id="holes" class="hole-grid" role="group" aria-label="Choose a test hole"></div>
 <section id="configuration" class="tip-card" hidden>
 <h2 id="configuration-title">Practice setup</h2><canvas id="setup-plan" aria-label="Selected hole plan"></canvas>
@@ -44,14 +44,13 @@
 <button id="expand-course" aria-label="Fullscreen" type="button" aria-pressed="false" title="Fullscreen"><svg class="enter-fullscreen-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg><svg class="exit-fullscreen-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h4V4m12 4h-4V4M8 20v-4H4m12 4v-4h4"/></svg></button>
 </div>
 </div>
-<div class="shot-controls" id="controls"><div class="shot-selectors"><small id="club-risk" role="status" hidden></small><select id="club" aria-label="Club and stock distance"></select><label id="shot-type-control" hidden><select id="shot-type" aria-label="Shot type"><option value="">Standard</option><option value="chip-roll">Chip &amp; Roll</option><option value="chip-sit">Chip &amp; Sit</option><option value="chip-spin">Chip &amp; Spin</option></select></label></div><button id="last-shot-toggle" type="button" aria-expanded="false" aria-controls="shot-summary" hidden>Last shot <span id="last-shot-distance"></span></button></div>
+<div class="shot-controls" id="controls"><div class="shot-selectors"><small id="club-risk" role="status" hidden></small><select id="club" aria-label="Club and stock distance"></select><label id="shot-type-control" hidden><select id="shot-type" aria-label="Shot type"><option value="">Standard</option><option value="chip-roll">Chip &amp; Roll</option><option value="chip-sit">Chip &amp; Sit</option><option value="chip-spin">Chip &amp; Spin</option></select></label></div><div class="last-shot-anchor"><button id="last-shot-toggle" type="button" aria-expanded="false" aria-controls="shot-summary" hidden>Last shot <span id="last-shot-distance"></span></button><section class="shot-summary" id="shot-summary" hidden aria-labelledby="shot-summary-title"><h2 id="shot-summary-title">Patchman</h2><p id="shot-summary-detail"></p><dl><div><dt>Carry</dt><dd id="shot-carry">—</dd></div><div><dt>Bounce + roll</dt><dd id="shot-roll">—</dd></div><div><dt>Total travel</dt><dd id="shot-total">—</dd></div></dl></section></div></div>
 </div>
 <div id="ball-ring" hidden></div><div id="aim-ring" hidden></div><div id="face-pin-pulse" hidden aria-hidden="true"></div><div id="pull-handle" hidden></div><div id="pull-line" hidden></div><div id="pull-aim" hidden></div>
 <div id="strike-panel" hidden aria-label="Strike timing"><span id="strike-hint">Release in the green zone</span><div class="strike-track"><i id="strike-zone"></i><i id="strike-perfect" hidden></i><b id="strike-marker"></b></div></div>
 <div id="green-readout" hidden><span id="green-read-text"></span><button id="shot-view" type="button">Back to shot</button></div>
 <div id="slope-markers" hidden aria-label="Downhill slope readings"></div>
 <div id="plan-overlay" hidden><canvas id="hole-plan" aria-label="Overhead fairway and hazard map"></canvas><button id="close-plan" type="button">Back to shot</button></div>
-<section class="shot-summary" id="shot-summary" hidden aria-labelledby="shot-summary-title"><h2 id="shot-summary-title">Patchman</h2><p id="shot-summary-detail"></p><dl><div><dt>Carry</dt><dd id="shot-carry">—</dd></div><div><dt>Bounce + roll</dt><dd id="shot-roll">—</dd></div><div><dt>Total travel</dt><dd id="shot-total">—</dd></div></dl><button id="close-summary" type="button">Close</button></section>
 </div>
 <div class="round-actions"><span id="stroke-label"><b id="strokes">0</b> strokes</span><p id="shot-status" role="status" aria-live="polite">Ready to play.</p><button id="reset" type="button" class="tip-button tip-button--secondary">Reset hole</button></div>
 <div id="result" class="tip-card" hidden><h2>Hole complete</h2><p id="result-score"></p><button id="again" class="tip-button tip-button--primary tip-button--block" type="button">Play again</button></div>
