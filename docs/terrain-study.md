@@ -23,7 +23,7 @@ Static content is added to the dedicated Platform build allowlist and integrity 
 
 ## Verification
 
-Run `npm run check`: includes deterministic terrain tile sampling, exact shared border values, clipped edge coverage, true datum/coastline, triangle interpolation, terrain area/grade/material metrics, viewpoint validity and isolated static module checks. Existing compatibility, package integrity, cross-course isolation and engine mechanical regression suites remain unchanged. `npm run test:terrain-browser` checks the terrain viewer at portrait phone, landscape phone and desktop sizes, aerial zoom, plan, ground movement and viewpoints, reset, viewport overflow, browser errors, network isolation and non-WebGL fallback. CI runs it after the existing three browser suites; physical-device Safari performance remains a separate manual review.
+Run `npm run check`: includes deterministic terrain tile sampling, exact shared border values, clipped edge coverage, true datum/coastline, triangle interpolation, terrain area/grade/material metrics, viewpoint validity and isolated static module checks. Existing compatibility, package integrity, cross-course isolation and engine mechanical regression suites remain unchanged. `npm run test:terrain-browser` checks the terrain viewer at portrait phone, landscape phone and desktop sizes, aerial zoom, plan, ground movement and viewpoints, reset, viewport overflow, browser errors, network isolation and non-WebGL fallback. CI runs it independently alongside the existing three browser suites; physical-device Safari performance remains a separate manual review.
 
 ## Next review
 

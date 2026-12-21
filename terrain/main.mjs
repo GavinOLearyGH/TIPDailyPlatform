@@ -37,7 +37,7 @@ function setPreset(p){
 }
 for(const m of ['aerial','ground','plan'])$(m).addEventListener('click',()=>switchMode(m));
 $('viewpoint').addEventListener('change',()=>{const p=viewpoints.find(v=>v.id===$('viewpoint').value);if(p)setPreset(p)});
-$('reset').addEventListener('click',()=>{groundCamera={...viewpoints[2]};aerialCamera={...viewpoints[0]};camera={...aerialCamera};mode='plan';switchMode('aerial');status.textContent=''});
+$('reset').addEventListener('click',()=>{groundCamera={...viewpoints[2]};aerialCamera={...viewpoints[0]};camera={...aerialCamera};mode='plan';status.textContent='';switchMode('aerial')});
 function zoom(f){if(mode==='aerial'){camera.distance=clamp(camera.distance*f,600,4400);queue()}}
 $('zoom-in').addEventListener('click',()=>zoom(.83));$('zoom-out').addEventListener('click',()=>zoom(1.2));
 world.addEventListener('wheel',e=>{if(mode==='aerial'){e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-250,250)*.0018))}},{passive:false});
@@ -63,5 +63,5 @@ map.addEventListener('click',e=>{
  custom.hidden=false;groundCamera={...groundCamera,...p,id:'custom',name:'Selected location',mode:'ground'};status.textContent='';if(viewer)switchMode('ground');else queue();
 });
 new ResizeObserver(queue).observe(stage);
-world.addEventListener('webglcontextlost',e=>{e.preventDefault();viewer=null;switchMode('plan')});
-try{viewer=createViewer(world);switchMode('aerial')}catch(e){console.warn(e.message);switchMode('plan')}
+world.addEventListener('webglcontextlost',e=>{e.preventDefault();viewer=null;switchMode('aerial')});
+try{viewer=createViewer(world);switchMode('aerial')}catch(e){console.warn(e.message);switchMode('aerial')}

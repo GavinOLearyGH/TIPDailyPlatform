@@ -12,11 +12,11 @@ try{
   p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
   await p.goto(base);await p.getByRole('link',{name:'Digital Terrain Study'}).click();
   await p.waitForFunction(()=>document.documentElement.dataset.terrainState==='ready',{},{timeout:60000});
-  const stage=p.locator('#stage'),pixels=()=>stage.screenshot();
+  const stage=p.locator('#stage'),pixels=()=>p.locator('#world').screenshot();
   assert.equal(await stage.getAttribute('data-view'),'aerial');assert.equal(await p.locator('#world').isVisible(),true);
   const initial=await pixels();
   await p.locator('#zoom-in').click();await p.waitForTimeout(350);assert.ok(!initial.equals(await pixels()),'actual aerial zoom pixels');
-  await p.locator('#plan').click();await p.waitForTimeout(300);assert.equal(await stage.getAttribute('data-view'),'plan');assert.ok(!initial.equals(await pixels()),'different topographic rendering');
+  await p.locator('#plan').click();await p.waitForTimeout(300);assert.equal(await stage.getAttribute('data-view'),'plan');assert.ok(!initial.equals(await p.locator('#map').screenshot()),'different topographic rendering');
   await p.locator('#viewpoint').selectOption('dunes');await p.waitForTimeout(300);assert.equal(await stage.getAttribute('data-view'),'ground');
   const ground=await pixels(),position=await p.locator('#position').textContent();await p.locator('[data-move="forward"]').click();await p.waitForTimeout(300);assert.notEqual(await p.locator('#position').textContent(),position);assert.ok(!ground.equals(await pixels()),'ground camera movement');
   await p.locator('#viewpoint').selectOption('ridge');await p.waitForTimeout(300);assert.ok(!ground.equals(await pixels()),'ridge differs from dunes');
@@ -27,5 +27,5 @@ try{
   await ctx.close();console.log('PASS terrain aerial, zoom, plan, viewpoints, camera movement, reset and isolation '+viewport.width+'×'+viewport.height);
  }
  const ctx=await browser.newContext({viewport:{width:390,height:844}});await ctx.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...rest){if(type==='webgl')return null;return original.call(this,type,...rest)}});
- const p=await ctx.newPage();await p.goto(base+'terrain/');await p.waitForFunction(()=>document.documentElement.dataset.terrainState==='ready');assert.equal(await p.locator('#stage').getAttribute('data-view'),'plan');assert.match(await p.locator('#status').textContent(),/unavailable/);await ctx.close();console.log('PASS non-WebGL topographic fallback');
+ const p=await ctx.newPage();await p.goto(base+'terrain/');await p.waitForFunction(()=>document.documentElement.dataset.terrainState==='ready');assert.equal(await p.locator('#stage').getAttribute('data-view'),'plan');assert.match(await p.locator('#status').textContent(),/unavailable/);await p.locator('#reset').click();assert.match(await p.locator('#status').textContent(),/unavailable/);await ctx.close();console.log('PASS non-WebGL topographic fallback');
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
