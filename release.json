@@ -1,8 +1,8 @@
 {
   "productId": "tipdaily",
-  "productVersion": "0.2.0-alpha.4",
-  "displayVersion": "V0.2B.2",
-  "phase": "gameplay-interface-refinement",
+  "productVersion": "0.2.0-alpha.5",
+  "displayVersion": "V0.2B.3",
+  "phase": "green-view-animation-alignment",
   "environment": "preview",
   "designSystemVersion": "1.1.0",
   "tipCoreVersion": "0.1.7",
