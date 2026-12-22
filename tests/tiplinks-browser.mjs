@@ -8,22 +8,25 @@ try{
  browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1280,height:900}]){
   const ctx=await browser.newContext({viewport,hasTouch:viewport.width!==1280,reducedMotion:viewport.width===390?'no-preference':'reduce',serviceWorkers:'block'}),p=await ctx.newPage(),errors=[],external=[];
-  p.on('pageerror',e=>errors.push(e.message));await p.route(url=>/\/tiplinks\/(?:data\.generated|opening)\.mjs$/.test(url.pathname),r=>r.abort());p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
+  p.on('pageerror',e=>errors.push(e.message));await p.route(url=>/\/tiplinks\/(?:data\.generated|opening|ascent|cluster)\.mjs$/.test(url.pathname),r=>r.abort());p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
   // Include the mobile share URL that previously triggered the query/hash
   // guard and a decorated index.html URL with attempted route overrides.
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
   await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
-  assert.equal(await p.locator('.hole-choice').count(),1);assert.match(await p.locator('#setup .eyebrow').textContent(),/V0.2/);
+  assert.equal(await p.locator('.hole-choice').count(),2);assert.match(await p.locator('#setup .eyebrow').textContent(),/Hole 2.*V0.1/);
   assert.equal(await p.locator('[data-slug="tiplinks-hole-1"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#pin').inputValue(),'centre');
   console.log('PASS TIPLinks route, inert link metadata and default selection '+route);
   const shots=[];
-  for(const slug of ['tiplinks-hole-1']){
-   await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption('wsw');await p.locator('#pin').selectOption('rear-right');await p.locator('#start').click();
+  for(const slug of ['tiplinks-hole-1','tiplinks-hole-2']){
+   const second=slug.endsWith('-2');
+   await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption(second?'calm':'wsw');await p.locator('#pin').selectOption(second?'centre':'rear-right');await p.locator('#start').click();
    await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
    assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
-   assert.match(await p.locator('#diagnostics').textContent(),/tiplinks-opening-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/);
+   assert.match(await p.locator('#diagnostics').textContent(),second?/tiplinks-ascent-g1 · 1\.0\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/);
+   assert.equal(await p.locator('#hud-hole').textContent(),second?'Hole 2 · Par 5':'Hole 1 · Par 4');
+   assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'2');
    const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
    if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-'+viewport.width+'.png'});
    await p.locator('#expand-course').click();assert.equal(await p.locator('#expand-course').getAttribute('aria-pressed'),'true');await p.locator('#expand-course').click();
@@ -37,11 +40,19 @@ try{
    assert.equal(await canvas.getAttribute('data-flight-trail-points'),'0');
    await p.locator('#last-shot-toggle').click();assert.equal(await p.locator('#shot-summary').isVisible(),true);
    assert.match(await p.locator('#shot-total').textContent(),/yd/);
-   await p.locator('#last-shot-toggle').click();await p.locator('#face-pin').click();assert.equal(await canvas.getAttribute('data-flight-trail-points'),'0');
+   await p.locator('#last-shot-toggle').click();
+   if(second){
+    // On the dogleg the normal settling logic aims at the elbow, not the hidden pin.
+    await p.locator('#club').selectOption('GW');await p.locator('#test-power').evaluate(input=>{input.value='95';input.dispatchEvent(new Event('input',{bubbles:true}))});await p.locator('#manual-strike').click();
+    await p.waitForFunction(()=>document.documentElement.dataset.labState==='playing'&&document.querySelector('#strokes').textContent==='2',{},{timeout:60000});
+    assert.equal(await p.locator('#lie').textContent(),'Fairway');assert.equal(await canvas.getAttribute('data-flight-trail-points'),'0');
+    assert.ok(!(await p.locator('#stroke-label').textContent()).includes('penalty'));console.log('PASS ascent drive and lay-up in same scene');
+   }
+   await p.locator('#face-pin').click();assert.equal(await canvas.getAttribute('data-flight-trail-points'),'0');
    if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-rest-'+viewport.width+'.png'});
    console.log('PASS no retained 3D trail after shot; Patchman retained');
    await p.locator('#leave').click();await p.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
   }
-  assert.equal(shots.length,1);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await ctx.close();console.log('PASS TIPLinks hole rendering, HUD/plan/green/fullscreen/shot/Patchman/isolation '+viewport.width+'×'+viewport.height);
+  assert.equal(shots.length,2);assert.ok(!shots[0].equals(shots[1]),'two distinct holes');assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await ctx.close();console.log('PASS TIPLinks hole rendering, HUD/plan/green/fullscreen/shot/Patchman/isolation '+viewport.width+'×'+viewport.height);
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

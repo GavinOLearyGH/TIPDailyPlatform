@@ -1,0 +1,25 @@
+# TIPLinks — Hole 2 V0.1: Extending the Landscape
+
+Practice preview only. The approved Hole 1 V0.2 remains byte-identical (geometry, package, terrain authoring and vegetation vocabulary); the only difference in its scene is that the real neighboring hole now appears in its landscape. Routing Master Plan V0.3 and Digital Terrain Study V0.2.1, engine release 0.1.0, gameplay control and Course Data Contract V1.0 remain pinned.
+
+## The ascent: par 5, 482 yd
+
+- Approved world route remains E1600/S605 → E1695/S385 → E1705/S330 → E1600/S230. 440.54m (482 rounded route yards); pin distance in HUD is direct horizontal distance (~410 yd from tee), not route length. Raw tee and centre green 27.61/51.24m; playable tee/green preserve that +23.6m climb. Local frame -98° yaw and 28m datum; not a change to routing.
+- Rising diagonal fairway into the ridge; 47–49m width around 175–195 yd, approximately 44m elbow width at 320 yd. Natural ridge conceals the green from first landing, and becomes visible after the turn. A shallow localized fairway crest adjustment opens the visible lay-up from the conservative 175 yd onward; no excavation of the inside ridge. Safe outer line and a modest irregular, playable inside-bend bunker; open approach into a 35×27m angled green with front-right, centre and rear-side pins. No forced carry.
+- Dune shoulders and irregular native fescue drifts reuse Hole 1's exact original world-aligned textures/palette and grass vocabulary. Terrain changes are digital local shaping, not physical earthwork engineering; sampled 1m grid indicates approximately 3,600 m³ cut and 25,000 m³ fill including the decorative rough-side dunes, peak +3.8m / -1.7m from raw estate. No new trees, water, or artificial backdrop.
+- Three visible stages: calm 4 Hybrid (~172 yd), 8 Iron at 95% (~126 yd), 6 Iron (~165 yd), then two putts completes par in deterministic existing-engine test. Calm driver ~215 yd; tested head/tail/WSW conditions with attainable three-shot route. Club stock values aren't promises; no change to physics or calibration.
+- Package tiplinks-ascent-g1 1.0.0, local hole number 2, separate temporary preview package identity (approved contract/provider accepts one standalone hole per package). It is TIPLinks in the player experience. A future formal multi-hole package and stable production course identity will need a separate review; no contract extension, connected physics or records are implied.
+
+## Shared landscape
+
+- Original Hole 1 and Hole 2 rigid world placement rectangles independently pass nonoverlap/topology validation. Hole 2 has only 8m of local western technical margin around the tee due to H1's large existing package rectangle; tee and forward fairway are inside the valid footprint. Back/side mis-hits across a local practice boundary still receive existing normal penalties. A connected-world playing provider is deliberately not introduced.
+- Shared view uses the exact sealed local triangle field inside each footprint; 12m boundary corrections blend into the unchanged continuous estate. Both surfaces and valid neighboring flag are placed at actual rotated world coordinates. Terrain and atlas are separate from the active physics/plan/scoring course. Neighbor surface rendering does not grant play on neighbor's fairway or green.
+- Single world rough texture, separate clipped hole detail passes (neighbor cannot be erased by the active rough), actual elevations on scenery; active native grass budget 7,500 and neighbor reduced to 1,500 (max 9,000). Dense active field and a small adjacent tee/green detail zone, 6m distant mesh; sampled owner grids exact and <210k terrain samples per view. Real mobile FPS remains user-review, not inferred from emulation.
+- Ground-only sightline samples: H1 approach can see H2 tee, H1 green can see the beginning of H2's fairway, H2 tee can rotate back toward H1 fairway. Terrain naturally occludes other vistas. No new artificial mountains, coast, or forced camera changes.
+- Versioned paired cluster script, authored geometry modules and sealed data avoid previously cached V0.1 or single-hole G2 geometry. The catalog now offers both independent practice holes, including proper local hole numbers, stock clubs, same HUD/controls, flyover, green view, plan and compact Patchman.
+
+## Test / review
+
+Run npm run check and the dedicated GitHub verification suite. Tests pin the approved H1 manifest and source, routing bytes, verify exact owner/neighbor ground and seams, strategic and camera clearance, legal par route, winds, bunker/penalties, multiple pins and green speeds; existing engine and TIPCore tests remain unchanged. Browser suite exercises both actual WebGL renderings in portrait/landscape/desktop, clean/shared URLs, correct HUD and geometry versions, map/flyover, fullscreen, shot trace cleanup, Patchman, drive and lay-up, switch back to catalog.
+
+Next: player review from H2 tee, first landing and green; assess actual camera visibility of the ridge and neighboring holes and mobile performance. Hole 3 is not constructed yet.

@@ -8,6 +8,7 @@ import * as Course from '../vendor/tipcore-course/course/1.0.0/index.mjs';
 import {compileLabs} from '../construction/compiler.mjs';
 import {sources as connectedSources,geometryFor as connectedGeometry} from '../connected/world.mjs';
 import {sources as openingSources,geometryFor as openingGeometry} from '../tiplinks/opening.mjs';
+import {sources as clusterSources,geometryFor as clusterGeometry} from '../tiplinks/cluster.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
 import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
@@ -44,6 +45,7 @@ if(!Course.same(trustedEngine,ENGINE)||release.engine.buildId!==ENGINE.buildId||
 const labData=await compileLabs(Course.parseContractJSON(await readFile(join(root,'construction/holes.json'),'utf8')));
 const connectedData=await compileLabs(connectedSources,{geometryFor:connectedGeometry});
 const openingData=await compileLabs(openingSources,{geometryFor:openingGeometry});
+const clusterData=await compileLabs(clusterSources,{geometryFor:clusterGeometry});
 const f=await loadFixtures(),summary=await probeFoundation(f);
 for(const pkg of [f.a,f.a2])await Course.assertPublicPackageAdmission(pkg,pkg.manifest.artifacts.map(x=>x.path),{includeManifest:true});
 const allowedDescriptors=new Set([f.a,f.a2].flatMap(pkg=>pkg.manifest.artifacts.map(x=>x.path)));
@@ -62,7 +64,7 @@ const appFiles = [
  ['access/mock.mjs','access/mock.mjs']
 ];
 for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
-for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs'])appFiles.push([p,p]);
+for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/ascent.mjs','tiplinks/cluster.mjs'])appFiles.push([p,p]);
 for(const p of ['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'])appFiles.push(['terrain/'+p,'terrain/'+p]);
 const inventory=await readJson('engine/releases/0.1.0/manifest.json');
 for(const p of Object.keys(inventory.files)){const path='engine/releases/0.1.0/'+p;appFiles.push([path,path]);}
@@ -105,12 +107,21 @@ await writeFile(join(dist,'tiplinks/data.generated.mjs'),js('openingData',openin
 await cp(join(dist,'tiplinks/data.generated.mjs'),join(dist,'tiplinks/data-g2.generated.mjs'));
 await cp(join(dist,'tiplinks/opening.mjs'),join(dist,'tiplinks/opening-g2.mjs'));
 await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-g2.mjs'));
+// Reuse the exact approved H1 package module rather than republishing its data
+// in every future cluster. Only the new standalone H2 geometry is added.
+const ascentData={packages:clusterData.packages.slice(openingData.packages.length),artifacts:clusterData.artifacts.slice(openingData.artifacts.length),admitted:clusterData.admitted.slice(openingData.admitted.length)};
+if(!Course.same(openingData.packages,clusterData.packages.slice(0,openingData.packages.length))||!Course.same(openingData.artifacts,clusterData.artifacts.slice(0,openingData.artifacts.length)))throw Error('Approved opening package changed');
+await writeFile(join(dist,'tiplinks/ascent-g1.generated.mjs'),js('ascentData',ascentData));
+await writeFile(join(dist,'tiplinks/cluster-v1.generated.mjs'),"import {openingData} from './data-g2.generated.mjs';\nimport {ascentData} from './ascent-g1.generated.mjs';\nexport const clusterData={packages:[...openingData.packages,...ascentData.packages],artifacts:[...openingData.artifacts,...ascentData.artifacts],admitted:[...openingData.admitted,...ascentData.admitted]};\n");
+await writeFile(join(dist,'tiplinks/ascent-g1.mjs'),(await readFile(join(root,'tiplinks/ascent.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'"));
+await writeFile(join(dist,'tiplinks/cluster-v1.mjs'),(await readFile(join(root,'tiplinks/cluster.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'").replace("'./ascent.mjs'","'./ascent-g1.mjs'"));
+await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-cluster-v1.mjs'));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Landscape &amp; architectural character · V0.2')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-g2.mjs"')
+ .replace('Playable Preview · V0.2B.6','Hole 2 · Extending the landscape · V0.1')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v1.mjs"')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
- .replace('Two synthetic validation holes. Practice only.','Play the opening hole. Refined landscape practice preview.')
+ .replace('Two synthetic validation holes. Practice only.','Play Holes 1 and 2 on one continuous landscape. Independent practice.')
  .replace('Choose a test hole','Choose a hole')
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
@@ -125,5 +136,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:openingData.admitted,sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:clusterData.admitted,sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');
