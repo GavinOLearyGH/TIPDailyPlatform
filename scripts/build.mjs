@@ -24,6 +24,7 @@ import {sources as seamSources,geometryFor as seamGeometry,revisionNames as seam
 import {sources as standardSources,geometryFor as standardGeometry,revisionNames as standardNames} from '../tiplinks/architectural-standard-v14.mjs';
 import {newSources as frontSources,geometryFor as frontGeometry,revisionNames as frontNames} from '../tiplinks/front-nine.mjs';
 import {newSources as coastalSources,geometryFor as coastalGeometry,revisionNames as coastalNames} from '../tiplinks/coastal-corridor.mjs';
+import {newSources as atlanticV04Sources,geometryFor as atlanticV04Geometry,revisionNames as atlanticV04Names} from '../tiplinks/atlantic-holes-v04.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
 import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
@@ -78,6 +79,7 @@ const seamAdmission=preservationAdmission.map((a,i)=>i===2?summitSeam.admitted[0
 const standardData=await compileLabs(standardSources,{geometryFor:standardGeometry});
 const frontData=await compileLabs(frontSources,{geometryFor:frontGeometry});
 const coastalData=await compileLabs(coastalSources,{geometryFor:coastalGeometry});
+const atlanticV04Data=await compileLabs(atlanticV04Sources,{geometryFor:atlanticV04Geometry});
 if(!Course.same(standardData.admitted[2],summitSeam.admitted[0]))throw Error("Approved Summit admission changed");
 if(atlanticData.packages[0].manifestSha256!=='eb059abf1bf3d590b63df1b82796bf288c12b992f73ae26c9a02a1145abc6a60')throw Error('Previously approved Hole 6 changed');
 if(climbData.packages[0].manifestSha256!=='2da0a7a444caefa84cc33ac040275b3477f4952c0dd76f93549d5ef2618a9290')throw Error('Previously approved Hole 5 changed');
@@ -347,6 +349,21 @@ const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
 await writeFile(join(dist,'tiplinks/index.html'),openingHtml);
+// The approved Atlantic V0.4 study is now a separate playable review graph.
+// Keep the V19 entry point and all historic sealed data intact for comparison.
+for(const [i,name] of atlanticV04Names.entries())await writeFile(join(dist,'tiplinks/'+name+'.generated.mjs'),js('data',{packages:[atlanticV04Data.packages[i]],artifacts:[atlanticV04Data.artifacts[i]],admitted:[atlanticV04Data.admitted[i]]}));
+await writeFile(join(dist,'tiplinks/cluster-v20.generated.mjs'),"import {clusterData as prev} from './cluster-v17.generated.mjs';\n"+atlanticV04Names.map((name,i)=>"import {data as h"+i+"} from './"+name+".generated.mjs';").join('\n')+"\nexport const clusterData={packages:[...prev.packages.slice(0,5),...h0.packages,...h1.packages,...h2.packages,...h3.packages],artifacts:[...prev.artifacts.slice(0,5),...h0.artifacts,...h1.artifacts,...h2.artifacts,...h3.artifacts],admitted:[...prev.admitted.slice(0,5),...h0.admitted,...h1.admitted,...h2.admitted,...h3.admitted]};\n");
+for(const name of ['atlantic-v04-terrain','atlantic-holes-v04','atlantic-world-v04','atlantic-coast-v04','atlantic-cluster-v04']){
+ let source=await readFile(join(root,'tiplinks',name+'.mjs'),'utf8');
+ for(const [a,b] of Object.entries({'opening':'opening-g2','opening-six-landforms-paint':'opening-six-landforms-paint-v1','landform-character-paint':'landform-character-paint-v2'}))source=source.replaceAll("'./"+a+".mjs'","'./"+b+".mjs'");
+ await writeFile(join(dist,'tiplinks',name+'.mjs'),source);
+}
+const v20Controller=fairwayV13.replaceAll('cluster-v13.generated.mjs','cluster-v20.generated.mjs').replaceAll('fairway-coastal-cluster-v2.mjs','atlantic-cluster-v04.mjs').replace("const opening=/\\/tiplinks\\/(?:index\\.html)?$/","const opening=/\\/tiplinks-atlantic\\/(?:index\\.html)?$/");
+if(!v20Controller.includes('tiplinks-atlantic'))throw Error('Missing V20 route');
+await writeFile(join(dist,'lab/main-tiplinks-cluster-v20.mjs'),v20Controller);
+await mkdir(join(dist,'tiplinks-atlantic'),{recursive:true});
+await writeFile(join(dist,'tiplinks-atlantic/index.html'),openingHtml.replace('Coastal Corridor · Reconstruction V0.1','Atlantic Corridor · Playable Review V0.1').replace('main-tiplinks-cluster-v19.mjs','main-tiplinks-cluster-v20.mjs').replace('Play Holes 1–9 on one continuous links landscape. Independent practice.','Play the opening five and rebuilt Atlantic holes 6–9. Independent practice.'));
+
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
@@ -357,5 +374,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],tipLinksAtlanticAdmission:[...standardData.admitted.slice(0,5),...atlanticV04Data.admitted],sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');

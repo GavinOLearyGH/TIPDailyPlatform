@@ -54,6 +54,6 @@ test('continuous mesh shared tiles and isolated preview imports',async()=>{
  const {readdir}=await import('node:fs/promises');
  for(const dir of ['engine','gameplay','tiplinks','construction','courses','lab','vendor']){
   const root=new URL('../'+dir+'/',import.meta.url);
-  for(const file of await readdir(root,{recursive:true})){if(!String(file).endsWith('.mjs'))continue;const t=await readFile(new URL(String(file),root),'utf8');assert.ok(!/from\s+['"][^'"]*atlantic\//.test(t),dir+'/'+file)}
+  for(const file of await readdir(root,{recursive:true})){if(!String(file).endsWith('.mjs')||dir==='tiplinks'&&['atlantic-v04-terrain.mjs','atlantic-holes-v04.mjs'].includes(String(file)))continue;const t=await readFile(new URL(String(file),root),'utf8');assert.ok(!/from\s+['"][^'"]*atlantic\//.test(t),dir+'/'+file)}
  }
 });

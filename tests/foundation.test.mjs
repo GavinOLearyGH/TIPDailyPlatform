@@ -87,6 +87,8 @@ test('artifact contains only expected static preview files (only pinned lab engi
   ...['connected/index.html','connected/world.mjs','connected/data.generated.mjs'],
   ...['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'].map(n=>'terrain/'+n),
   ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','study.mjs','height-v04.png'].map(n=>'atlantic/'+n),
+  ...['atlantic-head-g1','atlantic-shelf-g1','atlantic-bay-g1','atlantic-inlet-g1','cluster-v20'].map(n=>'tiplinks/'+n+'.generated.mjs'),
+  ...['atlantic-v04-terrain','atlantic-holes-v04','atlantic-world-v04','atlantic-coast-v04','atlantic-cluster-v04'].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-cluster-v20.mjs','tiplinks-atlantic/index.html',
   'app/public-fixtures.generated.mjs','courses/catalog.mjs','storage/simulated-store.mjs','access/mock.mjs',
   ...['index','canonical','schema','clock','package','context','scope','access-policy'].map(n=>'vendor/tipcore-course/course/1.0.0/'+n+'.mjs'),
   '.nojekyll','index.html','404.html','release.json','app/main.mjs','app/preview.css','app/release.generated.mjs',
@@ -126,6 +128,8 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const {clusterData:standard}=await import('../dist/tiplinks/cluster-v17.generated.mjs');
  const {clusterData:front}=await import('../dist/tiplinks/cluster-v18.generated.mjs');
  const {clusterData:coastal}=await import('../dist/tiplinks/cluster-v19.generated.mjs');
+ const {clusterData:atlantic}=await import('../dist/tiplinks/cluster-v20.generated.mjs');
+ assert.deepEqual(atlantic.admitted,manifest.tipLinksAtlanticAdmission);assert.equal(atlantic.packages.length,9);for(const k of ['packages','artifacts','admitted'])assert.deepEqual(atlantic[k].slice(0,5),coastal[k].slice(0,5));
  assert.deepEqual(coastal.admitted,manifest.tipLinksAdmission);assert.equal(coastal.packages.length,9);
  for(const k of ['packages','artifacts','admitted'])assert.deepEqual(coastal[k].slice(0,6),standard[k]);assert.equal(front.packages.length,9);assert.equal(standard.packages.length,6);
  for(const k of ['packages','artifacts','admitted'])assert.deepEqual(front[k].slice(0,6),standard[k]);
