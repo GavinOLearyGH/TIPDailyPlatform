@@ -25,6 +25,7 @@ import {sources as standardSources,geometryFor as standardGeometry,revisionNames
 import {newSources as frontSources,geometryFor as frontGeometry,revisionNames as frontNames} from '../tiplinks/front-nine.mjs';
 import {newSources as coastalSources,geometryFor as coastalGeometry,revisionNames as coastalNames} from '../tiplinks/coastal-corridor.mjs';
 import {newSources as atlanticV04Sources,geometryFor as atlanticV04Geometry,revisionNames as atlanticV04Names} from '../tiplinks/atlantic-holes-v04.mjs';
+import {sources as bunkerSources,geometryFor as bunkerGeometry,revisionNames as bunkerNames} from '../tiplinks/bunker-architecture-v10.mjs';
 import {newSources as architectureSources,geometryFor as architectureGeometry,revisionNames as architectureNames} from '../tiplinks/atlantic-architecture-v01.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
@@ -82,6 +83,7 @@ const frontData=await compileLabs(frontSources,{geometryFor:frontGeometry});
 const coastalData=await compileLabs(coastalSources,{geometryFor:coastalGeometry});
 const atlanticV04Data=await compileLabs(atlanticV04Sources,{geometryFor:atlanticV04Geometry});
 const architectureData=await compileLabs(architectureSources,{geometryFor:architectureGeometry});
+const bunkerData=await compileLabs(bunkerSources,{geometryFor:bunkerGeometry});
 if(!Course.same(standardData.admitted[2],summitSeam.admitted[0]))throw Error("Approved Summit admission changed");
 if(atlanticData.packages[0].manifestSha256!=='eb059abf1bf3d590b63df1b82796bf288c12b992f73ae26c9a02a1145abc6a60')throw Error('Previously approved Hole 6 changed');
 if(climbData.packages[0].manifestSha256!=='2da0a7a444caefa84cc33ac040275b3477f4952c0dd76f93549d5ef2618a9290')throw Error('Previously approved Hole 5 changed');
@@ -397,6 +399,23 @@ const routingReview=JSON.parse(await readFile(join(root,'docs/routing-v03-data.j
 const proposed=routingReview.V03.slice(9).map(r=>({n:r.n,par:r.par,yards:r.yards,points:r.coords}));
 await writeFile(join(dist,'estate/proposed.generated.mjs'),js('proposed',proposed));
 
+// V23: independent sealed bunker architecture revision; V22 remains a baseline.
+for(const [i,name] of bunkerNames.entries())await writeFile(join(dist,'tiplinks/'+name+'.generated.mjs'),js('data',{packages:[bunkerData.packages[i]],artifacts:[bunkerData.artifacts[i]],admitted:[bunkerData.admitted[i]]}));
+await writeFile(join(dist,'tiplinks/cluster-v23.generated.mjs'),bunkerNames.map((name,i)=>"import {data as h"+i+"} from './"+name+".generated.mjs';").join('\n')+"\nconst holes=["+bunkerNames.map((_,i)=>'h'+i).join(',')+"];\nexport const clusterData=Object.fromEntries(['packages','artifacts','admitted'].map(k=>[k,holes.flatMap(h=>h[k])]));\n");
+for(const name of ['bunker-architecture-v10','bunker-architecture-cluster-v10']){
+ let source=await readFile(join(root,'tiplinks',name+'.mjs'),'utf8');
+ source=source.replaceAll("'./opening-six-landforms-paint.mjs'","'./opening-six-landforms-paint-v1.mjs'");
+ await writeFile(join(dist,'tiplinks',name+'.mjs'),source);
+}
+await mkdir(join(dist,'tiplinks-bunkers'),{recursive:true});
+await writeFile(join(dist,'lab/main-tiplinks-bunkers.mjs'),reviewController.replaceAll('cluster-v21.generated.mjs','cluster-v23.generated.mjs').replaceAll('atlantic-architecture-cluster-v01.mjs','bunker-architecture-cluster-v10.mjs').replaceAll('tiplinks-review','tiplinks-bunkers'));
+await writeFile(join(dist,'tiplinks-bunkers/index.html'),reviewHtml.replace('Front Nine · Architectural Review V0.1','Front Nine · Bunker Architecture V1.0').replace('main-tiplinks-review.mjs','main-tiplinks-bunkers.mjs').replace('../estate/','../estate-bunkers/'));
+await mkdir(join(dist,'estate-bunkers'),{recursive:true});
+for(const p of ['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs']){
+ let content=await readFile(join(dist,'estate',p),'utf8');
+ content=content.replaceAll('cluster-v21.generated.mjs','cluster-v23.generated.mjs').replaceAll('atlantic-architecture-cluster-v01.mjs','bunker-architecture-cluster-v10.mjs').replaceAll('../tiplinks-review/','../tiplinks-bunkers/').replaceAll('FULL ESTATE REVIEW V0.1','BUNKER ARCHITECTURE V1.0').replaceAll('Full Estate Review V0.1','Bunker Architecture V1.0').replaceAll('TIPLinks-Full-Estate-Review-V0.1.png','TIPLinks-Bunker-Architecture-V1.0.png');
+ await writeFile(join(dist,'estate-bunkers',p),content);
+}
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
@@ -407,5 +426,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],tipLinksAtlanticAdmission:[...standardData.admitted.slice(0,5),...atlanticV04Data.admitted],tipLinksAtlanticArchitectureAdmission:[...standardData.admitted.slice(0,5),...architectureData.admitted],sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],tipLinksAtlanticAdmission:[...standardData.admitted.slice(0,5),...atlanticV04Data.admitted],tipLinksAtlanticArchitectureAdmission:[...standardData.admitted.slice(0,5),...architectureData.admitted],tipLinksBunkerArchitectureAdmission:bunkerData.admitted,sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');

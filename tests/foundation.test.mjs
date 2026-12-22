@@ -60,6 +60,8 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...Array.from({length:9},(_,i)=>'tiplinks/bunker-hole-'+(i+1)+'-g1.generated.mjs'),'tiplinks/cluster-v23.generated.mjs','tiplinks/bunker-architecture-v10.mjs','tiplinks/bunker-architecture-cluster-v10.mjs','lab/main-tiplinks-bunkers.mjs','tiplinks-bunkers/index.html',
+  ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate-bunkers/'+n),
   'lab/review-progression.mjs','lab/main-tiplinks-review.mjs','tiplinks-review/index.html',
   ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate/'+n),
   ...['dune-passage-g2','falling-fairway-g2','saddle-g2','cluster-v19'].map(n=>'tiplinks/'+n+'.generated.mjs'),
