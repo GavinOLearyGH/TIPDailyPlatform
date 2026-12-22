@@ -1,3 +1,4 @@
+import {publishRoutingV07} from './routing-v07-preview.mjs';
 import {publishReturnAtlantic} from './return-atlantic-preview-v01.mjs';
 import {newSources as returnSources,geometryFor as returnGeometry} from '../tiplinks/return-atlantic-v01.mjs';
 import {publishEstateExpansion} from './estate-expansion-preview-v05.mjs';
@@ -447,6 +448,7 @@ await publishEstateExpansion(root,dist);
 await publishRoutingV06(root,dist);
 const returnData=await compileLabs(returnSources,{geometryFor:returnGeometry});
 await publishReturnAtlantic(root,dist,returnData);
+await publishRoutingV07(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){

@@ -87,6 +87,14 @@ jobs:
         with:
           name: routing-v06-review
           path: routing-v06-views/
+      - name: Routing Master Plan V0.7 mobile terrain review
+        run: node tests/routing-v07-browser.mjs
+        env:
+          SOUTHERN_RIDGE_SCREENSHOTS: southern-ridge-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: southern-ridge-review
+          path: southern-ridge-views/
       - name: Hole 10 mobile connected landscape and practice
         run: node tests/return-atlantic-browser.mjs
         env:
