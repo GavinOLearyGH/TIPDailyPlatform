@@ -2,13 +2,14 @@
 // world placement registry. The sealed owner course remains the physics scope.
 import * as one from './opening.mjs';
 import * as two from './ascent.mjs';
+import * as three from './summit.mjs';
 import {groundAt,validateTopology} from '../construction/geometry.mjs';
 import {courseAdapter} from '../construction/provider.mjs';
 import {nativeGrass,paintLinksGround,linksColor} from './landscape.mjs';
-const modules=[one,two];
+const modules=[one,two,three];
 export const sources=modules.flatMap(m=>m.sources);
 export const placements=modules.map(m=>({holeId:m.spec.holeId,bounds:m.sources[0].bounds,transform:m.spec.transform}));
-validateTopology(placements,[[one.spec.holeId,two.spec.holeId]]);
+validateTopology(placements,[[one.spec.holeId,two.spec.holeId],[two.spec.holeId,three.spec.holeId]]);
 export function geometryFor(src){const m=modules.find(m=>m.spec.holeId===src.holeId);if(!m)throw Error('Unknown TIPLinks hole');return m.geometryFor(src)}
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),smooth=n=>{n=clamp(n,0,1);return n*n*(3-2*n)};
 const boundsCorners=b=>[[b.minX,b.minZ],[b.maxX,b.minZ],[b.maxX,b.maxZ],[b.minX,b.maxZ]];
@@ -29,7 +30,7 @@ export function clusterView(active,catalog){
  });
  // At either local field use its exact validated 1m triangles. Outside both
  // footprints use the same estate plus boundary quantization correction.
- // The two weights approach unity only at their own disjoint boundaries;
+ // Weights approach unity only at their own disjoint boundaries;
  // blending the corrections avoids a hard seam even in the narrow tee gap.
  const ground=(x,z)=>{
   const w=owner.toWorld(x,z),base=rawWorld(w.x,w.z),parts=[];
@@ -40,19 +41,20 @@ export function clusterView(active,catalog){
    const c=e.m.toWorld(cx,cz);
    parts.push({weight:1-smooth(d/12),correction:groundAt(e.g,cx,cz)+e.m.spec.transform.translation.y-rawWorld(c.x,c.z)});
   }
-  const [a,b]=parts,w1=a.weight*(1-b.weight),w2=b.weight*(1-a.weight),den=1-a.weight*b.weight;
-  return base-owner.spec.transform.translation.y+(w1*a.correction+w2*b.correction)/Math.max(den,1e-12);
+  const weights=parts.map((p,i)=>p.weight*parts.reduce((w,q,j)=>i===j?w:w*(1-q.weight),1));
+  const den=parts.reduce((w,p)=>w*(1-p.weight),1)+weights.reduce((a,b)=>a+b,0);
+  return base-owner.spec.transform.translation.y+parts.reduce((sum,p,i)=>sum+weights[i]*p.correction,0)/Math.max(den,1e-12);
  };
- const vb=owner===one?{minX:-320,maxX:820,minZ:-365,maxZ:365}:{minX:-350,maxX:800,minZ:-420,maxZ:350};
- // Dense owner field; one limited high-detail neighborhood at the adjacent
+ const vb=owner===one?{minX:-320,maxX:820,minZ:-420,maxZ:365}:owner===two?{minX:-350,maxX:800,minZ:-420,maxZ:350}:{minX:-330,maxX:800,minZ:-550,maxZ:350};
+ // Dense owner field; one limited high-detail neighborhood at an adjacent
  // tee/green. Remaining distant terrain is rendered by the engine's normal
  // six-metre outer mesh. No enlarged engine far plane or changed camera.
- const near=owner===one?local(two,0,0):local(one,one.sources[0].pins[0].x,one.sources[0].pins[0].z);
+ const near=owner===one?local(two,0,0):owner===two?local(one,one.sources[0].pins[0].x,one.sources[0].pins[0].z):local(two,two.sources[0].pins[0].x,two.sources[0].pins[0].z);
  const detailBounds={minX:Math.floor(near.x-40),maxX:Math.ceil(near.x+40),minZ:Math.floor(near.z-40),maxZ:Math.ceil(near.z+40)};
  const outside=(c,e)=>{const p=new Path2D();p.rect(vb.minX,vb.minZ,vb.maxX-vb.minX,vb.maxZ-vb.minZ);boundsCorners(e.g.bounds).forEach(([x,z],i)=>{const q=local(e.m,x,z);i?p.lineTo(q.x,q.z):p.moveTo(q.x,q.z)});p.closePath();c.clip(p,'evenodd')};
  function paint(c){
   // The high pass must not let the foreground's rough erase its neighbour.
-  // Paint the single world-aligned rough texture OUTSIDE both footprints,
+  // Paint the single world-aligned rough texture OUTSIDE all footprints,
   // then each clipped footprint with its original local high-resolution detail.
   c.save();for(const e of entries)outside(c,e);
   const cv=document.createElement('canvas');cv.width=Math.ceil((vb.maxX-vb.minX)/3);cv.height=Math.ceil((vb.maxZ-vb.minZ)/3);

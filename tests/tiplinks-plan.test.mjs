@@ -2,8 +2,9 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {fitPlanFrame} from '../tiplinks/plan-v2.mjs';
 import {sources as one} from '../tiplinks/opening.mjs';
 import {sources as two} from '../tiplinks/ascent.mjs';
+import {sources as three} from '../tiplinks/summit.mjs';
 test('TIPLinks plan uses one metre scale in portrait, landscape, fullscreen and narrow rail',()=>{
- for(const {bounds} of [...one,...two])for(const [w,h] of [[700,1200],[1400,600],[1440,1440],[120,360],[180,510]]){
+ for(const {bounds} of [...one,...two,...three])for(const [w,h] of [[700,1200],[1400,600],[1440,1440],[120,360],[180,510]]){
   const f=fitPlanFrame(w,h,bounds);assert.ok(f);
   assert.ok(f.x>=0&&f.y>=0&&f.x+f.width<=w&&f.y+f.height<=h);
   // The only anisotropy is integer pixel rounding at the content edge.

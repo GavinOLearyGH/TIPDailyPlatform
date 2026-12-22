@@ -64,7 +64,7 @@ const appFiles = [
  ['access/mock.mjs','access/mock.mjs']
 ];
 for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
-for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/ascent.mjs','tiplinks/cluster.mjs','tiplinks/plan-v2.mjs'])appFiles.push([p,p]);
+for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/ascent.mjs','tiplinks/summit.mjs','tiplinks/flag-identity.mjs','tiplinks/cluster.mjs','tiplinks/plan-v2.mjs'])appFiles.push([p,p]);
 for(const p of ['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'])appFiles.push(['terrain/'+p,'terrain/'+p]);
 const inventory=await readJson('engine/releases/0.1.0/manifest.json');
 for(const p of Object.keys(inventory.files)){const path='engine/releases/0.1.0/'+p;appFiles.push([path,path]);}
@@ -108,22 +108,27 @@ await cp(join(dist,'tiplinks/data.generated.mjs'),join(dist,'tiplinks/data-g2.ge
 await cp(join(dist,'tiplinks/opening.mjs'),join(dist,'tiplinks/opening-g2.mjs'));
 await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-g2.mjs'));
 // Reuse the exact approved H1 package module rather than republishing its data
-// in every future cluster. Only the new standalone H2 geometry is added.
-const ascentData={packages:clusterData.packages.slice(openingData.packages.length),artifacts:clusterData.artifacts.slice(openingData.artifacts.length),admitted:clusterData.admitted.slice(openingData.admitted.length)};
+// in every future cluster. Preserve the approved H2 package too.
+const ascentData={packages:clusterData.packages.slice(1,2),artifacts:clusterData.artifacts.slice(1,2),admitted:clusterData.admitted.slice(1,2)};
 if(!Course.same(openingData.packages,clusterData.packages.slice(0,openingData.packages.length))||!Course.same(openingData.artifacts,clusterData.artifacts.slice(0,openingData.artifacts.length)))throw Error('Approved opening package changed');
 await writeFile(join(dist,'tiplinks/ascent-g2.generated.mjs'),js('ascentData',ascentData));
-await writeFile(join(dist,'tiplinks/cluster-v2.generated.mjs'),"import {openingData} from './data-g2.generated.mjs';\nimport {ascentData} from './ascent-g2.generated.mjs';\nexport const clusterData={packages:[...openingData.packages,...ascentData.packages],artifacts:[...openingData.artifacts,...ascentData.artifacts],admitted:[...openingData.admitted,...ascentData.admitted]};\n");
+if(ascentData.packages[0].manifestSha256!=='4ca0b151a599249b60ae6708c40037517611723d005f1468447b824e5c6938a3')throw Error('Approved ascent package changed');
+const summitData={packages:clusterData.packages.slice(2),artifacts:clusterData.artifacts.slice(2),admitted:clusterData.admitted.slice(2)};
+await writeFile(join(dist,'tiplinks/summit-g1.generated.mjs'),js('summitData',summitData));
+await writeFile(join(dist,'tiplinks/cluster-v3.generated.mjs'),"import {openingData} from './data-g2.generated.mjs';\nimport {ascentData} from './ascent-g2.generated.mjs';\nimport {summitData} from './summit-g1.generated.mjs';\nexport const clusterData={packages:[...openingData.packages,...ascentData.packages,...summitData.packages],artifacts:[...openingData.artifacts,...ascentData.artifacts,...summitData.artifacts],admitted:[...openingData.admitted,...ascentData.admitted,...summitData.admitted]};\n");
 await writeFile(join(dist,'tiplinks/ascent-g2.mjs'),(await readFile(join(root,'tiplinks/ascent.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'"));
-await writeFile(join(dist,'tiplinks/cluster-v2.mjs'),(await readFile(join(root,'tiplinks/cluster.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'").replace("'./ascent.mjs'","'./ascent-g2.mjs'"));
-await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-cluster-v2.mjs'));
+await writeFile(join(dist,'tiplinks/summit-g1.mjs'),(await readFile(join(root,'tiplinks/summit.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'"));
+await cp(join(dist,'tiplinks/flag-identity.mjs'),join(dist,'tiplinks/flag-identity-v1.mjs'));
+await writeFile(join(dist,'tiplinks/cluster-v3.mjs'),(await readFile(join(root,'tiplinks/cluster.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'").replace("'./ascent.mjs'","'./ascent-g2.mjs'").replace("'./summit.mjs'","'./summit-g1.mjs'"));
+await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-cluster-v3.mjs'));
 await cp(join(dist,'lab/lab.css'),join(dist,'lab/lab-tiplinks-v2.css'));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Hole 2 · Architectural refinement · V0.2')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v2.mjs"')
+ .replace('Playable Preview · V0.2B.6','Hole 3 · The Summit · V0.1')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v3.mjs"')
  .replace('../lab/lab.css','../lab/lab-tiplinks-v2.css')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
- .replace('Two synthetic validation holes. Practice only.','Play Holes 1 and 2 on one continuous landscape. Independent practice.')
+ .replace('Two synthetic validation holes. Practice only.','Play Holes 1–3 on one continuous landscape. Independent practice.')
  .replace('Choose a test hole','Choose a hole')
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
