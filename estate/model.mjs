@@ -59,10 +59,14 @@ export function surface(x,z){
 }
 export function groundColor(x,z,h=elevation(x,z)){
  if(h<=0)return [.16,.35,.40];
- const kind=surface(x,z);
- if(x<0||x>SITE.width||z<0||z>SITE.depth)return nativeColor(x,z,h);
- const color=kind==='rough'?(coastColor(x,z)??linksColor(kind,x,z)):linksColor(kind,x,z);
- return color.map(v=>v/255);
+ const kind=surface(x,z),outside=Math.max(0,-x,x-SITE.width,-z,z-SITE.depth);
+ // Extend the same rough palette across the surrounding apron, then fade
+ // gradually into the natural backdrop; no rectangular estate color seam.
+ if(outside>=600)return nativeColor(x,z,h);
+ const color=(kind==='rough'?(coastColor(x,z)??linksColor(kind,x,z)):linksColor(kind,x,z)).map(v=>v/255);
+ if(outside===0)return color;
+ const t=clamp((outside-30)/570,0,1),blend=t*t*(3-2*t),natural=nativeColor(x,z,h);
+ return color.map((v,i)=>v*(1-blend)+natural[i]*blend);
 }
 export function visualMaterial(x,z,h=elevation(x,z)){
  if(surface(x,z)!=='rough')return 'short grass';
