@@ -11,6 +11,7 @@ import {sources as openingSources,geometryFor as openingGeometry} from '../tipli
 import {sources as clusterSources,geometryFor as clusterGeometry} from '../tiplinks/cluster.mjs';
 import {sources as refinedSources,geometryFor as refinedGeometry} from '../tiplinks/ground-game.mjs';
 import {sources as greenSources,geometryFor as greenGeometry} from '../tiplinks/green-architecture.mjs';
+import {sources as climbSources,geometryFor as climbGeometry} from '../tiplinks/long-climb.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
 import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
@@ -50,6 +51,9 @@ const openingData=await compileLabs(openingSources,{geometryFor:openingGeometry}
 const clusterData=await compileLabs(clusterSources,{geometryFor:clusterGeometry});
 const refinedData=await compileLabs(refinedSources,{geometryFor:refinedGeometry});
 const greenData=await compileLabs(greenSources,{geometryFor:greenGeometry});
+const climbData=await compileLabs(climbSources,{geometryFor:climbGeometry});
+const approvedGreenHashes=['ae994254930b3e7d71e1066f8024dfbdd35fe5ea969167890651ed7086846bf1','be417707ef064c100fb5746c2e2aa01e800a55928272d935468c0c3571488b7d','7b2385ddef65f880b32c7d6a4a465e3ea3c4e6e83f0d12b2ba98d21a007b250a','240a06b5af3ec5685f2f4a452af398fb8504e29c01107374e37a71ecb8f51525'];
+if(!Course.same(greenData.packages.map(p=>p.manifestSha256),approvedGreenHashes))throw Error('Previously approved H1–4 green packages changed');
 // Verify that the refinement changes only versioned package identity and the
 // validated terrain. Every horizontal coordinate plus tee/pin elevation stays exact.
 for(let i=0;i<4;i++){
@@ -124,7 +128,8 @@ await cp(join(dist,'tiplinks/data.generated.mjs'),join(dist,'tiplinks/data-g2.ge
 await cp(join(dist,'tiplinks/opening.mjs'),join(dist,'tiplinks/opening-g2.mjs'));
 // Historical entry points remain paired with their original package graph.
 const currentMain=await readFile(join(root,'lab/main.mjs'),'utf8');
-const fairwayMain=currentMain.replaceAll('cluster-v6.generated.mjs','cluster-v5.generated.mjs').replaceAll('green-architecture-v1.mjs','ground-game-v1.mjs');
+const greenMain=currentMain.replaceAll('cluster-v7.generated.mjs','cluster-v6.generated.mjs').replaceAll('long-climb-cluster-v1.mjs','green-architecture-v1.mjs');
+const fairwayMain=greenMain.replaceAll('cluster-v6.generated.mjs','cluster-v5.generated.mjs').replaceAll('green-architecture-v1.mjs','ground-game-v1.mjs');
 const priorMain=fairwayMain.replaceAll('cluster-v5.generated.mjs','cluster-v4.generated.mjs').replaceAll('ground-game-v1.mjs','cluster-v4.mjs');
 await writeFile(join(dist,'lab/main-tiplinks-g2.mjs'),priorMain);
 // Reuse the exact approved H1 package module rather than republishing its data
@@ -159,15 +164,24 @@ await writeFile(join(dist,'tiplinks/green-architecture-v1.mjs'),(await readFile(
 const greenNames=['opening-g4','ascent-g4','summit-g3','descent-g3'];
 for(const [i,name] of greenNames.entries())await writeFile(join(dist,'tiplinks/'+name+'.generated.mjs'),js('data',{packages:greenData.packages.slice(i,i+1),artifacts:greenData.artifacts.slice(i,i+1),admitted:greenData.admitted.slice(i,i+1)}));
 await writeFile(join(dist,'tiplinks/cluster-v6.generated.mjs'),greenNames.map((name,i)=>"import {data as h"+i+"} from './"+name+".generated.mjs';").join('\n')+"\nexport const clusterData={packages:[...h0.packages,...h1.packages,...h2.packages,...h3.packages],artifacts:[...h0.artifacts,...h1.artifacts,...h2.artifacts,...h3.artifacts],admitted:[...h0.admitted,...h1.admitted,...h2.admitted,...h3.admitted]};\n");
-await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-cluster-v6.mjs'));
+await writeFile(join(dist,'lab/main-tiplinks-cluster-v6.mjs'),greenMain);
+// V7 extends the cluster using the exact existing V6 package graph. Only
+// the new fifth hole is compiled into a new package module.
+await writeFile(join(dist,'tiplinks/long-climb-g1.generated.mjs'),js('climbData',climbData));
+await writeFile(join(dist,'tiplinks/cluster-v7.generated.mjs'),"import {clusterData as prev} from './cluster-v6.generated.mjs';\nimport {climbData} from './long-climb-g1.generated.mjs';\nexport const clusterData={packages:[...prev.packages,...climbData.packages],artifacts:[...prev.artifacts,...climbData.artifacts],admitted:[...prev.admitted,...climbData.admitted]};\n");
+await writeFile(join(dist,'tiplinks/long-climb-g1.mjs'),(await readFile(join(root,'tiplinks/long-climb.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'"));
+await cp(join(root,'tiplinks/cluster-world.mjs'),join(dist,'tiplinks/cluster-world-v1.mjs'));
+await writeFile(join(dist,'tiplinks/long-climb-cluster-v1.mjs'),(await readFile(join(root,'tiplinks/long-climb-cluster.mjs'),'utf8'))
+ .replace("'./opening.mjs'","'./opening-g2.mjs'").replace("'./ascent.mjs'","'./ascent-g2.mjs'").replace("'./summit.mjs'","'./summit-g1.mjs'").replace("'./descent.mjs'","'./descent-g1.mjs'").replace("'./long-climb.mjs'","'./long-climb-g1.mjs'").replace("'./green-architecture.mjs'","'./green-architecture-v1.mjs'").replace("'./cluster-world.mjs'","'./cluster-world-v1.mjs'").replace("'./ground-game-paint.mjs'","'./ground-game-paint-v1.mjs'"));
+await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-cluster-v7.mjs'));
 await cp(join(dist,'lab/lab.css'),join(dist,'lab/lab-tiplinks-v2.css'));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Green Architecture &amp; Short Game · V0.1')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v6.mjs"')
+ .replace('Playable Preview · V0.2B.6','Hole 5 · The Long Climb · V0.1')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v7.mjs"')
  .replace('../lab/lab.css','../lab/lab-tiplinks-v2.css')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
- .replace('Two synthetic validation holes. Practice only.','Play Holes 1–4 on one continuous landscape. Independent practice.')
+ .replace('Two synthetic validation holes. Practice only.','Play Holes 1–5 on one continuous landscape. Independent practice.')
  .replace('Choose a test hole','Choose a hole')
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
@@ -182,5 +196,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:greenData.admitted,sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...greenData.admitted,...climbData.admitted],sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');

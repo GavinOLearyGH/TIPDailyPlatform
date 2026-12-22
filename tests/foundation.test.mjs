@@ -61,6 +61,7 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
   ...['tiplinks/index.html','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/data.generated.mjs','tiplinks/data-g2.generated.mjs','tiplinks/opening-g2.mjs','lab/main-tiplinks-g2.mjs','lab/main-tiplinks-cluster-v4.mjs','tiplinks/ascent.mjs','tiplinks/ascent-g2.mjs','tiplinks/cluster.mjs','tiplinks/cluster-v4.mjs','tiplinks/cluster-v4.generated.mjs','tiplinks/ascent-g2.generated.mjs','tiplinks/plan-v2.mjs','lab/lab-tiplinks-v2.css','tiplinks/summit.mjs','tiplinks/summit-g1.mjs','tiplinks/summit-g1.generated.mjs','tiplinks/flag-identity.mjs','tiplinks/flag-identity-v1.mjs','tiplinks/descent.mjs','tiplinks/descent-g1.mjs','tiplinks/descent-g1.generated.mjs'],
+  ...['tiplinks/long-climb-g1.generated.mjs','tiplinks/long-climb-g1.mjs','tiplinks/cluster-v7.generated.mjs','tiplinks/cluster-world-v1.mjs','tiplinks/long-climb-cluster-v1.mjs','lab/main-tiplinks-cluster-v7.mjs'],
   ...['tiplinks/green-architecture-v1.mjs','tiplinks/cluster-v6.generated.mjs','tiplinks/opening-g4.generated.mjs','tiplinks/ascent-g4.generated.mjs','tiplinks/summit-g3.generated.mjs','tiplinks/descent-g3.generated.mjs','lab/main-tiplinks-cluster-v6.mjs'],
   ...['tiplinks/cluster-v5-base.mjs','tiplinks/ground-game-v1.mjs','tiplinks/ground-game-paint-v1.mjs','tiplinks/cluster-v5.generated.mjs','tiplinks/opening-g3.generated.mjs','tiplinks/ascent-g3.generated.mjs','tiplinks/summit-g2.generated.mjs','tiplinks/descent-g2.generated.mjs','lab/main-tiplinks-cluster-v5.mjs'],
   ...['connected/index.html','connected/world.mjs','connected/data.generated.mjs'],
@@ -85,7 +86,14 @@ test('artifact contains only expected static preview files (only pinned lab engi
  assert.equal(manifest.sha256['tiplinks/data-g2.generated.mjs'],manifest.sha256['tiplinks/data.generated.mjs']);
  assert.equal(manifest.sha256['tiplinks/opening-g2.mjs'],manifest.sha256['tiplinks/opening.mjs']);
  assert.equal(manifest.sha256['lab/main-tiplinks-g2.mjs'],manifest.sha256['lab/main-tiplinks-cluster-v4.mjs']);
- assert.equal(manifest.sha256['lab/main-tiplinks-cluster-v6.mjs'],manifest.sha256['lab/main.mjs']);
+ assert.equal(manifest.sha256['lab/main-tiplinks-cluster-v7.mjs'],manifest.sha256['lab/main.mjs']);
+ const {clusterData:earlier}=await import('../dist/tiplinks/cluster-v6.generated.mjs');
+ const {clusterData:current}=await import('../dist/tiplinks/cluster-v7.generated.mjs');
+ assert.deepEqual(current.packages.slice(0,4),earlier.packages);assert.deepEqual(current.artifacts.slice(0,4),earlier.artifacts);
+ assert.deepEqual(current.admitted,manifest.tipLinksAdmission);assert.equal(current.packages.length,5);
+ const {sources,geometryFor}=await import('../dist/tiplinks/long-climb-g1.mjs');
+ const {canonicalJSON}=await import('../vendor/tipcore-course/course/1.0.0/index.mjs');
+ assert.equal(current.artifacts.at(-1)[1],canonicalJSON(geometryFor(sources[0])),'deployed H5 geometry matches the authored revision');
  assert.equal(manifest.sha256['lab/lab-tiplinks-v2.css'],manifest.sha256['lab/lab.css']);
  assert.equal((await read('dist/tiplinks/ascent-g2.mjs')).toString(),(await read('dist/tiplinks/ascent.mjs')).toString().replace("'./opening.mjs'","'./opening-g2.mjs'"));
 });
