@@ -87,5 +87,13 @@ jobs:
         with:
           name: routing-v06-review
           path: routing-v06-views/
+      - name: Hole 10 mobile connected landscape and practice
+        run: node tests/return-atlantic-browser.mjs
+        env:
+          HOLE10_SCREENSHOTS: hole10-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-hole10-review
+          path: hole10-views/
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser

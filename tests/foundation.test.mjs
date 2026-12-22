@@ -60,6 +60,8 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-v06/'+n),'tiplinks/routing-v06.mjs','tiplinks/routing-v06-study.mjs',
+  'tiplinks/return-atlantic-v01.mjs','tiplinks/return-atlantic-cluster-v01.mjs','tiplinks/return-atlantic-g1.generated.mjs','tiplinks/cluster-v27.generated.mjs','lab/main-tiplinks-hole10.mjs','tiplinks-hole10/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-h10/'+n),
   ...Array.from({length:9},(_,i)=>'tiplinks/bunker-hole-'+(i+1)+'-g1.generated.mjs'),'tiplinks/cluster-v23.generated.mjs','tiplinks/bunker-architecture-v10.mjs','tiplinks/bunker-architecture-cluster-v10.mjs','lab/main-tiplinks-bunkers.mjs','tiplinks-bunkers/index.html',
   ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate-bunkers/'+n),
   'tiplinks/summit-bunker-g2.generated.mjs','tiplinks/headland-tee-g1.generated.mjs','tiplinks/cluster-v24.generated.mjs','tiplinks/headland-architecture-v01.mjs','tiplinks/headland-architecture-cluster-v01.mjs','tiplinks/headland-world-v01.mjs','tiplinks/headland-terrain-v01.mjs','lab/main-tiplinks-headland.mjs','tiplinks-headland/index.html',
