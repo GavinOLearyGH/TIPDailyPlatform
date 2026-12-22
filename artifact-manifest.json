@@ -244,11 +244,58 @@
       "manifestSha256": "6fd27a9ba13899a716d674427772923b87b15c3722951520ef1a8af641667f0c"
     }
   ],
+  "tipLinksHeadlandAdmission": [
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000001",
+      "packageVersion": "2.3.0",
+      "manifestSha256": "1b0c7f4b68b7b0b16fbcd2fb665c73722920fc1cd4bc53962b781a6104abafbe"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000002",
+      "packageVersion": "2.3.0",
+      "manifestSha256": "2dcde10b1b24eeb6e6838a3c3b759871a97d827c7836023e81c042d65e2fe9bb"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000003",
+      "packageVersion": "2.4.0",
+      "manifestSha256": "12d4cf96e2992d9bf3739ae56b1cd74d6c6a17fa80b51e4241b92576db9cd234"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000004",
+      "packageVersion": "2.3.0",
+      "manifestSha256": "421d017698e71b56af13cc09170d1667689414210fce54e312ae674b1a5142dd"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000005",
+      "packageVersion": "2.3.0",
+      "manifestSha256": "383e0dd35c629772f37e690c548f21ec858620e3a63fa286bea2eccbc0a769b5"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000006",
+      "packageVersion": "2.4.0",
+      "manifestSha256": "379cf048a1b7914af12b3addb14f32e76d9c501cd83d667c1389e0298f684bbb"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000007",
+      "packageVersion": "2.3.0",
+      "manifestSha256": "d4408e74a72f58ec03e196d8c39c7f52eb6646fb54f3718bf5145a997d3124ec"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000008",
+      "packageVersion": "2.3.0",
+      "manifestSha256": "351264594aad69c6e8badf11e3f2f2189ad174e5300e759e1458bb86bc658c3e"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000009",
+      "packageVersion": "2.3.0",
+      "manifestSha256": "6fd27a9ba13899a716d674427772923b87b15c3722951520ef1a8af641667f0c"
+    }
+  ],
   "sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "404.html": "068fbd6f0e0c172193533e01e9e3ee2d4ae169a53ef4084acf2c9d76fb4b4a6b",
     "access/mock.mjs": "86a82c27c7ca2d9526e68fd5fecd8945e7997746aba00346ad79b5e5a665bf63",
-    "app/main.mjs": "f2828f46d4205c96d45a8caf25bfc06ca94a3e37a135945b986d54bfd937d9a1",
+    "app/main.mjs": "6ed86b6cb7fa7baebfb20ab0be405f9f0242566275740de1daa9f2468e4d8bf8",
     "app/preview.css": "d564bf78f2c3a7db72b66516513311eddee8cba16a75fabfbd4e3e2cdd2961b3",
     "app/public-fixtures.generated.mjs": "85ff1a5a1369d9bd223ccc607b876480502db3f3120f3da37382ca54121353bf",
     "app/release.generated.mjs": "fe9877052c2ba857da4f1def9f756307b4b59aff9b18327f9a8f1d2d6989b549",
@@ -299,6 +346,13 @@
     "estate-bunkers/proposed.generated.mjs": "6536687a023dc26400ce24915ecac7039693e97702d3a02223b53676babcf3e5",
     "estate-bunkers/review.css": "7447c121404aa38f356af6544695c729659ceb24ea499c0e167be4c9ca0bbfb0",
     "estate-bunkers/viewer.mjs": "17fd92b6866a1cea240543ffa9b61e4400da0d8f0a15ecfc7f508dd0bc7307c5",
+    "estate-headland/index.html": "1b7bd5afad0bc7cdd07e13f21ed30edfe2e1a552bd70bb3fe566c1c0fac09ce2",
+    "estate-headland/main.mjs": "a459428528818e8c8541f950410299dcfcaf9ca2cf7db01b18784f9ebdb90b47",
+    "estate-headland/model.mjs": "bc6b2f76de5956844935d31d5bb9a967231dc2f1b17dca4501bdcafa911feacd",
+    "estate-headland/plan.mjs": "27ed9c75c74e6927c74943d94d91fd0436a3235de38f826b25e1716da7237459",
+    "estate-headland/proposed.generated.mjs": "6536687a023dc26400ce24915ecac7039693e97702d3a02223b53676babcf3e5",
+    "estate-headland/review.css": "7447c121404aa38f356af6544695c729659ceb24ea499c0e167be4c9ca0bbfb0",
+    "estate-headland/viewer.mjs": "17fd92b6866a1cea240543ffa9b61e4400da0d8f0a15ecfc7f508dd0bc7307c5",
     "gameplay/cameras.mjs": "565b47c1301c4bef7708409a5f1da1820ca08b47424327bc6d4c4b569426c5de",
     "gameplay/green-guidance-v1.mjs": "0d2c96745ecdaecb3a2fb6767d4c1b753ddc416d1c13716fd5676c2976dd486f",
     "gameplay/reads.mjs": "2d184c497e3d119253d519188ce464dd8da13d453256d17a717d430810e4238c",
@@ -328,6 +382,7 @@
     "lab/main-tiplinks-cluster-v8-1.mjs": "d370fd3fdd149360b751e04c8d315993e007f923feef5e8fcbdebe09dea65488",
     "lab/main-tiplinks-cluster-v9.mjs": "075d6973d32b3bed79347af54644e3e50dd4e2713826b0f65cb25b95a064a26f",
     "lab/main-tiplinks-g2.mjs": "3ad21ca3b09fe60313eecf441c1a334e87af46d1c8b16324e499dfea0defc4e2",
+    "lab/main-tiplinks-headland.mjs": "cf18be4407b73bafc0351384d4cc3eb934a29767dc7075603ee3a87fa0e781da",
     "lab/main-tiplinks-review.mjs": "c553021b29a8fc047a9bd6e4e7e93ad519d075f773747368f6fd05261e9cfdd4",
     "lab/main.mjs": "075d6973d32b3bed79347af54644e3e50dd4e2713826b0f65cb25b95a064a26f",
     "lab/review-progression.mjs": "dcb636976252ed7370fba0a885b6e58c2ce4034fb90a410fd204c409a5e54bce",
@@ -405,6 +460,7 @@
     "tiplinks/cluster-v20.generated.mjs": "0a1b2c838a3abcb97c11e1b3077ba5679524ded594d6f8bf517edcd56338cff3",
     "tiplinks/cluster-v21.generated.mjs": "a872ff7e6f01e379e55cfd6993ccbb3dbf5b3c861f71f10fa63645665eff876c",
     "tiplinks/cluster-v23.generated.mjs": "d71e33500cfaaad8c997de938ad051cdbafa8b0d6938bf04ec6ec41869186c21",
+    "tiplinks/cluster-v24.generated.mjs": "f55033d56ccbf5fa101fdd31d3e777f3679d560edaa885c45f9fffec4221d2dd",
     "tiplinks/cluster-v4.generated.mjs": "8cef5f0ec6a4ddec093be3fdff1fee3653ca3e73b04b69a70ae132a5fa05e8f0",
     "tiplinks/cluster-v4.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
     "tiplinks/cluster-v5-base.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
@@ -447,6 +503,11 @@
     "tiplinks/green-complex-v2.mjs": "9c39c3d93740b7f63f465f027c920c55336380539b88581d216ab31e7317da79",
     "tiplinks/ground-game-paint-v1.mjs": "1b7ca98a592e8221aa8066b8c797c23697e2d0cd9dca111186b32063e3891775",
     "tiplinks/ground-game-v1.mjs": "4bbe10dd51752527a92945d0ef0c5fafbca1d7055191599f749e211ccd87108f",
+    "tiplinks/headland-architecture-cluster-v01.mjs": "eb897e645729d56dc79d41781e1ce89f69f69ad5d02a056b0ff08c43fedc0614",
+    "tiplinks/headland-architecture-v01.mjs": "2b0a8a7eafe9596509c09f58bb571a6534df564f3502a6a961a19a6ffbe2c973",
+    "tiplinks/headland-tee-g1.generated.mjs": "65b8a67fe88fdda9d3b3f121167a4b808b7c276fb2dad9658eba565e109a78a3",
+    "tiplinks/headland-terrain-v01.mjs": "7fe693bbb777d9f557757d4126e9a5d65bdb7b7f1fc99b344880711cfa6a1b0b",
+    "tiplinks/headland-world-v01.mjs": "243af303b7aa4cd17243a5d5102bc78524856bf7a8e9c90d718e622458accbac",
     "tiplinks/index.html": "f5b3a9c47fbbe9dc5a0e919d291218c1d975053b8300cf22b42e260b8f64cdd0",
     "tiplinks/landform-character-cluster-v2.mjs": "f3cb248606a3647e2727b900c81fa07ce007a44ecbaaa599c228fad96c9c788f",
     "tiplinks/landform-character-paint-v2.mjs": "0f85cfe27ba68c9b24928b18e67326da5c27053155606ca9fe27867b46f8844d",
@@ -478,6 +539,7 @@
     "tiplinks/plan-v2.mjs": "46b7c3262b401c337ceff1b1fcb195c0743d752163bf3eb6d64b35ceed3bbd8d",
     "tiplinks/saddle-g1.generated.mjs": "6c31fa43d82f8fd3169d1613949fd239663a76d537d6df0c14f9695800926e3b",
     "tiplinks/saddle-g2.generated.mjs": "708bc58e7b00a31963eceee5f8aa33270d55bde913a86cc0538362c582adb5d5",
+    "tiplinks/summit-bunker-g2.generated.mjs": "38abd125646601d60a73134e23762dd63e01da18e44f2d7ba1175417f48bf0ff",
     "tiplinks/summit-g1.generated.mjs": "02074979cbde044ecc676247ccb906418f2cd8c97629f5e079256cc2c39d8035",
     "tiplinks/summit-g1.mjs": "d74ad5bdb3007ee2c95e08adb5b312031e25ca90fe9d071e8a7d3a2ec268ae99",
     "tiplinks/summit-g2.generated.mjs": "9ac84380466fed03c99e373622dfb1066189dd7ae956cd59830acc365460c9f6",
@@ -492,6 +554,7 @@
     "tiplinks-atlantic/index.html": "996776899da40dad32f8beaf59567da3fc3b1a645abbabff0d46a381d15b1b0d",
     "tiplinks-atlantic-architecture/index.html": "371fa740f3e01be0da3af0c2cc6f8631c7e93b4c7418d245d59d7e0515db05c7",
     "tiplinks-bunkers/index.html": "007a974bc274d37ecd56079541ddcf66b713002cde85ec1aa76df7bbb28169b1",
+    "tiplinks-headland/index.html": "a53e2301f9d9ceddceb837d9894e188e245af4cae5f2969e812a5b269ec517c6",
     "tiplinks-review/index.html": "5904c49dde8718e8c67f0d884c714acb1ced8f2d3370a89a28547347c28f37e3",
     "vendor/tipcore/assets/identity/apple-touch-icon.png": "40bfb30f3794e0fe8fca7046b4994733fb22447b8396be6ed1ca4916dd0bf1bc",
     "vendor/tipcore/assets/identity/favicon-32.png": "555a65fb961f5649ba11d61413bdfb350cba9089ac69ed501063a2380ae3b30b",
