@@ -3,13 +3,14 @@
 import * as one from './opening.mjs';
 import * as two from './ascent.mjs';
 import * as three from './summit.mjs';
+import * as four from './descent.mjs';
 import {groundAt,validateTopology} from '../construction/geometry.mjs';
 import {courseAdapter} from '../construction/provider.mjs';
 import {nativeGrass,paintLinksGround,linksColor} from './landscape.mjs';
-const modules=[one,two,three];
+const modules=[one,two,three,four];
 export const sources=modules.flatMap(m=>m.sources);
 export const placements=modules.map(m=>({holeId:m.spec.holeId,bounds:m.sources[0].bounds,transform:m.spec.transform}));
-validateTopology(placements,[[one.spec.holeId,two.spec.holeId],[two.spec.holeId,three.spec.holeId]]);
+validateTopology(placements,[[one.spec.holeId,two.spec.holeId],[two.spec.holeId,three.spec.holeId],[three.spec.holeId,four.spec.holeId]]);
 export function geometryFor(src){const m=modules.find(m=>m.spec.holeId===src.holeId);if(!m)throw Error('Unknown TIPLinks hole');return m.geometryFor(src)}
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),smooth=n=>{n=clamp(n,0,1);return n*n*(3-2*n)};
 const boundsCorners=b=>[[b.minX,b.minZ],[b.maxX,b.minZ],[b.maxX,b.maxZ],[b.minX,b.maxZ]];
@@ -45,11 +46,11 @@ export function clusterView(active,catalog){
   const den=parts.reduce((w,p)=>w*(1-p.weight),1)+weights.reduce((a,b)=>a+b,0);
   return base-owner.spec.transform.translation.y+parts.reduce((sum,p,i)=>sum+weights[i]*p.correction,0)/Math.max(den,1e-12);
  };
- const vb=owner===one?{minX:-320,maxX:820,minZ:-420,maxZ:365}:owner===two?{minX:-350,maxX:800,minZ:-420,maxZ:350}:{minX:-330,maxX:800,minZ:-550,maxZ:350};
+ const vb=owner===one?{minX:-320,maxX:820,minZ:-570,maxZ:365}:owner===two?{minX:-320,maxX:725,minZ:-640,maxZ:310}:owner===three?{minX:-330,maxX:800,minZ:-550,maxZ:350}:{minX:-520,maxX:760,minZ:-520,maxZ:350};
  // Dense owner field; one limited high-detail neighborhood at an adjacent
  // tee/green. Remaining distant terrain is rendered by the engine's normal
  // six-metre outer mesh. No enlarged engine far plane or changed camera.
- const near=owner===one?local(two,0,0):owner===two?local(one,one.sources[0].pins[0].x,one.sources[0].pins[0].z):local(two,two.sources[0].pins[0].x,two.sources[0].pins[0].z);
+ const near=owner===one?local(two,0,0):owner===two?local(one,one.sources[0].pins[0].x,one.sources[0].pins[0].z):owner===three?local(two,two.sources[0].pins[0].x,two.sources[0].pins[0].z):local(three,three.sources[0].pins[0].x,three.sources[0].pins[0].z);
  const detailBounds={minX:Math.floor(near.x-40),maxX:Math.ceil(near.x+40),minZ:Math.floor(near.z-40),maxZ:Math.ceil(near.z+40)};
  const outside=(c,e)=>{const p=new Path2D();p.rect(vb.minX,vb.minZ,vb.maxX-vb.minX,vb.maxZ-vb.minZ);boundsCorners(e.g.bounds).forEach(([x,z],i)=>{const q=local(e.m,x,z);i?p.lineTo(q.x,q.z):p.moveTo(q.x,q.z)});p.closePath();c.clip(p,'evenodd')};
  function paint(c){
