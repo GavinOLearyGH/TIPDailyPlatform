@@ -272,8 +272,8 @@
     },
     {
       "courseId": "8b4b2b40-72a0-4b42-a632-300000000006",
-      "packageVersion": "2.4.0",
-      "manifestSha256": "379cf048a1b7914af12b3addb14f32e76d9c501cd83d667c1389e0298f684bbb"
+      "packageVersion": "2.4.1",
+      "manifestSha256": "1ba6175dc0752d2f5260f336a354c4a52ab46c12370e3573fe41563cf40bbabd"
     },
     {
       "courseId": "8b4b2b40-72a0-4b42-a632-300000000007",
@@ -504,8 +504,8 @@
     "tiplinks/ground-game-paint-v1.mjs": "1b7ca98a592e8221aa8066b8c797c23697e2d0cd9dca111186b32063e3891775",
     "tiplinks/ground-game-v1.mjs": "4bbe10dd51752527a92945d0ef0c5fafbca1d7055191599f749e211ccd87108f",
     "tiplinks/headland-architecture-cluster-v01.mjs": "eb897e645729d56dc79d41781e1ce89f69f69ad5d02a056b0ff08c43fedc0614",
-    "tiplinks/headland-architecture-v01.mjs": "2b0a8a7eafe9596509c09f58bb571a6534df564f3502a6a961a19a6ffbe2c973",
-    "tiplinks/headland-tee-g1.generated.mjs": "65b8a67fe88fdda9d3b3f121167a4b808b7c276fb2dad9658eba565e109a78a3",
+    "tiplinks/headland-architecture-v01.mjs": "667841c3c08c883fff06b798322510cbab452b76ba0ee5589e6931151b70f2ad",
+    "tiplinks/headland-tee-g1.generated.mjs": "0a0f40cc989b5e1012ce7860839cad4a42b8152884b62daee55536686e5a2c3c",
     "tiplinks/headland-terrain-v01.mjs": "7fe693bbb777d9f557757d4126e9a5d65bdb7b7f1fc99b344880711cfa6a1b0b",
     "tiplinks/headland-world-v01.mjs": "243af303b7aa4cd17243a5d5102bc78524856bf7a8e9c90d718e622458accbac",
     "tiplinks/index.html": "f5b3a9c47fbbe9dc5a0e919d291218c1d975053b8300cf22b42e260b8f64cdd0",
