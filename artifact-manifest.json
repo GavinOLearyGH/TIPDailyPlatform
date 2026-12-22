@@ -89,18 +89,18 @@
     },
     {
       "courseId": "8b4b2b40-72a0-4b42-a632-300000000007",
-      "packageVersion": "1.0.0",
-      "manifestSha256": "24bfc7d927daf446bb415fcca1731bb324cc86bcab42499288e4eadd56d21b24"
+      "packageVersion": "1.1.0",
+      "manifestSha256": "35d7ee4c7594bf16221afedd87fb256a117600389f218f79ceb6dd69f135b589"
     },
     {
       "courseId": "8b4b2b40-72a0-4b42-a632-300000000008",
-      "packageVersion": "1.0.0",
-      "manifestSha256": "a3f37261c436d47d2c1a3d786e4d80e5992c5c04bad452aa6df8efa9101ca2ad"
+      "packageVersion": "1.1.0",
+      "manifestSha256": "b547b8c76d2feab282e485241517401b8c9e50e4112595d676957707d5f115f3"
     },
     {
       "courseId": "8b4b2b40-72a0-4b42-a632-300000000009",
-      "packageVersion": "1.0.0",
-      "manifestSha256": "602dce0aee1808f170fa0424556207970e34fce4cdc3924eb63f9655cdb4cafd"
+      "packageVersion": "1.1.0",
+      "manifestSha256": "8b6cdb325fcaa78b42cc713da77ec7cc216b9b44549f027d6be7ede850069c6e"
     }
   ],
   "sha256": {
@@ -155,6 +155,7 @@
     "lab/main-tiplinks-cluster-v16.mjs": "1bffa2c4f8c9d41576f0a4e29bb38d3e5f0e768ff6b7ef218afe9388237b0264",
     "lab/main-tiplinks-cluster-v17.mjs": "3dc22413557d388270a18feda1ae07394e823c36ff2e2b96f00cd48ec1e773ab",
     "lab/main-tiplinks-cluster-v18.mjs": "ddb7f6ee14640b6935304be142ecb4571cae0bc240ffbcc95299f92f9e2b1256",
+    "lab/main-tiplinks-cluster-v19.mjs": "a623e9c5d5465455b8f289ba7f10bb9d0872fe3246551aa221ef8bf5851fa780",
     "lab/main-tiplinks-cluster-v4.mjs": "3ad21ca3b09fe60313eecf441c1a334e87af46d1c8b16324e499dfea0defc4e2",
     "lab/main-tiplinks-cluster-v5.mjs": "20162514bd90c4355daa1448e021381eaa4bed1168abe12faf7d75a894297d36",
     "lab/main-tiplinks-cluster-v6.mjs": "e18f75d5d1586f3da0f6fa243ade63009ece46292f168e138cf8a00619e66f0d",
@@ -207,6 +208,7 @@
     "tiplinks/cluster-v16.generated.mjs": "5d9883aa84549698576ba3650f9591006f203f2202a152772e17d8296a562109",
     "tiplinks/cluster-v17.generated.mjs": "80c06cc895bf86ca140ac682264f6f541b9b2700467637e4fdcfbdddd5fe05a6",
     "tiplinks/cluster-v18.generated.mjs": "f49722e9d36ff9fe24dda6b6c5304e5aca8dc5de8927935b0ba3647e9e145d3c",
+    "tiplinks/cluster-v19.generated.mjs": "22cd3fa06930a049847308c0a3da9fc1e4f4ceedb370ed5d4f71b9be333390ac",
     "tiplinks/cluster-v4.generated.mjs": "8cef5f0ec6a4ddec093be3fdff1fee3653ca3e73b04b69a70ae132a5fa05e8f0",
     "tiplinks/cluster-v4.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
     "tiplinks/cluster-v5-base.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
@@ -217,6 +219,8 @@
     "tiplinks/cluster-v9.generated.mjs": "ad018eb0c612cdbe41ff41d94f03b11078e068669d340f8ccb3119bf5ab63d80",
     "tiplinks/cluster-world-v1.mjs": "66abc9dbe90ab62b9d9887a47a8d2bcec75288fd7f8bcc99d15bf6997ff311e5",
     "tiplinks/cluster.mjs": "c8c28ec51f70efea11c93122e6576fafecf4535b18d8264f55b6d806f782f767",
+    "tiplinks/coastal-corridor-cluster.mjs": "ba12bec30f6a4623836c6cc06162408a2709df879146f86e66a405b9bde0bc65",
+    "tiplinks/coastal-corridor.mjs": "41dfc1c08de426ec156fd826961e94473e7557121d46cad3bee4d0c980b8d9bc",
     "tiplinks/coastal-landscape-v2.mjs": "5068ff63bf82eeb1cd66fadc31dc6dd73382106beb66dbd05603a021a0aec954",
     "tiplinks/data-g2.generated.mjs": "7559b2c5f07aeb1c27cc1cdae7945d4b4041f8a11840645e7d4de732aad6cf23",
     "tiplinks/data.generated.mjs": "7559b2c5f07aeb1c27cc1cdae7945d4b4041f8a11840645e7d4de732aad6cf23",
@@ -231,10 +235,12 @@
     "tiplinks/descent-g8.generated.mjs": "e553cbd246476cfe52373ae148fdef24616b05d97aec33cde1f794fdac90996e",
     "tiplinks/descent.mjs": "308a0dd40202165943b42e811f91a62f612900f9d04c72eb6f08996419c0a6f8",
     "tiplinks/dune-passage-g1.generated.mjs": "fd6a1654978208d8cf5d7ddf8848e7964e097c63ec829a4f6e05b30a10245aec",
+    "tiplinks/dune-passage-g2.generated.mjs": "a9a66d8cf03a0e7833ef518d0f8f65f03d82a9423bcfa0f1d3f984d7acedc93b",
     "tiplinks/fairway-coastal-cluster-v2.mjs": "5aa6f253fa88dcd2951d886feb1f0ec83ddabb52bfbdc5541c18a7f953583c47",
     "tiplinks/fairway-coastal-v2.mjs": "a70d26ee8a9b5db033f4e6ca271d73122ccab9863c6f7ee2c30d3743ca9170c7",
     "tiplinks/fairway-coastal-vista-v2.mjs": "0023df0232e4e40245738ccfc5b89b55db268e13479904b12d8bca6f2d94da78",
     "tiplinks/falling-fairway-g1.generated.mjs": "3228ccfa15edcfb944e34d3db8e72486f1942c7e03985783f237bc8cfe19bae8",
+    "tiplinks/falling-fairway-g2.generated.mjs": "9d5c4a53f5230617b57206719f0ed5c6d6f82ff17253c8b5b41b258a166ab4c2",
     "tiplinks/flag-identity-v1.mjs": "6e986c97ffc14c7b8f7968d767036bda68d4f74f4c44a12c061ccc24cdd99ec9",
     "tiplinks/flag-identity.mjs": "6e986c97ffc14c7b8f7968d767036bda68d4f74f4c44a12c061ccc24cdd99ec9",
     "tiplinks/front-nine-cluster.mjs": "9176e0b1662640e7c8f32682a1b62e58d381d5e1cb75ec5b575123dfcc472b11",
@@ -245,7 +251,7 @@
     "tiplinks/green-complex-v2.mjs": "9c39c3d93740b7f63f465f027c920c55336380539b88581d216ab31e7317da79",
     "tiplinks/ground-game-paint-v1.mjs": "1b7ca98a592e8221aa8066b8c797c23697e2d0cd9dca111186b32063e3891775",
     "tiplinks/ground-game-v1.mjs": "4bbe10dd51752527a92945d0ef0c5fafbca1d7055191599f749e211ccd87108f",
-    "tiplinks/index.html": "25532e151383b9be83f55e32c8ae55bb35f4a1577504cd85389f6bb431de6014",
+    "tiplinks/index.html": "f5b3a9c47fbbe9dc5a0e919d291218c1d975053b8300cf22b42e260b8f64cdd0",
     "tiplinks/landform-character-cluster-v2.mjs": "f3cb248606a3647e2727b900c81fa07ce007a44ecbaaa599c228fad96c9c788f",
     "tiplinks/landform-character-paint-v2.mjs": "0f85cfe27ba68c9b24928b18e67326da5c27053155606ca9fe27867b46f8844d",
     "tiplinks/landform-character-v2.mjs": "94737a097e4c118f705bb6173130262d2e7839fada1fd79b375eb5f2caf609a0",
@@ -275,6 +281,7 @@
     "tiplinks/opening.mjs": "17d8998a15918054a29aaef53c40956643e06903193aa892da73fdf677530e05",
     "tiplinks/plan-v2.mjs": "46b7c3262b401c337ceff1b1fcb195c0743d752163bf3eb6d64b35ceed3bbd8d",
     "tiplinks/saddle-g1.generated.mjs": "6c31fa43d82f8fd3169d1613949fd239663a76d537d6df0c14f9695800926e3b",
+    "tiplinks/saddle-g2.generated.mjs": "708bc58e7b00a31963eceee5f8aa33270d55bde913a86cc0538362c582adb5d5",
     "tiplinks/summit-g1.generated.mjs": "02074979cbde044ecc676247ccb906418f2cd8c97629f5e079256cc2c39d8035",
     "tiplinks/summit-g1.mjs": "d74ad5bdb3007ee2c95e08adb5b312031e25ca90fe9d071e8a7d3a2ec268ae99",
     "tiplinks/summit-g2.generated.mjs": "9ac84380466fed03c99e373622dfb1066189dd7ae956cd59830acc365460c9f6",
