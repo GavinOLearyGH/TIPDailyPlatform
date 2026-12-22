@@ -15,7 +15,7 @@ try{
  // alternate renderer or a position-changing feature in the published game.
  const result=await page.evaluate(async()=>{
   const [{createLabCatalog},{createRenderer,makeAtlas,Physics},{shotViewCamera},{frame},{contains,edgeDistance}]=await Promise.all([
-   import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs'),import('../tiplinks/opening-six-landforms.mjs'),import('../construction/geometry.mjs')]);
+   import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs'),import('../tiplinks/opening-six-landforms-v1.mjs'),import('../construction/geometry.mjs')]);
   const sheet=document.createElement('canvas');sheet.width=800;sheet.height=4*580;
   const ctx=sheet.getContext('2d');ctx.fillStyle='#f3f0e7';ctx.fillRect(0,0,sheet.width,sheet.height);ctx.font='16px sans-serif';
   const images=[],positions=[];
