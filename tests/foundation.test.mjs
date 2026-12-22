@@ -60,6 +60,7 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['tiplinks/ascent-g6.generated.mjs','tiplinks/cluster-v10.generated.mjs','tiplinks/landscape-integration-v1.mjs','tiplinks/landscape-integration-paint-v1.mjs','tiplinks/landscape-integration-cluster-v1.mjs','lab/main-tiplinks-cluster-v10.mjs'],
   ...['tiplinks/index.html','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/data.generated.mjs','tiplinks/data-g2.generated.mjs','tiplinks/opening-g2.mjs','lab/main-tiplinks-g2.mjs','lab/main-tiplinks-cluster-v4.mjs','tiplinks/ascent.mjs','tiplinks/ascent-g2.mjs','tiplinks/cluster.mjs','tiplinks/cluster-v4.mjs','tiplinks/cluster-v4.generated.mjs','tiplinks/ascent-g2.generated.mjs','tiplinks/plan-v2.mjs','lab/lab-tiplinks-v2.css','tiplinks/summit.mjs','tiplinks/summit-g1.mjs','tiplinks/summit-g1.generated.mjs','tiplinks/flag-identity.mjs','tiplinks/flag-identity-v1.mjs','tiplinks/descent.mjs','tiplinks/descent-g1.mjs','tiplinks/descent-g1.generated.mjs'],
   ...['tiplinks/opening-g5.generated.mjs','tiplinks/ascent-g5.generated.mjs','tiplinks/summit-g4.generated.mjs','tiplinks/descent-g4.generated.mjs','tiplinks/long-climb-g2.generated.mjs','tiplinks/atlantic-window-g2.generated.mjs','tiplinks/cluster-v9.generated.mjs','tiplinks/green-complex-v2.mjs','tiplinks/green-complex-paint-v2.mjs','tiplinks/green-complex-cluster-v2.mjs','lab/main-tiplinks-cluster-v9.mjs'],
   ...['tiplinks/atlantic-window-g1.generated.mjs','tiplinks/atlantic-window-g1.mjs','tiplinks/cluster-v8.generated.mjs','tiplinks/coastal-landscape-v2.mjs','tiplinks/atlantic-cluster-v2.mjs','lab/main-tiplinks-cluster-v8-1.mjs'],
@@ -96,12 +97,17 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const {clusterData:next}=await import('../dist/tiplinks/cluster-v8.generated.mjs');
  assert.deepEqual(next.packages.slice(0,5),current.packages);assert.deepEqual(next.artifacts.slice(0,5),current.artifacts);assert.equal(next.packages.length,6);
  const {clusterData:latest}=await import('../dist/tiplinks/cluster-v9.generated.mjs');
- assert.deepEqual(latest.admitted,manifest.tipLinksAdmission);assert.equal(latest.packages.length,6);
+ assert.equal(latest.packages.length,6);
+ const {clusterData:integrated}=await import('../dist/tiplinks/cluster-v10.generated.mjs');
+ assert.deepEqual(integrated.admitted,manifest.tipLinksAdmission);assert.equal(integrated.packages.length,6);
+ for(let i=0;i<6;i++){if(i!==1){assert.deepEqual(integrated.packages[i],latest.packages[i]);assert.deepEqual(integrated.artifacts[i],latest.artifacts[i]);assert.deepEqual(integrated.admitted[i],latest.admitted[i]);}else assert.notEqual(integrated.packages[i].manifestSha256,latest.packages[i].manifestSha256);}
+ const integratedSource=await import('../dist/tiplinks/landscape-integration-v1.mjs');
  const complex=await import('../dist/tiplinks/green-complex-v2.mjs');
  for(const [i,p] of latest.packages.entries()){assert.notEqual(p.manifestSha256,next.packages[i].manifestSha256);assert.deepEqual(p.manifest.holes[0].tees,next.packages[i].manifest.holes[0].tees);}
  const sixth=await import('../dist/tiplinks/atlantic-window-g1.mjs');
  const {sources,geometryFor}=await import('../dist/tiplinks/long-climb-g1.mjs');
  const {canonicalJSON}=await import('../vendor/tipcore-course/course/1.0.0/index.mjs');
+ assert.equal(integrated.artifacts[1][1],canonicalJSON(integratedSource.geometryFor(integratedSource.sources[1])),'H2 integrated package matches authored geometry');
  assert.equal(current.artifacts.at(-1)[1],canonicalJSON(geometryFor(sources[0])),'deployed H5 geometry matches the authored revision');
  assert.equal(next.artifacts.at(-1)[1],canonicalJSON(sixth.geometryFor(sixth.sources[0])),'deployed H6 geometry matches authored revision');
  for(const [i,src] of complex.sources.entries())assert.equal(latest.artifacts[i][1],canonicalJSON(complex.geometryFor(src)),'deployed green complex geometry matches authored revision H'+(i+1));
