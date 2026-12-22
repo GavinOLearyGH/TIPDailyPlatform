@@ -18,7 +18,7 @@ const views={
  'tiplinks-hole-4':{minX:-520,maxX:835,minZ:-520,maxZ:350},
  'tiplinks-hole-5':{minX:-520,maxX:825,minZ:-420,maxZ:465},
  'tiplinks-hole-6':{minX:-270,maxX:885,minZ:-430,maxZ:870},
- 'tiplinks-hole-7':{minX:-280,maxX:790,minZ:-430,maxZ:590},
+ 'tiplinks-hole-7':{minX:-265,maxX:790,minZ:-430,maxZ:590},
  'tiplinks-hole-8':{minX:-510,maxX:810,minZ:-465,maxZ:610},
  'tiplinks-hole-9':{minX:-570,maxX:780,minZ:-470,maxZ:520}
 };
