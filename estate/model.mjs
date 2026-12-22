@@ -1,0 +1,70 @@
+// Read-only inspection of the exact V21 admitted geometry and current estate.
+// No proposed corridor is admitted, graded or passed into gameplay.
+import {SITE,viewpoints as atlanticViewpoints,groundColor as nativeColor,visualMaterial as nativeMaterial,noise} from '../atlantic/model.mjs';
+import {modules,clusterView} from '../tiplinks/atlantic-architecture-cluster-v01.mjs';
+import {createLabCatalog} from '../construction/provider.mjs';
+import {clusterData} from '../tiplinks/cluster-v21.generated.mjs';
+import {surfaceAt} from '../construction/geometry.mjs';
+import {playableHeight,coastX} from '../tiplinks/atlantic-v04-terrain.mjs';
+import {coastColor} from '../tiplinks/atlantic-coast-v04.mjs';
+import {linksColor} from '../tiplinks/landscape.mjs';
+import {proposed} from './proposed.generated.mjs';
+export {SITE,noise,coastX};
+export let routes=[],viewpoints=[];
+let entries=[],scene,owner;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const worldPoint=(m,p)=>{const w=m.toWorld(p[0],p[1]);return [w.x,w.z]};
+const at=(id,name,p,look)=>({id,name,mode:'ground',x:p[0],z:p[1],yaw:Math.atan2(look[0]-p[0],p[1]-look[1]),pitch:0});
+export async function loadTerrain(){
+ // The V21 terrain module already loads the V0.4 raster at import time.
+ const c=await createLabCatalog(clusterData);
+ owner=modules[0];
+ const active=await c.open({slug:owner.spec.slug,teeId:'standard',pinId:'centre'});
+ scene=clusterView(active,c);
+ entries=modules.map((m,i)=>{
+  const g=c.overview(m.spec.slug),b=g.bounds,manifest=clusterData.packages[i].manifest.holes[0];
+  const corners=[[b.minX,b.minZ],[b.maxX,b.minZ],[b.maxX,b.maxZ],[b.minX,b.maxZ]].map(p=>worldPoint(m,p));
+  const extent={minX:Math.min(...corners.map(p=>p[0])),maxX:Math.max(...corners.map(p=>p[0])),minZ:Math.min(...corners.map(p=>p[1])),maxZ:Math.max(...corners.map(p=>p[1]))};
+  const tee=worldPoint(m,[manifest.tees[0].position.x,manifest.tees[0].position.z]),green=worldPoint(m,[manifest.pins.find(p=>p.pinId==='centre').position.x,manifest.pins.find(p=>p.pinId==='centre').position.z]);
+  const points=[tee,...g.aimPoints.map(p=>worldPoint(m,p)),green];
+  const surfaces=Object.fromEntries(Object.entries(g.surfaces).map(([k,rings])=>[k,rings.map(r=>r.map(p=>worldPoint(m,p)))]));
+  return {m,g,b,extent,n:i+1,tee,green,points,surfaces,par:manifest.par,yards:manifest.tees[0].yardage,status:'built'};
+ });
+ routes=[...entries.map(({m,g,b,extent,...r})=>r),...proposed.map(r=>({...r,tee:r.points[0],green:r.points.at(-1),status:'proposed'}))];
+ viewpoints=[{...atlanticViewpoints.find(p=>p.id==='estate'),name:'Full estate aerial',id:'estate',x:1000,z:775,distance:2450,pitch:1.03},
+  {...atlanticViewpoints[0]},...routes.flatMap(r=>{
+   const name=r.n+' · '+(r.status==='built'?'Built':'Proposed'),mid=r.points[Math.floor(r.points.length/2)];
+   const target=r.points[1]??r.green;
+   return [at('h'+r.n+'-tee',name+' tee',r.tee,target),...(r.par!==3&&mid!==r.green?[at('h'+r.n+'-landing',name+' corridor',mid,r.green)]:[]),at('h'+r.n+'-green',name+' green site',r.green,r.tee)];
+  }),atlanticViewpoints.at(-1)];
+}
+function localEntry(x,z){
+ for(const e of entries){const b=e.extent;if(x<b.minX||x>b.maxX||z<b.minZ||z>b.maxZ)continue;
+  const q=e.m.fromWorld({x,y:0,z});if(q.x>=e.b.minX&&q.x<=e.b.maxX&&q.z>=e.b.minZ&&q.z<=e.b.maxZ)return {e,q}}
+ return null;
+}
+const field=new Map();
+export function elevation(x,z){
+ if(!scene)throw Error('Estate not loaded');
+ // Outside every 26 m boundary-blend margin, the exact same estate sampler
+ // applies. Inside use the connected scene, including the actual hole heights.
+ if(!entries.some(({extent:b})=>x>=b.minX-26&&x<=b.maxX+26&&z>=b.minZ-26&&z<=b.maxZ+26))return playableHeight(x,z);
+ const key=x+','+z;if(field.has(key))return field.get(key);
+ const p=owner.fromWorld({x,y:0,z}),h=scene.ground(p.x,p.z)+owner.spec.transform.translation.y;
+ if(field.size<180000)field.set(key,h);return h;
+}
+export const sampleHeight=elevation;
+export function surface(x,z){
+ const hit=localEntry(x,z);return hit?surfaceAt(hit.e.g,hit.q.x,hit.q.z):'rough';
+}
+export function groundColor(x,z,h=elevation(x,z)){
+ if(h<=0)return [.16,.35,.40];
+ const kind=surface(x,z);
+ if(x<0||x>SITE.width||z<0||z>SITE.depth)return nativeColor(x,z,h);
+ const color=kind==='rough'?(coastColor(x,z)??linksColor(kind,x,z)):linksColor(kind,x,z);
+ return color.map(v=>v/255);
+}
+export function visualMaterial(x,z,h=elevation(x,z)){
+ if(surface(x,z)!=='rough')return 'short grass';
+ return nativeMaterial(x,z,h);
+}

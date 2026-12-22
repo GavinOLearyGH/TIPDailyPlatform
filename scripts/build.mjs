@@ -380,6 +380,23 @@ await writeFile(join(dist,'lab/main-tiplinks-cluster-v21.mjs'),v21Controller);
 await mkdir(join(dist,'tiplinks-atlantic-architecture'),{recursive:true});
 await writeFile(join(dist,'tiplinks-atlantic-architecture/index.html'),openingHtml.replace('Coastal Corridor · Reconstruction V0.1','Atlantic Corridor · Architectural Refinement V0.1').replace('main-tiplinks-cluster-v19.mjs','main-tiplinks-cluster-v21.mjs').replace('Play Holes 1–9 on one continuous links landscape. Independent practice.','Play the opening nine with refined Atlantic fairways and greens. Independent practice.'));
 
+// V22: review-only sequential practice and whole-estate inspection.
+let reviewController=v21Controller.replace('tiplinks-atlantic-architecture','tiplinks-review');
+reviewController=update(reviewController,"import {labData}","import {nextReviewSetup} from './review-progression.mjs';\nimport {labData}");
+reviewController=update(reviewController,"el('result').hidden=true;","el('result').hidden=true;el('next-hole').hidden=true;el('next-hole').disabled=false;");
+reviewController=update(reviewController,"el('result').hidden=false;text('score-value'","el('result').hidden=false;const next=nextReviewSetup(catalog.list,lastSetup,true);el('next-hole').hidden=!next;if(next)text('next-hole','Next hole · '+(catalog.list.findIndex(h=>h.slug===next.slug)+1));text('result-heading',next?'Hole complete': 'Hole 9 complete · End of front nine');if(el('stage').classList.contains('expanded'))expand(false);el('result').scrollIntoView({block:'nearest'});text('score-value'");
+reviewController=update(reviewController,"for(const id of ['again','reset'])","el('next-hole').onclick=()=>{const next=nextReviewSetup(catalog.list,lastSetup,!!current?.complete);if(!next||animating||el('next-hole').disabled)return;el('next-hole').disabled=true;choose(next.slug);el('tee').value=next.teeId;el('pin').value=next.pinId;start(next)};\nfor(const id of ['again','reset'])");
+await cp(join(root,'lab/review-progression.mjs'),join(dist,'lab/review-progression.mjs'));
+await writeFile(join(dist,'lab/main-tiplinks-review.mjs'),reviewController);
+await mkdir(join(dist,'tiplinks-review'),{recursive:true});
+const reviewHtml=openingHtml.replace('Coastal Corridor · Reconstruction V0.1','Front Nine · Architectural Review V0.1').replace('main-tiplinks-cluster-v19.mjs','main-tiplinks-review.mjs').replace('Play Holes 1–9 on one continuous links landscape. Independent practice.','Choose any hole or start at Hole 1. After holing out, continue to the next hole with the same practice conditions.').replace('<h2>Hole complete</h2>','<h2 id="result-heading">Hole complete</h2>').replace('<button id="again" class="tip-button tip-button--primary tip-button--block"','<button id="next-hole" class="tip-button tip-button--primary tip-button--block" type="button" hidden>Next hole</button><button id="again" class="tip-button tip-button--secondary tip-button--block"').replace('<div id="holes"','<p><a href="../estate/">Explore full estate / download plan</a></p><div id="holes"');
+await writeFile(join(dist,'tiplinks-review/index.html'),reviewHtml);
+await mkdir(join(dist,'estate'),{recursive:true});
+for(const p of ['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css'])await cp(join(root,'estate',p),join(dist,'estate',p));
+const routingReview=JSON.parse(await readFile(join(root,'docs/routing-v03-data.json'),'utf8'));
+const proposed=routingReview.V03.slice(9).map(r=>({n:r.n,par:r.par,yards:r.yards,points:r.coords}));
+await writeFile(join(dist,'estate/proposed.generated.mjs'),js('proposed',proposed));
+
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){

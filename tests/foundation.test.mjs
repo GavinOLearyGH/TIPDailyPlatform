@@ -60,6 +60,8 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  'lab/review-progression.mjs','lab/main-tiplinks-review.mjs','tiplinks-review/index.html',
+  ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate/'+n),
   ...['dune-passage-g2','falling-fairway-g2','saddle-g2','cluster-v19'].map(n=>'tiplinks/'+n+'.generated.mjs'),
   'tiplinks/coastal-corridor.mjs','tiplinks/coastal-corridor-cluster.mjs','lab/main-tiplinks-cluster-v19.mjs',
   ...['dune-passage-g1','falling-fairway-g1','saddle-g1','cluster-v18'].map(n=>'tiplinks/'+n+'.generated.mjs'),

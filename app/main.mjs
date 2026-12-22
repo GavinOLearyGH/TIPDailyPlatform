@@ -29,7 +29,7 @@ function home(){
  const checks=block('Foundation checks');
  checks.append(label('Daily competitions','Independent'),label('Simulated progress','Separate'),label('Archived configuration','Preserved'),label('Mock policy checks','4 models passed'));
  const lab=block('Course Lab');lab.append(node('p','Play the two original synthetic validation holes with the independent engine.'),link('Play test holes','lab/index.html','tip-button tip-button--primary tip-button--block'));
- const terrain=block('TIPLinks');terrain.append(node('p','Play the revised opening nine, or explore the Atlantic landscape.'),link('Play TIPLinks','tiplinks-atlantic-architecture/index.html','tip-button tip-button--primary tip-button--block'),link('Digital Terrain Study','terrain/index.html','tip-button tip-button--secondary tip-button--block'),link('Atlantic Corridor — Landscape Preview','atlantic/index.html','tip-button tip-button--secondary tip-button--block'));
+ const terrain=block('TIPLinks');terrain.append(node('p','Play the opening nine in sequence, or inspect the full estate and proposed back nine.'),link('Play TIPLinks','tiplinks-review/index.html','tip-button tip-button--primary tip-button--block'),link('Full Estate — Landscape & Routing Review','estate/index.html','tip-button tip-button--secondary tip-button--block'),link('Digital Terrain Study','terrain/index.html','tip-button tip-button--secondary tip-button--block'),link('Atlantic Corridor — Landscape Preview','atlantic/index.html','tip-button tip-button--secondary tip-button--block'));
  main.replaceChildren(hero,lab,terrain,list,checks,releaseDetails());
 }
 function releaseDetails(){
