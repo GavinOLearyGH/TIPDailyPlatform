@@ -12,6 +12,7 @@ npm run preview
 Open /TIPDailyPlatform/ and select Play test holes. For browser tests install Playwright/Chromium as in .github/workflows/verify.yml, then run test:browser, test:engine-browser, test:lab-browser.
 
 ## Evidence and architecture
+- [TIPLinks Front Nine Completion V0.1](docs/tiplinks-front-nine-v01.md)
 - [TIPLinks Fairway Architecture & Ground Game V0.1](docs/tiplinks-fairway-architecture-v01.md)
 - [TIPLinks Hole 4 V0.1 — The Descent](docs/tiplinks-hole4-v01.md)
 - [TIPLinks Hole 3 V0.1 — The Summit](docs/tiplinks-hole3-v01.md)

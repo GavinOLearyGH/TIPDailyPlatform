@@ -60,6 +60,8 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['dune-passage-g1','falling-fairway-g1','saddle-g1','cluster-v18'].map(n=>'tiplinks/'+n+'.generated.mjs'),
+  'tiplinks/front-nine.mjs','tiplinks/front-nine-cluster.mjs','lab/main-tiplinks-cluster-v18.mjs',
   ...['opening-g9','ascent-g10','descent-g8','long-climb-g6','atlantic-window-g6','cluster-v17'].map(n=>'tiplinks/'+n+'.generated.mjs'),
   ...['architectural-standard-v14','architectural-standard-cluster-v14'].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-cluster-v17.mjs',
   ...['summit-g9','cluster-v16'].map(n=>'tiplinks/'+n+'.generated.mjs'),
@@ -119,7 +121,9 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const {clusterData:preservation}=await import('../dist/tiplinks/cluster-v15.generated.mjs');
  const {clusterData:seam}=await import('../dist/tiplinks/cluster-v16.generated.mjs');
  const {clusterData:standard}=await import('../dist/tiplinks/cluster-v17.generated.mjs');
- assert.deepEqual(standard.admitted,manifest.tipLinksAdmission);assert.equal(standard.packages.length,6);
+ const {clusterData:front}=await import('../dist/tiplinks/cluster-v18.generated.mjs');
+ assert.deepEqual(front.admitted,manifest.tipLinksAdmission);assert.equal(front.packages.length,9);assert.equal(standard.packages.length,6);
+ for(const k of ['packages','artifacts','admitted'])assert.deepEqual(front[k].slice(0,6),standard[k]);
  assert.equal(seam.packages.length,6);assert.equal(preservation.packages.length,6);assert.equal(integration.packages.length,6);assert.equal(fairway.packages.length,6);assert.equal(six.packages.length,6);assert.equal(character.packages.length,6);
  assert.deepEqual(six.packages[1],character.packages[1]);assert.deepEqual(six.artifacts[1],character.artifacts[1]);
  const sixSource=await import('../dist/tiplinks/opening-six-landforms-v1.mjs');

@@ -22,6 +22,7 @@ import {sources as integrationSources,geometryFor as integrationGeometry,revisio
 import {sources as preservationSources,geometryFor as preservationGeometry,revisionNames as preservationNames} from '../tiplinks/architectural-integration-v12.mjs';
 import {sources as seamSources,geometryFor as seamGeometry,revisionNames as seamNames} from '../tiplinks/architectural-integration-v13.mjs';
 import {sources as standardSources,geometryFor as standardGeometry,revisionNames as standardNames} from '../tiplinks/architectural-standard-v14.mjs';
+import {newSources as frontSources,geometryFor as frontGeometry,revisionNames as frontNames} from '../tiplinks/front-nine.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
 import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
@@ -74,6 +75,7 @@ const preservationAdmission=integrationData.admitted.map((a,i)=>i===2?summitPres
 const summitSeam=await compileLabs([seamSources[2]],{geometryFor:seamGeometry});
 const seamAdmission=preservationAdmission.map((a,i)=>i===2?summitSeam.admitted[0]:a);
 const standardData=await compileLabs(standardSources,{geometryFor:standardGeometry});
+const frontData=await compileLabs(frontSources,{geometryFor:frontGeometry});
 if(!Course.same(standardData.admitted[2],summitSeam.admitted[0]))throw Error("Approved Summit admission changed");
 if(atlanticData.packages[0].manifestSha256!=='eb059abf1bf3d590b63df1b82796bf288c12b992f73ae26c9a02a1145abc6a60')throw Error('Previously approved Hole 6 changed');
 if(climbData.packages[0].manifestSha256!=='2da0a7a444caefa84cc33ac040275b3477f4952c0dd76f93549d5ef2618a9290')throw Error('Previously approved Hole 5 changed');
@@ -311,13 +313,23 @@ for(const name of ['architectural-standard-v14','architectural-standard-cluster-
 }
 await writeFile(join(dist,'lab/main-tiplinks-cluster-v17.mjs'),fairwayV13.replaceAll('cluster-v13.generated.mjs','cluster-v17.generated.mjs').replaceAll('fairway-coastal-cluster-v2.mjs','architectural-standard-cluster-v14.mjs'));
 
+// V18 adds only H7–9; retain every V17 package and controller byte.
+for(const [i,name] of frontNames.entries())await writeFile(join(dist,'tiplinks/'+name+'.generated.mjs'),js('data',{packages:[frontData.packages[i]],artifacts:[frontData.artifacts[i]],admitted:[frontData.admitted[i]]}));
+await writeFile(join(dist,'tiplinks/cluster-v18.generated.mjs'),"import {clusterData as prev} from './cluster-v17.generated.mjs';\n"+frontNames.map((name,i)=>"import {data as h"+i+"} from './"+name+".generated.mjs';").join('\n')+"\nexport const clusterData={packages:[...prev.packages,...h0.packages,...h1.packages,...h2.packages],artifacts:[...prev.artifacts,...h0.artifacts,...h1.artifacts,...h2.artifacts],admitted:[...prev.admitted,...h0.admitted,...h1.admitted,...h2.admitted]};\n");
+for(const name of ['front-nine','front-nine-cluster']){
+ let source=await readFile(join(root,'tiplinks',name+'.mjs'),'utf8');
+ for(const [a,b] of Object.entries({'opening':'opening-g2','opening-six-landforms-paint':'opening-six-landforms-paint-v1','cluster-world':'cluster-world-v1','coastal-landscape':'coastal-landscape-v2','landform-character-paint':'landform-character-paint-v2'}))source=source.replaceAll("'./"+a+".mjs'","'./"+b+".mjs'");
+ await writeFile(join(dist,'tiplinks',name+'.mjs'),source);
+}
+await writeFile(join(dist,'lab/main-tiplinks-cluster-v18.mjs'),fairwayV13.replaceAll('cluster-v13.generated.mjs','cluster-v18.generated.mjs').replaceAll('fairway-coastal-cluster-v2.mjs','front-nine-cluster.mjs'));
+
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Opening Six · Architectural Standard V1.4')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v17.mjs"')
+ .replace('Playable Preview · V0.2B.6','Front Nine · Completion V0.1')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v18.mjs"')
  .replace('../lab/lab.css','../lab/lab-tiplinks-v2.css')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
- .replace('Two synthetic validation holes. Practice only.','Play Holes 1–6 on one continuous links landscape. Independent practice.')
+ .replace('Two synthetic validation holes. Practice only.','Play Holes 1–9 on one continuous links landscape. Independent practice.')
  .replace('Choose a test hole','Choose a hole')
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
@@ -332,5 +344,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:standardData.admitted,sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...frontData.admitted],sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');
