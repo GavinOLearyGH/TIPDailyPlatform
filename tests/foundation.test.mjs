@@ -62,6 +62,7 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const expected=[
   ...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-v06/'+n),'tiplinks/routing-v06.mjs','tiplinks/routing-v06-study.mjs',
   ...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-v07/'+n),'tiplinks/southern-ridge-v07.mjs','tiplinks/routing-v07.mjs','tiplinks/routing-v07-study.mjs',
+  'tiplinks/atlantic-shelf-v01.mjs','tiplinks/atlantic-shelf-cluster-v01.mjs','tiplinks/routing-v08.mjs','tiplinks/atlantic-shelf-hole11-g1.generated.mjs','tiplinks/cluster-v28.generated.mjs','lab/main-tiplinks-hole11.mjs','tiplinks-hole11/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-h11/'+n),
   'tiplinks/return-atlantic-v01.mjs','tiplinks/return-atlantic-cluster-v01.mjs','tiplinks/return-atlantic-g1.generated.mjs','tiplinks/cluster-v27.generated.mjs','lab/main-tiplinks-hole10.mjs','tiplinks-hole10/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-h10/'+n),
   ...Array.from({length:9},(_,i)=>'tiplinks/bunker-hole-'+(i+1)+'-g1.generated.mjs'),'tiplinks/cluster-v23.generated.mjs','tiplinks/bunker-architecture-v10.mjs','tiplinks/bunker-architecture-cluster-v10.mjs','lab/main-tiplinks-bunkers.mjs','tiplinks-bunkers/index.html',
   ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate-bunkers/'+n),

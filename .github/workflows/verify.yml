@@ -103,5 +103,13 @@ jobs:
         with:
           name: tiplinks-hole10-review
           path: hole10-views/
+      - name: Hole 11 mobile connected landscape and revised routing
+        run: node tests/atlantic-shelf-browser.mjs
+        env:
+          HOLE11_SCREENSHOTS: hole11-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-hole11-review
+          path: hole11-views/
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser
