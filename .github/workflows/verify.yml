@@ -32,6 +32,14 @@ jobs:
       - run: npm run build
       - run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install --with-deps chromium
+      - name: Summit rear fringe browser comparison
+        run: node tests/tiplinks-seam-browser.mjs
+        env:
+          SEAM_SCREENSHOTS: seam-recovery-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: summit-rear-fringe-views
+          path: seam-recovery-views/
       - run: npm run test:terrain-browser
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser

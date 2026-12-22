@@ -60,6 +60,8 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['summit-g9','cluster-v16'].map(n=>'tiplinks/'+n+'.generated.mjs'),
+  ...['architectural-integration-v13','architectural-integration-cluster-v13'].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-cluster-v16.mjs',
   ...['summit-g8','cluster-v15'].map(n=>'tiplinks/'+n+'.generated.mjs'),
   ...['architectural-integration-v12','architectural-integration-cluster-v12'].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-cluster-v15.mjs',
   ...['opening-g8','ascent-g9','summit-g7','descent-g7','long-climb-g5','atlantic-window-g5','cluster-v14'].map(n=>'tiplinks/'+n+'.generated.mjs'),
@@ -113,7 +115,8 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const {clusterData:fairway}=await import('../dist/tiplinks/cluster-v13.generated.mjs');
  const {clusterData:integration}=await import('../dist/tiplinks/cluster-v14.generated.mjs');
  const {clusterData:preservation}=await import('../dist/tiplinks/cluster-v15.generated.mjs');
- assert.deepEqual(preservation.admitted,manifest.tipLinksAdmission);assert.equal(preservation.packages.length,6);assert.equal(integration.packages.length,6);assert.equal(fairway.packages.length,6);assert.equal(six.packages.length,6);assert.equal(character.packages.length,6);
+ const {clusterData:seam}=await import('../dist/tiplinks/cluster-v16.generated.mjs');
+ assert.deepEqual(seam.admitted,manifest.tipLinksAdmission);assert.equal(seam.packages.length,6);assert.equal(preservation.packages.length,6);assert.equal(integration.packages.length,6);assert.equal(fairway.packages.length,6);assert.equal(six.packages.length,6);assert.equal(character.packages.length,6);
  assert.deepEqual(six.packages[1],character.packages[1]);assert.deepEqual(six.artifacts[1],character.artifacts[1]);
  const sixSource=await import('../dist/tiplinks/opening-six-landforms-v1.mjs');
  for(let i=0;i<6;i++)if(i!==1)assert.notEqual(six.packages[i].manifestSha256,character.packages[i].manifestSha256);
@@ -129,6 +132,12 @@ test('artifact contains only expected static preview files (only pinned lab engi
  for(const [i,src] of sixSource.sources.entries())assert.equal(six.artifacts[i][1],canonicalJSON(sixSource.geometryFor(src)));
  const fairwaySource=await import('../dist/tiplinks/fairway-coastal-v2.mjs');
  for(const [i,src] of fairwaySource.sources.entries()){assert.equal(fairway.artifacts[i][1],canonicalJSON(fairwaySource.geometryFor(src)));assert.deepEqual(fairway.packages[i].manifest.holes[0].pins,six.packages[i].manifest.holes[0].pins);}
+ const seamSource=await import('../dist/tiplinks/architectural-integration-v13.mjs');
+ for(const [i,src] of seamSource.sources.entries()){
+  assert.equal(seam.artifacts[i][1],canonicalJSON(seamSource.geometryFor(src)));
+  if(i!==2){assert.deepEqual(seam.packages[i],preservation.packages[i]);assert.deepEqual(seam.artifacts[i],preservation.artifacts[i]);assert.deepEqual(seam.admitted[i],preservation.admitted[i]);}
+  else {assert.notEqual(seam.packages[i].manifestSha256,preservation.packages[i].manifestSha256);assert.deepEqual(seam.packages[i].manifest.holes[0].pins,preservation.packages[i].manifest.holes[0].pins);}
+ }
  const preservationSource=await import('../dist/tiplinks/architectural-integration-v12.mjs');
  for(const [i,src] of preservationSource.sources.entries()){
   assert.equal(preservation.artifacts[i][1],canonicalJSON(preservationSource.geometryFor(src)));
