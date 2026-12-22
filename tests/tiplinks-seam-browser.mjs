@@ -35,10 +35,15 @@ try{
     const gl=canvas.getContext('webgl'),pix=new Uint8Array(4*canvas.width*canvas.height);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pix);
     let bright=0;for(let j=0;j<pix.length;j+=4)if(pix[j]+pix[j+1]+pix[j+2]>100)bright++;
     if(bright<canvas.width*canvas.height*.5||!cam.eye.every(Number.isFinite))throw Error('Non-rendering rear fringe camera '+version+'/'+i);
-    const png=canvas.toDataURL('image/png');images.push(png);
-    const img=new Image();img.src=png;await img.decode();
+    // Copy WebGL pixels directly. The preview's CSP disallows loading data
+    // URLs as images, and the default WebGL framebuffer is transient.
+    const copy=document.createElement('canvas');copy.width=canvas.width;copy.height=canvas.height;
+    const bytes=new Uint8ClampedArray(pix.length),stride=4*canvas.width;
+    for(let y=0;y<canvas.height;y++)bytes.set(pix.subarray(y*stride,(y+1)*stride),(canvas.height-1-y)*stride);
+    copy.getContext('2d').putImageData(new ImageData(bytes,canvas.width,canvas.height),0,0);
+    images.push(copy.toDataURL('image/png'));
     ctx.fillStyle='#15261c';ctx.fillText('V1.'+version.slice(1)+' · '+['Rear, toward pin','Rear-left, toward pin','Rear-right, toward pin','Rear, across dune join'][i],col*400+5,i*580+21);
-    ctx.drawImage(img,col*400+5,i*580+28,390,540);
+    ctx.drawImage(copy,col*400+5,i*580+28,390,540);
     positions.push({version,angle,turn,x,z,lie:a.course.surface(x,z),distanceFt:Math.hypot(x-pin.x,z-pin.z)/.3048,bandDistance:edgeDistance([x,z],ring)});
    }
    canvas.getContext('webgl').getExtension('WEBGL_lose_context')?.loseContext();
