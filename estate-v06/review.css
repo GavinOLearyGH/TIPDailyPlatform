@@ -1,0 +1,24 @@
+#routing-overlay{position:absolute;inset:0;pointer-events:none}
+#export-plan{margin:6px 3px 0;min-height:44px}
+#routes-toggle{display:flex;align-items:center;gap:6px;padding:4px}
+#show-routes{width:20px;height:20px;accent-color:#193d31}
+.stage[data-view=plan] .map-legend{display:none}
+.stage[data-view=plan] .scene-label{top:8px}
+
+.routing-study{margin-top:28px;padding:20px;background:#f6f4eb;border:1px solid #ccd2c6;border-radius:12px}
+.routing-study h2{margin:0 0 8px}
+.route-table-wrap{overflow-x:auto}
+.routing-study table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.routing-study th,.routing-study td{text-align:left;padding:10px 8px;border-bottom:1px solid #d4d9cf;white-space:nowrap}
+.routing-study th{color:#244333}
+.routing-study p{color:#44594c}
+#study-toggle{display:flex;align-items:center;gap:8px;padding:6px 4px;min-height:44px;font-size:14px}
+#study-toggle[hidden]{display:none}
+#show-study{width:20px;height:20px;accent-color:#193d31}
+#study-hole{max-width:100%;min-height:42px;font:inherit;padding:6px;border:1px solid #a7b6a2;border-radius:6px;color:#17392e;background:#fff}
+#profile{display:block;width:100%;height:190px;margin:10px 0 4px;border-radius:8px;border:1px solid #ccd2c6}
+.profile-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.profile-metrics div{padding:8px 10px;background:#e8ebdf;border-radius:6px}
+.profile-metrics dt{color:#52665a;font-size:12px}
+.profile-metrics dd{margin:3px 0 0;font-weight:700;font-size:14px}
+#inspect-tee,#inspect-green{min-height:44px;margin:3px 4px 3px 0}

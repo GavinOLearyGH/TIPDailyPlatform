@@ -79,5 +79,13 @@ jobs:
         with:
           name: estate-v05-review
           path: estate-v05-views/
+      - name: Routing Master Plan V0.6 mobile review
+        run: node tests/routing-v06-browser.mjs
+        env:
+          ROUTING_SCREENSHOTS: routing-v06-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: routing-v06-review
+          path: routing-v06-views/
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser
