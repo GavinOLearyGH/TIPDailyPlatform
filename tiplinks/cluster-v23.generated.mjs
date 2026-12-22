@@ -1,0 +1,11 @@
+import {data as h0} from './bunker-hole-1-g1.generated.mjs';
+import {data as h1} from './bunker-hole-2-g1.generated.mjs';
+import {data as h2} from './bunker-hole-3-g1.generated.mjs';
+import {data as h3} from './bunker-hole-4-g1.generated.mjs';
+import {data as h4} from './bunker-hole-5-g1.generated.mjs';
+import {data as h5} from './bunker-hole-6-g1.generated.mjs';
+import {data as h6} from './bunker-hole-7-g1.generated.mjs';
+import {data as h7} from './bunker-hole-8-g1.generated.mjs';
+import {data as h8} from './bunker-hole-9-g1.generated.mjs';
+const holes=[h0,h1,h2,h3,h4,h5,h6,h7,h8];
+export const clusterData=Object.fromEntries(['packages','artifacts','admitted'].map(k=>[k,holes.flatMap(h=>h[k])]));
