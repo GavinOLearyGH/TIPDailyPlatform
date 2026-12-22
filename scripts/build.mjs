@@ -1,3 +1,4 @@
+import {versionHeadlandPreview} from './headland-preview-v11.mjs';
 import {readFile, writeFile, mkdir, cp, readdir, rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -435,6 +436,7 @@ for(const p of ['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','rev
  content=content.replaceAll('cluster-v23.generated.mjs','cluster-v24.generated.mjs').replaceAll('bunker-architecture-cluster-v10.mjs','headland-architecture-cluster-v01.mjs').replaceAll('../tiplinks-bunkers/','../tiplinks-headland/').replaceAll('BUNKER ARCHITECTURE V1.0','SUMMIT & HEADLAND REFINEMENT V1.0').replaceAll('Bunker Architecture V1.0','Summit & Headland Refinement V1.0').replaceAll('TIPLinks-Bunker-Architecture-V1.0.png','TIPLinks-Summit-Headland-Refinement-V1.0.png').replace("import {playableHeight,coastX} from '../tiplinks/atlantic-v04-terrain.mjs';","import {coastX} from '../tiplinks/atlantic-v04-terrain.mjs';\nimport {estateHeight as playableHeight} from '../tiplinks/headland-terrain-v01.mjs';");
  await writeFile(join(dist,'estate-headland',p),content);
 }
+await versionHeadlandPreview(dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){

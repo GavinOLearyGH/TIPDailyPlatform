@@ -9,7 +9,7 @@ try{
  browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce',acceptDownloads:true,serviceWorkers:'block'});
  const p=await ctx.newPage(),errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:'))external.push(r.url())});
- await p.goto(base+'tiplinks-headland/');
+ await p.goto(base+'tiplinks-headland-v11/');
  await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
  assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
  assert.equal(await p.locator('.hole-choice').count(),9);
@@ -24,9 +24,9 @@ try{
  await strike('4 Hybrid','80',1);assert.equal(await p.locator('#lie').textContent(),'Green');assert.equal(await p.locator('#next-hole').isVisible(),false);
  assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'9');
  console.log('PASS actual H6 elevated-tee shot onto approved green');
- await p.goto(base+'estate-headland/');await p.waitForFunction(()=>document.documentElement.dataset.terrainState==='ready',{},{timeout:90000});
+ await p.goto(base+'estate-headland-v11/');await p.waitForFunction(()=>document.documentElement.dataset.terrainState==='ready',{},{timeout:90000});
  assert.equal(await p.locator('#map').isVisible(),true);assert.equal(await p.locator('#viewpoint option[value^="h"][value$="-tee"]').count(),18);assert.equal(await p.locator('#viewpoint option[value^="h"][value$="-green"]').count(),18);
- const downloadPromise=p.waitForEvent('download');await p.locator('#export-plan').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'TIPLinks-Summit-Headland-Refinement-V1.0.png');assert.equal(await download.failure(),null);
+ const downloadPromise=p.waitForEvent('download');await p.locator('#export-plan').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'TIPLinks-Summit-Headland-Refinement-V1.1.png');assert.equal(await download.failure(),null);
  await p.locator('#aerial').click();await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='aerial',{},{timeout:120000});assert.equal(await p.locator('#routing-overlay').isVisible(),true);
  await p.locator('#show-routes').uncheck();await p.locator('#routing-overlay').waitFor({state:'hidden'});
  await p.locator('#viewpoint').selectOption('h18-tee');await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='ground',{},{timeout:90000});assert.match(await p.locator('#scene-label').textContent(),/18 · Proposed tee/);

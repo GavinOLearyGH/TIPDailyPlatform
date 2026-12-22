@@ -14,4 +14,4 @@ The new tee is (-6, -6) m in the existing Hole 6 frame, on the approach from Hol
 
 The package compiler uses the unchanged Course Data Contract 1.0.0, engine 0.1.0 and provider. No changed gameplay calibration or UI mechanics. Use the existing review progression and connected renderer with a versioned estate-ground function. The active course physics continues to use only the admitted local geometry. The downloadable estate plan uses the exact same current fields; no back-nine geometry admitted.
 
-Review: `/TIPDailyPlatform/tiplinks-headland/` and `/TIPDailyPlatform/estate-headland/`. Retain `tiplinks-bunkers/` as a previous version.
+Review: `/TIPDailyPlatform/tiplinks-headland-v11/` and `/TIPDailyPlatform/estate-headland-v11/`. Retain `tiplinks-bunkers/` as a previous version.
