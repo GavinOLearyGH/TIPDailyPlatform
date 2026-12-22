@@ -63,5 +63,13 @@ jobs:
       - run: node tests/estate-review-browser.mjs
       - run: node tests/bunker-architecture-browser.mjs
       - run: node tests/headland-architecture-browser.mjs
+      - name: Atlantic ridge mobile tee and estate visual review
+        run: node tests/atlantic-ridge-browser.mjs
+        env:
+          RIDGE_SCREENSHOTS: atlantic-ridge-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlantic-ridge-review
+          path: atlantic-ridge-views/
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser

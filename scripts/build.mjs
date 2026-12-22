@@ -1,3 +1,4 @@
+import {publishAtlanticRidge} from './atlantic-ridge-preview-v10.mjs';
 import {versionHeadlandPreview} from './headland-preview-v11.mjs';
 import {readFile, writeFile, mkdir, cp, readdir, rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -437,6 +438,7 @@ for(const p of ['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','rev
  await writeFile(join(dist,'estate-headland',p),content);
 }
 await versionHeadlandPreview(dist);
+await publishAtlanticRidge(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
