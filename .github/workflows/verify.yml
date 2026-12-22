@@ -71,5 +71,13 @@ jobs:
         with:
           name: atlantic-ridge-review
           path: atlantic-ridge-views/
+      - name: Expanded estate V0.5 mobile terrain review
+        run: node tests/estate-expansion-browser.mjs
+        env:
+          ESTATE_SCREENSHOTS: estate-v05-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: estate-v05-review
+          path: estate-v05-views/
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser

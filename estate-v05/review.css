@@ -1,0 +1,14 @@
+#routing-overlay{position:absolute;inset:0;pointer-events:none}
+#export-plan{margin:6px 3px 0;min-height:44px}
+#routes-toggle{display:flex;align-items:center;gap:6px;padding:4px}
+#show-routes{width:20px;height:20px;accent-color:#193d31}
+.stage[data-view=plan] .map-legend{display:none}
+.stage[data-view=plan] .scene-label{top:8px}
+
+.routing-study{margin-top:28px;padding:20px;background:#f6f4eb;border:1px solid #ccd2c6;border-radius:12px}
+.routing-study h2{margin:0 0 8px}
+.route-table-wrap{overflow-x:auto}
+.routing-study table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.routing-study th,.routing-study td{text-align:left;padding:10px 8px;border-bottom:1px solid #d4d9cf;white-space:nowrap}
+.routing-study th{color:#244333}
+.routing-study p{color:#44594c}

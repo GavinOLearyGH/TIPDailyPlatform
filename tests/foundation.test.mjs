@@ -66,6 +66,8 @@ test('artifact contains only expected static preview files (only pinned lab engi
   ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate-headland/'+n),
   'tiplinks/headland-tee-g2.generated.mjs','tiplinks/cluster-v24-1.generated.mjs','tiplinks/headland-architecture-v11.mjs','tiplinks/headland-architecture-cluster-v11.mjs','lab/main-tiplinks-headland-v11.mjs','tiplinks-headland-v11/index.html',
   ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate-headland-v11/'+n),
+  ...['estate-expansion-v05','estate-expansion-world-v05','estate-expansion-cluster-v05','estate-expansion-coast-v05','routing-v05','routing-v05-study'].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-estate-v05.mjs','tiplinks-estate-v05/index.html',
+  ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-v05/'+n),
   'tiplinks/atlantic-ridge-terrain-v10.mjs','tiplinks/atlantic-ridge-world-v10.mjs','tiplinks/atlantic-ridge-cluster-v10.mjs','lab/main-tiplinks-ridge.mjs','tiplinks-ridge/index.html',
   ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','review.css','proposed.generated.mjs'].map(n=>'estate-ridge/'+n),
   'lab/review-progression.mjs','lab/main-tiplinks-review.mjs','tiplinks-review/index.html',
