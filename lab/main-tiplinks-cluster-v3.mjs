@@ -2,7 +2,7 @@ import {mountProductHeader} from '../vendor/tipcore/components/product-menu/prod
 import {labData} from './data.generated.mjs';
 const connected=/\/connected\/(?:index\.html)?$/.test(location.pathname);
 const opening=/\/tiplinks\/(?:index\.html)?$/.test(location.pathname);
-let buildConnectedView,tiplinksPlan;
+let buildConnectedView,tiplinksPlan,tiplinksFlagMount,flagIdentity;
 import {createLabCatalog,ENGINE} from '../construction/provider.mjs';
 import {createRenderer,makeAtlas,createRound,Controls,Physics,Execution,ClubLie,ShortGame,ShotHUD,ViewControls,Wind,canPlayShortShot,estimateShortCarry,fullBag} from '../engine/releases/0.1.0/index.mjs';
 import {swingClock,fitPull,wrapHeading,frameClock} from '../gameplay/swing.mjs';
@@ -107,7 +107,7 @@ function shotGridVisible(b=ball()){return active.course.surface(b.x,b.z)==='gree
 function render(b=ball(),now=performance.now(),tick=clockTick){
  if(!renderer||contextLost||!active)return;
  lastRender=now;
- if(view==='plan'){canvas.dataset.flightTrailPoints='0';drawFullPlan(b);return}
+ if(view==='plan'){flagIdentity?.hide();canvas.dataset.flightTrailPoints='0';drawFullPlan(b);return}
  const course=active.course,p=pin(),isPutt=putting(),near=shotGridVisible(b),gridTime=reduced.matches?0:now;
  let camera;
  if(view==='green'||view==='flyover'){
@@ -120,7 +120,7 @@ function render(b=ball(),now=performance.now(),tick=clockTick){
   else camera=flyoverCamera(course,tour.path,1,aspect);
   canvas.dataset.flightTrailPoints='0';
   renderer.frame({...camera,ball:b,pin:p,time:gridTime,greenGrid:view==='green',gridRegion,puttingView:!!tour.near});
-  hideMarkers();drawSlopes();return;
+  flagIdentity?.draw(renderer,camera,p,b);hideMarkers();drawSlopes();return;
  }
  camera=shotViewCamera({ball:b,visible:renderer.ballPosition(b),ground:course.ground,heading,putting:isPutt,
   active:animating,previous:shotCameraState,elapsed:(now-shotCameraTime)/1000});
@@ -131,6 +131,7 @@ function render(b=ball(),now=performance.now(),tick=clockTick){
  const flightTrail=animating?trajectory:[];
  canvas.dataset.flightTrailPoints=String(flightTrail.length);
  const opacity=renderer.frame({...camera,ball:b,pin:p,aim:animating?null:{...aim,near:isPutt},trail:flightTrail,orangeTrail,greenGrid:near&&!animating,gridRegion,puttingView:isPutt,time:gridTime,flying:animating});
+ flagIdentity?.draw(renderer,camera,p,b);
  // The shot renderer has priority. The miniature plan and wind HUD need
  // only a 10Hz refresh; avoid per-frame DOM projection and large 2D copies.
  if(animating){if(now-lastMapRender>=100){updateMap(b);updateWind(tick);lastMapRender=now}return}
@@ -204,7 +205,7 @@ function expand(value){
 function cleanup(){
  generation++;cancelAnimationFrame(animationId);swing=null;drag=null;turnDrag=null;keyStarted=undefined;charge=0;animating=false;contextLost=false;facePulse=null;trajectory=[];mapTrail=[];orangeTrail=false;anchor=null;shotCameraState=null;shotCameraTime=0;lastMapRender=0;view='shot';tour=null;
  const old=el('course-view'),gl=old.dataset.initialized==='true'?old.getContext('webgl'):null,fresh=old.cloneNode(false);
- delete fresh.dataset.initialized;old.replaceWith(fresh);renderer=null;gridRegion=null;gl?.getExtension('WEBGL_lose_context')?.loseContext();expand(false);active=null;
+ flagIdentity?.dispose();flagIdentity=null;delete fresh.dataset.initialized;old.replaceWith(fresh);renderer=null;gridRegion=null;gl?.getExtension('WEBGL_lose_context')?.loseContext();expand(false);active=null;
 }
 function initRenderer(){
  canvas=el('course-view');atlas=makeAtlas(active.course);
@@ -214,9 +215,10 @@ function initRenderer(){
  gridRegion=greenGridRegion(course,pin());
  const scene=connected||opening?buildConnectedView(active,catalog):undefined;
  renderer=createRenderer(canvas,scene?.renderCourse??active.course,scene?makeAtlas(course,scene):atlas,scene,{sky:lastSetup.precipitation==='wet'?'rain':'clear',day:'2027-03-14'},{flagColor:active.geometry.flagColor});
+ if(opening&&tiplinksFlagMount)flagIdentity=tiplinksFlagMount(canvas,scene);
  canvas.dataset.initialized='true';
  if(scene)canvas.dataset.landscapeLayers=String(scene.layers.length);
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(e.target!==el('course-view'))return;contextLost=true;animating=false;cancelSwing();document.documentElement.dataset.labState='error';text('shot-status','Graphics context lost. Reset the hole to restart practice.')});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(e.target!==el('course-view'))return;contextLost=true;flagIdentity?.hide();animating=false;cancelSwing();document.documentElement.dataset.labState='error';text('shot-status','Graphics context lost. Reset the hole to restart practice.')});
  bindCanvas();
 }
 function idleFrame(now){
@@ -366,4 +368,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&bu
 // The connected proof selects only the two sealed packages by pathname.
  // Shared/mobile link decorations are inert; never use query or fragment
  // values to select a course, hole, pin, mode or configuration.
-try{if(!connected&&!opening&&(location.search||location.hash))throw Error('Unsupported lab route');if(opening){const [{clusterData},world,plan]=await Promise.all([import('../tiplinks/cluster-v2.generated.mjs'),import('../tiplinks/cluster-v2.mjs'),import('../tiplinks/plan-v2.mjs')]);tiplinksPlan=plan.drawProportionalShotMap;el('plan-overlay').classList.add('true-scale-plan');for(const pkg of clusterData.packages){const src=world.sources.find(s=>s.holeId===pkg.manifest.holes[0]?.holeId);if(!src||pkg.manifest.packageVersion!==src.packageVersion||pkg.manifest.holes[0].geometryRevision!==src.geometryRevision)throw Error('TIPLinks geometry and landscape revisions differ')}buildConnectedView=world.clusterView;catalog=await createLabCatalog(clusterData)}else if(connected){const [{connectedData},world]=await Promise.all([import('../connected/data.generated.mjs'),import('../connected/world.mjs')]);buildConnectedView=world.connectedView;catalog=await createLabCatalog(connectedData)}else catalog=await createLabCatalog(labData);selectCards();choose(catalog.list[0].slug);text('setup-status',opening?'Validated · Shared TIPLinks estate · Independent practice':connected?'Validated · Shared terrain · Independent practice':'Validated · Engine 0.1.0 · In-memory practice');document.documentElement.dataset.labState='ready'}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}
+try{if(!connected&&!opening&&(location.search||location.hash))throw Error('Unsupported lab route');if(opening){const [{clusterData},world,plan,flags]=await Promise.all([import('../tiplinks/cluster-v3.generated.mjs'),import('../tiplinks/cluster-v3.mjs'),import('../tiplinks/plan-v2.mjs'),import('../tiplinks/flag-identity-v1.mjs')]);tiplinksFlagMount=flags.mountFlagIdentity;tiplinksPlan=plan.drawProportionalShotMap;el('plan-overlay').classList.add('true-scale-plan');for(const pkg of clusterData.packages){const src=world.sources.find(s=>s.holeId===pkg.manifest.holes[0]?.holeId);if(!src||pkg.manifest.packageVersion!==src.packageVersion||pkg.manifest.holes[0].geometryRevision!==src.geometryRevision)throw Error('TIPLinks geometry and landscape revisions differ')}buildConnectedView=world.clusterView;catalog=await createLabCatalog(clusterData)}else if(connected){const [{connectedData},world]=await Promise.all([import('../connected/data.generated.mjs'),import('../connected/world.mjs')]);buildConnectedView=world.connectedView;catalog=await createLabCatalog(connectedData)}else catalog=await createLabCatalog(labData);selectCards();choose(catalog.list[0].slug);text('setup-status',opening?'Validated · Shared TIPLinks estate · Independent practice':connected?'Validated · Shared terrain · Independent practice':'Validated · Engine 0.1.0 · In-memory practice');document.documentElement.dataset.labState='ready'}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}
