@@ -55,3 +55,6 @@ h1,h2,p{margin:0}h1{font-size:1.8rem;line-height:1.15;letter-spacing:-.035em}h2{
 @media(max-height:460px) and (orientation:landscape){#course-view{height:max(290px,calc(100svh - 104px));min-height:290px}.game-hud{grid-template-rows:auto minmax(46px,18%) minmax(0,1fr) auto;gap:3px}.stage.expanded #course-view{height:100%;min-height:0}.shot-selectors{display:flex;align-items:end;max-width:65%}#strike-panel{bottom:33%;width:min(220px,45%)}/* In short landscape, the right rail may extend alongside (never over) the bottom controls. */
 .view-tools{grid-row:3 / 5}.right-view-tools{gap:3px}.shot-controls{padding-right:calc(var(--rail) + 6px)}}
 body.game-expanded{overflow:hidden}
+
+/* TIPLinks only: keep the return button outside the proportional drawing. */
+#plan-overlay.true-scale-plan{grid-template-rows:minmax(0,1fr) auto}#plan-overlay.true-scale-plan #hole-plan{min-width:0;min-height:0}
