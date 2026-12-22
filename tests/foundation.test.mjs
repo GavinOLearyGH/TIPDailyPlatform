@@ -61,6 +61,7 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
   ...['tiplinks/index.html','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/data.generated.mjs','tiplinks/data-g2.generated.mjs','tiplinks/opening-g2.mjs','lab/main-tiplinks-g2.mjs','lab/main-tiplinks-cluster-v4.mjs','tiplinks/ascent.mjs','tiplinks/ascent-g2.mjs','tiplinks/cluster.mjs','tiplinks/cluster-v4.mjs','tiplinks/cluster-v4.generated.mjs','tiplinks/ascent-g2.generated.mjs','tiplinks/plan-v2.mjs','lab/lab-tiplinks-v2.css','tiplinks/summit.mjs','tiplinks/summit-g1.mjs','tiplinks/summit-g1.generated.mjs','tiplinks/flag-identity.mjs','tiplinks/flag-identity-v1.mjs','tiplinks/descent.mjs','tiplinks/descent-g1.mjs','tiplinks/descent-g1.generated.mjs'],
+  ...['tiplinks/green-architecture-v1.mjs','tiplinks/cluster-v6.generated.mjs','tiplinks/opening-g4.generated.mjs','tiplinks/ascent-g4.generated.mjs','tiplinks/summit-g3.generated.mjs','tiplinks/descent-g3.generated.mjs','lab/main-tiplinks-cluster-v6.mjs'],
   ...['tiplinks/cluster-v5-base.mjs','tiplinks/ground-game-v1.mjs','tiplinks/ground-game-paint-v1.mjs','tiplinks/cluster-v5.generated.mjs','tiplinks/opening-g3.generated.mjs','tiplinks/ascent-g3.generated.mjs','tiplinks/summit-g2.generated.mjs','tiplinks/descent-g2.generated.mjs','lab/main-tiplinks-cluster-v5.mjs'],
   ...['connected/index.html','connected/world.mjs','connected/data.generated.mjs'],
   ...['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'].map(n=>'terrain/'+n),
@@ -84,7 +85,7 @@ test('artifact contains only expected static preview files (only pinned lab engi
  assert.equal(manifest.sha256['tiplinks/data-g2.generated.mjs'],manifest.sha256['tiplinks/data.generated.mjs']);
  assert.equal(manifest.sha256['tiplinks/opening-g2.mjs'],manifest.sha256['tiplinks/opening.mjs']);
  assert.equal(manifest.sha256['lab/main-tiplinks-g2.mjs'],manifest.sha256['lab/main-tiplinks-cluster-v4.mjs']);
- assert.equal(manifest.sha256['lab/main-tiplinks-cluster-v5.mjs'],manifest.sha256['lab/main.mjs']);
+ assert.equal(manifest.sha256['lab/main-tiplinks-cluster-v6.mjs'],manifest.sha256['lab/main.mjs']);
  assert.equal(manifest.sha256['lab/lab-tiplinks-v2.css'],manifest.sha256['lab/lab.css']);
  assert.equal((await read('dist/tiplinks/ascent-g2.mjs')).toString(),(await read('dist/tiplinks/ascent.mjs')).toString().replace("'./opening.mjs'","'./opening-g2.mjs'"));
 });
