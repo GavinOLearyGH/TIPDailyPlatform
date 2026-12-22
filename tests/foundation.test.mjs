@@ -60,6 +60,8 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['opening-g7','ascent-g8','summit-g6','descent-g6','long-climb-g4','atlantic-window-g4','cluster-v13'].map(n=>'tiplinks/'+n+'.generated.mjs'),
+  ...['fairway-coastal-v2','fairway-coastal-cluster-v2','fairway-coastal-vista-v2'].map(n=>'tiplinks/'+n+'.mjs'),'gameplay/green-guidance-v1.mjs','lab/main-tiplinks-cluster-v13.mjs',
   ...['tiplinks/ascent-g7.generated.mjs','tiplinks/cluster-v11.generated.mjs','tiplinks/landform-character-v2.mjs','tiplinks/landform-character-paint-v2.mjs','tiplinks/landform-character-cluster-v2.mjs','lab/main-tiplinks-cluster-v11.mjs'],
   ...['opening-g6','summit-g5','descent-g5','long-climb-g3','atlantic-window-g3','cluster-v12'].map(n=>'tiplinks/'+n+'.generated.mjs'),
   ...['opening-six-landforms','opening-six-landforms-paint','opening-six-landforms-cluster'].map(n=>'tiplinks/'+n+'-v1.mjs'),'lab/main-tiplinks-cluster-v12.mjs',
@@ -104,7 +106,8 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const {clusterData:integrated}=await import('../dist/tiplinks/cluster-v10.generated.mjs');
  const {clusterData:character}=await import('../dist/tiplinks/cluster-v11.generated.mjs');
  const {clusterData:six}=await import('../dist/tiplinks/cluster-v12.generated.mjs');
- assert.deepEqual(six.admitted,manifest.tipLinksAdmission);assert.equal(six.packages.length,6);assert.equal(character.packages.length,6);
+ const {clusterData:fairway}=await import('../dist/tiplinks/cluster-v13.generated.mjs');
+ assert.deepEqual(fairway.admitted,manifest.tipLinksAdmission);assert.equal(fairway.packages.length,6);assert.equal(six.packages.length,6);assert.equal(character.packages.length,6);
  assert.deepEqual(six.packages[1],character.packages[1]);assert.deepEqual(six.artifacts[1],character.artifacts[1]);
  const sixSource=await import('../dist/tiplinks/opening-six-landforms-v1.mjs');
  for(let i=0;i<6;i++)if(i!==1)assert.notEqual(six.packages[i].manifestSha256,character.packages[i].manifestSha256);
@@ -118,6 +121,8 @@ test('artifact contains only expected static preview files (only pinned lab engi
  const {canonicalJSON}=await import('../vendor/tipcore-course/course/1.0.0/index.mjs');
  const characterSource=await import('../dist/tiplinks/landform-character-v2.mjs');
  for(const [i,src] of sixSource.sources.entries())assert.equal(six.artifacts[i][1],canonicalJSON(sixSource.geometryFor(src)));
+ const fairwaySource=await import('../dist/tiplinks/fairway-coastal-v2.mjs');
+ for(const [i,src] of fairwaySource.sources.entries()){assert.equal(fairway.artifacts[i][1],canonicalJSON(fairwaySource.geometryFor(src)));assert.deepEqual(fairway.packages[i].manifest.holes[0].pins,six.packages[i].manifest.holes[0].pins);}
  assert.equal(character.artifacts[1][1],canonicalJSON(characterSource.geometryFor(characterSource.sources[1])));
  assert.equal(integrated.artifacts[1][1],canonicalJSON(integratedSource.geometryFor(integratedSource.sources[1])),'H2 integrated package matches authored geometry');
  assert.equal(current.artifacts.at(-1)[1],canonicalJSON(geometryFor(sources[0])),'deployed H5 geometry matches the authored revision');

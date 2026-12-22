@@ -17,6 +17,7 @@ import {sources as complexSources,geometryFor as complexGeometry,revisionNames a
 import {sources as integratedSources,geometryFor as integratedGeometry} from '../tiplinks/landscape-integration.mjs';
 import {sources as openingSixSources,geometryFor as openingSixGeometry,revisionNames as openingSixNames} from '../tiplinks/opening-six-landforms.mjs';
 import {sources as characterSources,geometryFor as characterGeometry} from '../tiplinks/landform-character.mjs';
+import {sources as fairwaySources,geometryFor as fairwayGeometry,revisionNames as fairwayNames} from '../tiplinks/fairway-coastal-v2.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
 import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
@@ -62,6 +63,7 @@ const complexData=await compileLabs(complexSources,{geometryFor:complexGeometry}
 const integratedData=await compileLabs([integratedSources[1]],{geometryFor:integratedGeometry});
 const characterData=await compileLabs([characterSources[1]],{geometryFor:characterGeometry});
 const openingSixData=await compileLabs(openingSixSources,{geometryFor:openingSixGeometry});
+const fairwayData=await compileLabs(fairwaySources,{geometryFor:fairwayGeometry});
 if(atlanticData.packages[0].manifestSha256!=='eb059abf1bf3d590b63df1b82796bf288c12b992f73ae26c9a02a1145abc6a60')throw Error('Previously approved Hole 6 changed');
 if(climbData.packages[0].manifestSha256!=='2da0a7a444caefa84cc33ac040275b3477f4952c0dd76f93549d5ef2618a9290')throw Error('Previously approved Hole 5 changed');
 const approvedGreenHashes=['ae994254930b3e7d71e1066f8024dfbdd35fe5ea969167890651ed7086846bf1','be417707ef064c100fb5746c2e2aa01e800a55928272d935468c0c3571488b7d','7b2385ddef65f880b32c7d6a4a465e3ea3c4e6e83f0d12b2ba98d21a007b250a','240a06b5af3ec5685f2f4a452af398fb8504e29c01107374e37a71ecb8f51525'];
@@ -235,14 +237,34 @@ for(const name of ['opening-six-landforms','opening-six-landforms-paint','openin
 }
 await writeFile(join(dist,'lab/main-tiplinks-cluster-v12.mjs'),currentMain.replaceAll('cluster-v9.generated.mjs','cluster-v12.generated.mjs').replaceAll('green-complex-cluster-v2.mjs','opening-six-landforms-cluster-v1.mjs'));
 
+// V13 is a new revision graph. Do not overwrite any earlier approved module.
+for(const [i,name] of fairwayNames.entries())await writeFile(join(dist,'tiplinks/'+name+'.generated.mjs'),js('data',{packages:[fairwayData.packages[i]],artifacts:[fairwayData.artifacts[i]],admitted:[fairwayData.admitted[i]]}));
+await writeFile(join(dist,'tiplinks/cluster-v13.generated.mjs'),fairwayNames.map((name,i)=>"import {data as h"+i+"} from './"+name+".generated.mjs';").join('\n')+"\nexport const clusterData={packages:[...h0.packages,...h1.packages,...h2.packages,...h3.packages,...h4.packages,...h5.packages],artifacts:[...h0.artifacts,...h1.artifacts,...h2.artifacts,...h3.artifacts,...h4.artifacts,...h5.artifacts],admitted:[...h0.admitted,...h1.admitted,...h2.admitted,...h3.admitted,...h4.admitted,...h5.admitted]};\n");
+for(const name of ['fairway-coastal-v2','fairway-coastal-cluster-v2','fairway-coastal-vista-v2']){
+ let source=await readFile(join(root,'tiplinks',name+'.mjs'),'utf8');
+ for(const [a,b] of Object.entries({'opening-six-landforms':'opening-six-landforms-v1','opening-six-landforms-paint':'opening-six-landforms-paint-v1','landform-character':'landform-character-v2','cluster-world':'cluster-world-v1','coastal-landscape':'coastal-landscape-v2','landform-character-paint':'landform-character-paint-v2'}))source=source.replaceAll("'./"+a+".mjs'","'./"+b+".mjs'");
+ await writeFile(join(dist,'tiplinks',name+'.mjs'),source);
+}
+await cp(join(root,'gameplay/green-guidance-v1.mjs'),join(dist,'gameplay/green-guidance-v1.mjs'));
+const update=(source,from,to)=>{if(!source.includes(from))throw Error('Missing V13 integration: '+from);return source.replace(from,to)};
+let fairwayV13=currentMain.replaceAll('cluster-v9.generated.mjs','cluster-v13.generated.mjs').replaceAll('green-complex-cluster-v2.mjs','fairway-coastal-cluster-v2.mjs');
+fairwayV13=update(fairwayV13,"import {flyoverPath,flyoverCamera,puttingGreenCamera,shotViewCamera}","import {nextShotRead,shotGreenGrid,nearGreenEdge} from '../gameplay/green-guidance-v1.mjs';\nimport {coastalFlyoverCamera} from '../tiplinks/fairway-coastal-cluster-v2.mjs';\nimport {flyoverPath,flyoverCamera,puttingGreenCamera,shotViewCamera}");
+fairwayV13=update(fairwayV13,'hint=caddieMessage(active.course,','hint=nextShotRead(active.course,active.geometry,');
+fairwayV13=update(fairwayV13,"return active.course.surface(b.x,b.z)==='green'||(!animating&&distance()<=10)","return shotGreenGrid(active.geometry,b,animating)");
+fairwayV13=update(fairwayV13,"summary(lastShot);updateHud();","summary(lastShot);");
+fairwayV13=update(fairwayV13,"  updateControls();render();lastClock=performance.now();animationId=requestAnimationFrame(idleFrame);","  updateHud();updateControls();render();lastClock=performance.now();animationId=requestAnimationFrame(idleFrame);");
+fairwayV13=update(fairwayV13,'camera=flyoverCamera(course,tour.path,progress,aspect);','camera=coastalFlyoverCamera(active.slot.localNumber,course,tour.path,progress,aspect);');
+fairwayV13=update(fairwayV13,"canvas.dataset.flightTrailPoints=String(flightTrail.length);","canvas.dataset.flightTrailPoints=String(flightTrail.length);canvas.dataset.greenGridVisible=String(near&&!animating);");
+await writeFile(join(dist,'lab/main-tiplinks-cluster-v13.mjs'),fairwayV13);
+
 await cp(join(dist,'lab/lab.css'),join(dist,'lab/lab-tiplinks-v2.css'));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Opening Six · Architectural Standard V1.0')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v12.mjs"')
+ .replace('Playable Preview · V0.2B.6','Fairway &amp; Coastal Architecture · V0.2')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v13.mjs"')
  .replace('../lab/lab.css','../lab/lab-tiplinks-v2.css')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
- .replace('Two synthetic validation holes. Practice only.','Play Holes 1–6 on one continuous landscape. Integrated green complexes and directional bunker faces. Independent practice.')
+ .replace('Two synthetic validation holes. Practice only.','Play Holes 1–6 on one continuous landscape. Shaped fairway corridors, integrated green complexes and an Atlantic panorama. Independent practice.')
  .replace('Choose a test hole','Choose a hole')
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
@@ -257,5 +279,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:openingSixData.admitted,sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:fairwayData.admitted,sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');

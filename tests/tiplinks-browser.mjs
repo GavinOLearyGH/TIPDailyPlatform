@@ -14,7 +14,7 @@ try{
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
   await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
-  assert.equal(await p.locator('.hole-choice').count(),6);assert.match(await p.locator('#setup .eyebrow').textContent(),/Opening Six.*Architectural Standard V1.0/);
+  assert.equal(await p.locator('.hole-choice').count(),6);assert.match(await p.locator('#setup .eyebrow').textContent(),/Fairway & Coastal Architecture.*V0.2/);
   assert.equal(await p.locator('[data-slug="tiplinks-hole-1"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#pin').inputValue(),'centre');
   console.log('PASS TIPLinks route, inert link metadata and default selection '+route);
@@ -24,7 +24,7 @@ try{
    await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption(second||third||fourth||fifth||sixth?'calm':'wsw');await p.locator('#pin').selectOption(second||third||fourth||fifth||sixth?'centre':'rear-right');await p.locator('#start').click();
    await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
    assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
-   assert.match(await p.locator('#diagnostics').textContent(),sixth?/tiplinks-atlantic-window-g3 · 1\.2\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g3 · 1\.2\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g5 · 1\.4\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g5 · 1\.4\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g7 · 1\.6\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/);
+   assert.match(await p.locator('#diagnostics').textContent(),sixth?/tiplinks-atlantic-window-g4 · 1\.3\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g4 · 1\.3\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g8 · 1\.7\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g7 · 1\.6\.0 · tipdaily-engine-0\.1\.0/);
    assert.equal(await p.locator('#hud-hole').textContent(),sixth?'Hole 6 · Par 3':fifth?'Hole 5 · Par 5':fourth?'Hole 4 · Par 4':third?'Hole 3 · Par 3':second?'Hole 2 · Par 5':'Hole 1 · Par 4');
    assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'6');
    const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
@@ -69,7 +69,7 @@ try{
     console.log('PASS Long Climb drive, visible lay-up and third-shot green on the shared estate');
    }
    if(sixth){
-    assert.equal(await p.locator('#lie').textContent(),'Green');await p.locator('#flyover').click();await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='green');
+    assert.equal(await p.locator('#lie').textContent(),'Green');assert.equal(await canvas.getAttribute('data-green-grid-visible'),'true');assert.equal(await p.locator('#club').inputValue(),'Putter');assert.match(await p.locator('#caddie-read').textContent(),/Uphill|Downhill|Mostly level/);assert.equal(await p.locator('#caddie-read').isVisible(),true);await p.locator('#flyover').click();await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='green');
     assert.match(await p.locator('#green-read-text').textContent(),/ft.*Stimp 11/);await p.locator('#shot-view').click();
     console.log('PASS Atlantic Window short-iron approach and green read');
     if(viewport.width===390){
@@ -77,11 +77,11 @@ try{
      // at the same existing flyover's representative coastal reveal frame.
      const proof=await p.evaluate(async()=>{
       const [{clusterData},world,{createLabCatalog},{createRenderer,makeAtlas},{flyoverPath,flyoverCamera}]=await Promise.all([
-       import('../tiplinks/cluster-v12.generated.mjs'),import('../tiplinks/opening-six-landforms-cluster-v1.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
+       import('../tiplinks/cluster-v13.generated.mjs'),import('../tiplinks/fairway-coastal-cluster-v2.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
       const cat=await createLabCatalog(clusterData),a=await cat.open({slug:'tiplinks-hole-6',teeId:'standard',pinId:'centre'}),v=world.clusterView(a,cat),m=world.modules.at(-1),atlas=makeAtlas(a.course,v),b=v.bounds;
       const q=m.fromWorld({x:100,y:0,z:220}),color=Array.from(atlas.getContext('2d').getImageData(Math.floor((q.x-b.minX)/(b.maxX-b.minX)*atlas.width),Math.floor((q.z-b.minZ)/(b.maxZ-b.minZ)*atlas.height),1,1).data);
       const c=document.createElement('canvas');c.style.cssText='position:fixed;left:-900px;top:0;width:390px;height:600px';document.body.append(c);
-      const renderer=createRenderer(c,v.renderCourse,atlas,v,{sky:'clear',day:'2027-03-14'},{flagColor:a.geometry.flagColor}),path=flyoverPath(a.course,a.slot.teePosition),cam=flyoverCamera(a.course,path,.75,390/600);
+      const renderer=createRenderer(c,v.renderCourse,atlas,v,{sky:'clear',day:'2027-03-14'},{flagColor:a.geometry.flagColor}),path=flyoverPath(a.course,a.slot.teePosition),cam=world.coastalFlyoverCamera(6,a.course,path,.65,390/600);
       renderer.frame({...cam,drone:true,ball:a.session.snapshot().round.ball,pin:a.slot.pinPosition});
       const gl=c.getContext('webgl'),pixels=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
       let water=0;for(let i=0;i<pixels.length;i+=4){const [r,g,b]=[pixels[i],pixels[i+1],pixels[i+2]];if(b>g+8&&g>r+18&&g<165&&b<200)water++}

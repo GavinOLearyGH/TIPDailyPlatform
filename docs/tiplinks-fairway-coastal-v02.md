@@ -1,0 +1,11 @@
+# Fairway & Coastal Architecture V0.2 — opening six
+Preview-only, cluster V13. This phase refines mowing-line geometry and the actual ground under and around those edges, not the approved hole centrelines or yardages. Four long holes receive distinctive staggered dune fingers, wide receiving areas and shallow gathering valleys. The two par threes have only restrained run-up changes because the approved complexes occupy most of their short approaches. The retained green landform envelopes, surrounds, tees and bunker rims/floors are protected; all 18 pin positions and all 11 bunker profiles are unchanged.
+
+## Coastal interpretation
+The routing remains fixed. Hole 5 anticipates the ocean; Hole 6 plays along the coastal shoulder, with the Atlantic primarily on the right. The true shoreline and sea level are unchanged. A small, continuous shared exterior saddle (up to 1.35 m) is feathered outside every playing field and above the shoreline. The V13 flyover rises and turns toward the Atlantic on holes 5 and 6, then returns to the existing green read. No camera change affects normal aim or shot follow; ocean visibility at eye level still depends on orientation and terrain. This is the true connected estate, not a separate water backdrop.
+
+## Gameplay display
+Show the existing green grid at rest within 10 yards of the actual green edge (including fringe and neighbouring rough); clip to the putting surface and retain the existing cup exclusion. TIP Says updates after new lie/club recommendation and addresses the next stroke, while Patchman retains previous shot information. No change to physics, clubs, execution, ball/roll speed, scoring, engine version or Course Data Contract. Prior versioned modules and practice packages remain intact.
+
+## Verification
+The dedicated tests compare V13 to V12: sealed admission, tees/pins, shapes, protected terrain, bunker lips, all 108 pin/stimp combinations, normal progression, bunker recoveries, grid/reads, mesh budgets, connected-world ground, true coastal mask and portrait flyover visibility. Browser suite exercises all six holes and mobile layouts. Vegetation embellishment, revisions to routing and subsequent holes are outside scope.
