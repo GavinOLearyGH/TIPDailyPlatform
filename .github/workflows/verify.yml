@@ -23,7 +23,7 @@ jobs:
       - run: npm run test:lab-browser
   terrain-verification:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -40,6 +40,14 @@ jobs:
         with:
           name: summit-rear-fringe-views
           path: seam-recovery-views/
+      - name: Opening six approach and rear fringe comparisons
+        run: node tests/tiplinks-opening-six-browser.mjs
+        env:
+          OPENING_SIX_SCREENSHOTS: opening-six-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opening-six-architectural-review
+          path: opening-six-views/
       - run: npm run test:terrain-browser
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser
