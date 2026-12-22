@@ -86,6 +86,7 @@ test('artifact contains only expected static preview files (only pinned lab engi
   ...['tiplinks/cluster-v5-base.mjs','tiplinks/ground-game-v1.mjs','tiplinks/ground-game-paint-v1.mjs','tiplinks/cluster-v5.generated.mjs','tiplinks/opening-g3.generated.mjs','tiplinks/ascent-g3.generated.mjs','tiplinks/summit-g2.generated.mjs','tiplinks/descent-g2.generated.mjs','lab/main-tiplinks-cluster-v5.mjs'],
   ...['connected/index.html','connected/world.mjs','connected/data.generated.mjs'],
   ...['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'].map(n=>'terrain/'+n),
+  ...['index.html','main.mjs','model.mjs','plan.mjs','viewer.mjs','study.mjs','height-v04.png'].map(n=>'atlantic/'+n),
   'app/public-fixtures.generated.mjs','courses/catalog.mjs','storage/simulated-store.mjs','access/mock.mjs',
   ...['index','canonical','schema','clock','package','context','scope','access-policy'].map(n=>'vendor/tipcore-course/course/1.0.0/'+n+'.mjs'),
   '.nojekyll','index.html','404.html','release.json','app/main.mjs','app/preview.css','app/release.generated.mjs',

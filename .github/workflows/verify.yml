@@ -57,5 +57,6 @@ jobs:
           name: front-nine-architectural-review
           path: front-nine-views/
       - run: npm run test:terrain-browser
+      - run: node tests/atlantic-browser.mjs
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser
