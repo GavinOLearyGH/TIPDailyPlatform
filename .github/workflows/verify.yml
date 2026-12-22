@@ -62,5 +62,6 @@ jobs:
       - run: node tests/atlantic-architecture-browser.mjs
       - run: node tests/estate-review-browser.mjs
       - run: node tests/bunker-architecture-browser.mjs
+      - run: node tests/headland-architecture-browser.mjs
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser
