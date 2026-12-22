@@ -52,5 +52,7 @@ export function withCoastalLandscape(view,owner,modules){
  const layers=view.layers.map(l=>l!==foreground?l:{...l,course:{...l.course,shapes:{...l.course.shapes,water:mask.path},palette:{...l.course.palette,water:'#356a7e'},paintGroundDetails:paint}});
  // Rectangular water plane is clipped by the renderer's existing atlas mask.
  // The ground stays exact, so coast is scenery beyond standalone play bounds.
- return {...view,layers,waterLayers:[{course:{waterHeight:mask.waterHeight,waterBounds:b,bounds:b},transform:{a:1,b:0,x:0,z:0}}],coastalMask:mask};
+ // Existing water renderer expects an explicit visibleShore/wall array;
+ // the natural coast requires no artificial wall geometry.
+ return {...view,layers,visibleShore:[],waterLayers:[{course:{waterHeight:mask.waterHeight,waterBounds:b,bounds:b},transform:{a:1,b:0,x:0,z:0}}],coastalMask:mask};
 }

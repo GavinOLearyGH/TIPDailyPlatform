@@ -7,7 +7,7 @@ import * as prior from '../tiplinks/long-climb-cluster.mjs';import * as cluster 
 import {coastalMask,shoreAt,coastColor} from '../tiplinks/coastal-landscape.mjs';
 import {sampleHeight} from '../terrain/model.mjs';
 import {groundAt,surfaceAt,slopeAt,edgeDistance,validateTopology} from '../construction/geometry.mjs';
-import {Physics,Terrain,createRound} from '../engine/releases/0.1.0/index.mjs';
+import {Physics,Terrain,createRound,createRenderer} from '../engine/releases/0.1.0/index.mjs';
 import {shotViewCamera,flyoverPath,flyoverCamera} from '../gameplay/cameras.mjs';
 import {puttingRead,greenGridRegion} from '../gameplay/reads.mjs';
 const previous=await compileLabs(prior.sources,{geometryFor:prior.geometryFor}),sixth=await compileLabs(six.sources,{geometryFor:six.geometryFor}),data={packages:[...previous.packages,...sixth.packages],artifacts:[...previous.artifacts,...sixth.artifacts],admitted:[...previous.admitted,...sixth.admitted]},catalog=await createLabCatalog(data);
@@ -61,7 +61,7 @@ test('six connected scenes: exact local/neighbor heights, bounded rendering, oce
   for(let x=b.minX+.29;x<b.maxX;x+=17)for(let z=b.minZ+.42;z<b.maxZ;z+=17)assert.ok(Math.abs(v.ground(x,z)-groundAt(g,x,z))<1e-10);
   for(const o of cluster.modules.filter(q=>q!==m)){const other=catalog.overview(o.spec.slug),q=o.sources[0].pins[0],p=m.fromWorld(o.toWorld(q.x,q.z));assert.ok(Math.abs(v.ground(p.x,p.z)-groundAt(other,q.x,q.z)-o.spec.transform.translation.y+m.spec.transform.translation.y)<1e-8);assert.notEqual(a.course.surface(p.x,p.z),'green')}
   const t=Terrain.sampleTerrain(v.bounds,b,1,v.ground,6,v.detailBounds);assert.ok(t.xs.length*t.zs.length<=210000,m.spec.slug+' '+t.xs.length*t.zs.length);
-  if(m===six){assert.equal(v.waterLayers.length,1);assert.equal(v.waterLayers[0].course.waterHeight,-30);assert.ok(v.layers.find(l=>l.foreground).course.shapes.water);assert.equal(a.course.waterHeight,-Infinity);const q=m.fromWorld({x:100,y:0,z:220});assert.ok(v.ground(q.x,q.z)<-30);assert.ok(q.x<b.minX||q.x>b.maxX||q.z<b.minZ||q.z>b.maxZ);assert.notEqual(a.course.surface(q.x,q.z),'water');for(let z=0;z<=550;z+=5){const x=shoreAt(z);assert.ok(Math.abs(sampleHeight(x,z))<.0001);assert.ok(sampleHeight(x-1,z)<0);assert.ok(sampleHeight(x+1,z)>=0)}assert.ok(coastColor(shoreAt(220)+35,220));console.log('H6 mesh points',t.xs.length*t.zs.length,'sea mask points',v.coastalMask.shore.length)}
+  if(m===six){assert.equal(v.waterLayers.length,1);assert.deepEqual(v.visibleShore,[]);assert.equal(v.waterLayers[0].course.waterHeight,-30);assert.ok(v.layers.find(l=>l.foreground).course.shapes.water);assert.equal(a.course.waterHeight,-Infinity);const q=m.fromWorld({x:100,y:0,z:220});assert.ok(v.ground(q.x,q.z)<-30);assert.ok(q.x<b.minX||q.x>b.maxX||q.z<b.minZ||q.z>b.maxZ);assert.notEqual(a.course.surface(q.x,q.z),'water');for(let z=0;z<=550;z+=5){const x=shoreAt(z);assert.ok(Math.abs(sampleHeight(x,z))<.0001);assert.ok(sampleHeight(x-1,z)<0);assert.ok(sampleHeight(x+1,z)>=0)}assert.ok(coastColor(shoreAt(220)+35,220));console.log('H6 mesh points',t.xs.length*t.zs.length,'sea mask points',v.coastalMask.shore.length)}
  }
 });
 test('true uphill portrait shot and a real coastal reveal during the unchanged flyover',async()=>{
@@ -69,4 +69,18 @@ test('true uphill portrait shot and a real coastal reveal during the unchanged f
  const norm=v=>v.map(x=>x/Math.hypot(...v)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),f=norm(cam.target.map((x,i)=>x-cam.eye[i])),right=norm(cross(f,[0,1,0])),up=cross(right,f);let visible=0;
  for(let z=250;z<750;z+=15)for(let x=-240;x<shoreAt(z)-10;x+=15){const q=six.fromWorld({x,y:0,z});if(q.x<v.bounds.minX||q.x>v.bounds.maxX||q.z<v.bounds.minZ||q.z>v.bounds.maxZ)continue;const d=[q.x-cam.eye[0],q.y-cam.eye[1],q.z-cam.eye[2]],dep=dot(d,f);if(dep<1||dep>700||Math.abs(dot(d,right)*1.72/(dep*(390/600)))>1||Math.abs(dot(d,up)*1.72/dep)>1)continue;let ok=true;const n=Math.ceil(Math.hypot(d[0],d[2])/2.5);for(let i=1;i<n;i++){const t=i/n;if(cam.eye[1]+d[1]*t<v.ground(cam.eye[0]+d[0]*t,cam.eye[2]+d[2]*t)){ok=false;break}}if(ok)visible++}
  assert.ok(visible>30,'coastal reveal visible samples '+visible);console.log('H6 visible sea samples in true portrait flyover',visible);
+});
+
+test('coastal renderer startup and existing flyover frame accept a natural shore without a wall',async()=>{
+ const a=await open(),v=cluster.clusterView(a,catalog);
+ // Exercise the pinned renderer's actual JavaScript wiring in Node, using a
+ // no-op WebGL context only for graphics calls. Pixel output is separately
+ // verified with real WebGL in the mobile browser test.
+ const methods={getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,getUniformLocation:()=>0,getExtension:()=>null};
+ const gl=new Proxy(methods,{get(o,k){if(k in o)return o[k];if(typeof k==='string'&&k===k.toUpperCase())return 0;return ()=>({})}});
+ const canvas={clientWidth:390,clientHeight:600,width:390,height:600,getContext:()=>gl};
+ const r=createRenderer(canvas,v.renderCourse,{width:2048,height:2048},v,{sky:'clear',day:'2027-03-14'},{flagColor:a.geometry.flagColor});
+ const cam=flyoverCamera(a.course,flyoverPath(a.course,a.slot.teePosition),.75,390/600);
+ const oldRatio=globalThis.devicePixelRatio;globalThis.devicePixelRatio=1;try{r.frame({...cam,drone:true,ball:a.session.snapshot().round.ball,pin:a.slot.pinPosition})}finally{if(oldRatio===undefined)delete globalThis.devicePixelRatio;else globalThis.devicePixelRatio=oldRatio}
+ assert.ok(r.project({x:six.length,y:groundAt(a.geometry,six.length,0),z:0}));
 });

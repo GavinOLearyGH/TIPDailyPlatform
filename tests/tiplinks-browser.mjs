@@ -77,7 +77,7 @@ try{
      // at the same existing flyover's representative coastal reveal frame.
      const proof=await p.evaluate(async()=>{
       const [{clusterData},world,{createLabCatalog},{createRenderer,makeAtlas},{flyoverPath,flyoverCamera}]=await Promise.all([
-       import('../tiplinks/cluster-v8.generated.mjs'),import('../tiplinks/atlantic-cluster-v1.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
+       import('../tiplinks/cluster-v8.generated.mjs'),import('../tiplinks/atlantic-cluster-v2.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
       const cat=await createLabCatalog(clusterData),a=await cat.open({slug:'tiplinks-hole-6',teeId:'standard',pinId:'centre'}),v=world.clusterView(a,cat),m=world.modules.at(-1),atlas=makeAtlas(a.course,v),b=v.bounds;
       const q=m.fromWorld({x:100,y:0,z:220}),color=Array.from(atlas.getContext('2d').getImageData(Math.floor((q.x-b.minX)/(b.maxX-b.minX)*atlas.width),Math.floor((q.z-b.minZ)/(b.maxZ-b.minZ)*atlas.height),1,1).data);
       const c=document.createElement('canvas');c.style.cssText='position:fixed;left:-900px;top:0;width:390px;height:600px';document.body.append(c);

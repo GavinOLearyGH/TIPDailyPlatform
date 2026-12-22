@@ -35,7 +35,7 @@ The entire Atlantic remains at world datum zero. The coastline follows
 the existing Digital Terrain Study 0.2 heightfield's zero crossing,
 sampled every 5m in world space, no shifted ocean, no invented beach.
 The already-supported water-layer plane and atlas mask in TIPDaily Engine
-0.1.0 produce the blue water with existing shader ripples; adjacent
+0.1.0 produce the blue water with existing shader ripples; supply an explicit empty visible-shore wall array for this natural shoreline (no retaining wall). adjacent
 coastal rock/grass coloration derives from the same world terrain and
 deterministic native rough field. Clip effects outside every validated
 playing rectangle. The active and neighbour packages, ground, lies,

@@ -131,7 +131,7 @@ await cp(join(dist,'tiplinks/data.generated.mjs'),join(dist,'tiplinks/data-g2.ge
 await cp(join(dist,'tiplinks/opening.mjs'),join(dist,'tiplinks/opening-g2.mjs'));
 // Historical entry points remain paired with their original package graph.
 const currentMain=await readFile(join(root,'lab/main.mjs'),'utf8');
-const climbMain=currentMain.replaceAll('cluster-v8.generated.mjs','cluster-v7.generated.mjs').replaceAll('atlantic-cluster-v1.mjs','long-climb-cluster-v1.mjs');
+const climbMain=currentMain.replaceAll('cluster-v8.generated.mjs','cluster-v7.generated.mjs').replaceAll('atlantic-cluster-v2.mjs','long-climb-cluster-v1.mjs');
 const greenMain=climbMain.replaceAll('cluster-v7.generated.mjs','cluster-v6.generated.mjs').replaceAll('long-climb-cluster-v1.mjs','green-architecture-v1.mjs');
 const fairwayMain=greenMain.replaceAll('cluster-v6.generated.mjs','cluster-v5.generated.mjs').replaceAll('green-architecture-v1.mjs','ground-game-v1.mjs');
 const priorMain=fairwayMain.replaceAll('cluster-v5.generated.mjs','cluster-v4.generated.mjs').replaceAll('ground-game-v1.mjs','cluster-v4.mjs');
@@ -182,15 +182,15 @@ await writeFile(join(dist,'lab/main-tiplinks-cluster-v7.mjs'),climbMain);
 await writeFile(join(dist,'tiplinks/atlantic-window-g1.generated.mjs'),js('atlanticData',atlanticData));
 await writeFile(join(dist,'tiplinks/cluster-v8.generated.mjs'),"import {clusterData as prev} from './cluster-v7.generated.mjs';\nimport {atlanticData} from './atlantic-window-g1.generated.mjs';\nexport const clusterData={packages:[...prev.packages,...atlanticData.packages],artifacts:[...prev.artifacts,...atlanticData.artifacts],admitted:[...prev.admitted,...atlanticData.admitted]};\n");
 await writeFile(join(dist,'tiplinks/atlantic-window-g1.mjs'),(await readFile(join(root,'tiplinks/atlantic-window.mjs'),'utf8')).replace("'./opening.mjs'","'./opening-g2.mjs'"));
-await cp(join(root,'tiplinks/coastal-landscape.mjs'),join(dist,'tiplinks/coastal-landscape-v1.mjs'));
-await writeFile(join(dist,'tiplinks/atlantic-cluster-v1.mjs'),(await readFile(join(root,'tiplinks/atlantic-cluster.mjs'),'utf8'))
- .replace("'./opening.mjs'","'./opening-g2.mjs'").replace("'./ascent.mjs'","'./ascent-g2.mjs'").replace("'./summit.mjs'","'./summit-g1.mjs'").replace("'./descent.mjs'","'./descent-g1.mjs'").replace("'./long-climb.mjs'","'./long-climb-g1.mjs'").replace("'./atlantic-window.mjs'","'./atlantic-window-g1.mjs'").replace("'./long-climb-cluster.mjs'","'./long-climb-cluster-v1.mjs'").replace("'./cluster-world.mjs'","'./cluster-world-v1.mjs'").replace("'./ground-game-paint.mjs'","'./ground-game-paint-v1.mjs'").replace("'./coastal-landscape.mjs'","'./coastal-landscape-v1.mjs'"));
-await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-cluster-v8.mjs'));
+await cp(join(root,'tiplinks/coastal-landscape.mjs'),join(dist,'tiplinks/coastal-landscape-v2.mjs'));
+await writeFile(join(dist,'tiplinks/atlantic-cluster-v2.mjs'),(await readFile(join(root,'tiplinks/atlantic-cluster.mjs'),'utf8'))
+ .replace("'./opening.mjs'","'./opening-g2.mjs'").replace("'./ascent.mjs'","'./ascent-g2.mjs'").replace("'./summit.mjs'","'./summit-g1.mjs'").replace("'./descent.mjs'","'./descent-g1.mjs'").replace("'./long-climb.mjs'","'./long-climb-g1.mjs'").replace("'./atlantic-window.mjs'","'./atlantic-window-g1.mjs'").replace("'./long-climb-cluster.mjs'","'./long-climb-cluster-v1.mjs'").replace("'./cluster-world.mjs'","'./cluster-world-v1.mjs'").replace("'./ground-game-paint.mjs'","'./ground-game-paint-v1.mjs'").replace("'./coastal-landscape.mjs'","'./coastal-landscape-v2.mjs'"));
+await cp(join(dist,'lab/main.mjs'),join(dist,'lab/main-tiplinks-cluster-v8-1.mjs'));
 await cp(join(dist,'lab/lab.css'),join(dist,'lab/lab-tiplinks-v2.css'));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
  .replace('Playable Preview · V0.2B.6','Hole 6 · The Atlantic Window · V0.1')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v8.mjs"')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v8-1.mjs"')
  .replace('../lab/lab.css','../lab/lab-tiplinks-v2.css')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
  .replace('Two synthetic validation holes. Practice only.','Play Holes 1–6 on one continuous landscape. Independent practice.')
