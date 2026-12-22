@@ -8,7 +8,7 @@ import * as six from './atlantic-window-g1.mjs';
 import * as prior from './long-climb-cluster-v1.mjs';
 import {createClusterView} from './cluster-world-v1.mjs';
 import {paintGroundGame} from './ground-game-paint-v1.mjs';
-import {withCoastalLandscape} from './coastal-landscape-v1.mjs';
+import {withCoastalLandscape} from './coastal-landscape-v2.mjs';
 export const modules=[one,two,three,four,five,six];
 export const sources=[...prior.sources,...six.sources];
 export const placements=modules.map(m=>({holeId:m.spec.holeId,bounds:m.sources[0].bounds,transform:m.spec.transform}));
