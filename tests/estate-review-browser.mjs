@@ -30,7 +30,7 @@ try{
  assert.equal(await p.locator('#map').isVisible(),true);assert.equal(await p.locator('#viewpoint option[value^="h"][value$="-tee"]').count(),18);assert.equal(await p.locator('#viewpoint option[value^="h"][value$="-green"]').count(),18);
  const downloadPromise=p.waitForEvent('download');await p.locator('#export-plan').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'TIPLinks-Full-Estate-Review-V0.1.png');assert.equal(await download.failure(),null);
  await p.locator('#aerial').click();await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='aerial',{},{timeout:120000});assert.equal(await p.locator('#routing-overlay').isVisible(),true);
- await p.locator('#show-routes').uncheck();assert.equal(await p.locator('#routing-overlay').isVisible(),false);
+ await p.locator('#show-routes').uncheck();await p.locator('#routing-overlay').waitFor({state:'hidden'});
  await p.locator('#viewpoint').selectOption('h18-tee');await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='ground',{},{timeout:90000});assert.match(await p.locator('#scene-label').textContent(),/18 · Proposed tee/);
  await p.locator('#viewpoint').selectOption('h6-green');await p.waitForFunction(()=>document.querySelector('#scene-label').textContent.includes('6 · Built green'));
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
