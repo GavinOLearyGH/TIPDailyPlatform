@@ -14,7 +14,7 @@ try{
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
   await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
-  assert.equal(await p.locator('.hole-choice').count(),9);assert.match(await p.locator('#setup .eyebrow').textContent(),/Front Nine.*Completion V0.1/);
+  assert.equal(await p.locator('.hole-choice').count(),9);assert.match(await p.locator('#setup .eyebrow').textContent(),/Coastal Corridor.*Reconstruction V0.1/);
   assert.equal(await p.locator('[data-slug="tiplinks-hole-1"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#pin').inputValue(),'centre');
   console.log('PASS TIPLinks route, inert link metadata and default selection '+route);
@@ -24,7 +24,7 @@ try{
    await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption(second||third||fourth||fifth||sixth||newHole?'calm':'wsw');await p.locator('#pin').selectOption(second||third||fourth||fifth||sixth||newHole?'centre':'rear-right');await p.locator('#start').click();
    await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
    assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
-   assert.match(await p.locator('#diagnostics').textContent(),newHole?new RegExp('tiplinks-front-nine-'+n+'-g1 · 1\\.0\\.0 · tipdaily-engine-0\\.1\\.0'):sixth?/tiplinks-atlantic-window-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g8 · 1\.7\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g9 · 1\.8\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g10 · 1\.9\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g9 · 1\.8\.0 · tipdaily-engine-0\.1\.0/);
+   assert.match(await p.locator('#diagnostics').textContent(),newHole?new RegExp('tiplinks-coastal-corridor-'+n+'-g2 · 1\\.1\\.0 · tipdaily-engine-0\\.1\\.0'):sixth?/tiplinks-atlantic-window-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g8 · 1\.7\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g9 · 1\.8\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g10 · 1\.9\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g9 · 1\.8\.0 · tipdaily-engine-0\.1\.0/);
    assert.equal(await p.locator('#hud-hole').textContent(),newHole?'Hole '+n+' · Par 4':sixth?'Hole 6 · Par 3':fifth?'Hole 5 · Par 5':fourth?'Hole 4 · Par 4':third?'Hole 3 · Par 3':second?'Hole 2 · Par 5':'Hole 1 · Par 4');
    assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'9');
    const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
@@ -42,7 +42,7 @@ try{
    if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-plan-'+viewport.width+'.png'});
    assert.equal(await p.locator('.tiplinks-flag-identity').isVisible(),false);
    await p.locator('#close-plan').click();
-   await p.locator('#club').selectOption(n===9?'3 Wood':sixth?'9 Iron':third?'6 Iron':'Driver');await p.locator('#technical summary').click();await p.locator('#manual').check();await p.locator('#test-power').evaluate((input,power)=>{input.value=power;input.dispatchEvent(new Event('input',{bubbles:true}))},third?'96':'100');await p.locator('#manual-strike').click();
+   await p.locator('#club').selectOption(newHole?'3 Wood':sixth?'9 Iron':third?'6 Iron':'Driver');await p.locator('#technical summary').click();await p.locator('#manual').check();await p.locator('#test-power').evaluate((input,power)=>{input.value=power;input.dispatchEvent(new Event('input',{bubbles:true}))},third?'96':'100');await p.locator('#manual-strike').click();
    if(viewport.width===390){await p.waitForFunction(()=>document.documentElement.dataset.labState==='shot'&&Number(document.querySelector('#course-view').dataset.flightTrailPoints)>2,{},{timeout:30000});console.log('PASS active ball flight trail visible');}
    await p.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState)&&document.querySelector('#strokes').textContent!=='0',{},{timeout:60000});
    assert.ok(['playing','complete'].includes(await p.locator('html').getAttribute('data-lab-state')),await p.locator('#shot-status').textContent());
@@ -52,7 +52,7 @@ try{
    await p.locator('#last-shot-toggle').click();
    if(newHole){
     assert.equal(await p.locator('#lie').textContent(),'Fairway');await p.locator('#face-pin').click();
-    const [club,power]=n===7?['4 Hybrid','100']:n===8?['SW','85']:['9 Iron','75'];await p.locator('#club').selectOption(club);await p.locator('#test-power').evaluate((input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))},power);await p.locator('#manual-strike').click();
+    const [club,power]=n===7?['3 Wood','100']:n===8?['GW','95']:['GW','90'];await p.locator('#club').selectOption(club);await p.locator('#test-power').evaluate((input,v)=>{input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}))},power);await p.locator('#manual-strike').click();
     await p.waitForFunction(()=>document.documentElement.dataset.labState==='playing'&&document.querySelector('#strokes').textContent==='2',{},{timeout:60000});assert.equal(await p.locator('#lie').textContent(),'Green');assert.equal(await canvas.getAttribute('data-flight-trail-points'),'0');assert.equal(await canvas.getAttribute('data-green-grid-visible'),'true');assert.match(await p.locator('#caddie-read').textContent(),/Uphill|Downhill|Mostly level/);console.log('PASS front-nine drive and approach H'+n);
    }
    if(second){

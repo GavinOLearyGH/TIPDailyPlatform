@@ -1,0 +1,1662 @@
+{
+  "routing": [
+    {
+      "n": 1,
+      "par": 4,
+      "yards": 294,
+      "metres": 269.3,
+      "bearing": 54.8,
+      "direction": "NE",
+      "wind": "tail",
+      "teeH": 15.8,
+      "greenH": 26.8,
+      "delta": 11.0,
+      "relief": 12.1,
+      "maxgrade": 10.0,
+      "separation": 83.8,
+      "neighbor": 2,
+      "coast": 710.0,
+      "next": 83.8,
+      "endpoint_grades": [
+        3.9,
+        6.3
+      ],
+      "coords": [
+        [
+          1300,
+          735
+        ],
+        [
+          1420,
+          645
+        ],
+        [
+          1520,
+          580
+        ]
+      ],
+      "sep": 83.81527307120105,
+      "tee_grade": 5.8,
+      "green_grade": 10.9
+    },
+    {
+      "n": 2,
+      "par": 5,
+      "yards": 482,
+      "metres": 440.5,
+      "bearing": 0.0,
+      "direction": "N",
+      "wind": "cross",
+      "teeH": 27.6,
+      "greenH": 51.2,
+      "delta": 23.6,
+      "relief": 24.4,
+      "maxgrade": 12.6,
+      "separation": 65.2,
+      "neighbor": 3,
+      "coast": 1033.9,
+      "next": 65.2,
+      "endpoint_grades": [
+        6.0,
+        7.4
+      ],
+      "coords": [
+        [
+          1600,
+          605
+        ],
+        [
+          1695,
+          385
+        ],
+        [
+          1705,
+          330
+        ],
+        [
+          1600,
+          230
+        ]
+      ],
+      "sep": 65.19202405202648,
+      "tee_grade": 8.4,
+      "green_grade": 10.4
+    },
+    {
+      "n": 3,
+      "par": 3,
+      "yards": 167,
+      "metres": 152.3,
+      "bearing": 246.8,
+      "direction": "WSW",
+      "wind": "head",
+      "teeH": 52.4,
+      "greenH": 48.3,
+      "delta": -4.1,
+      "relief": 4.3,
+      "maxgrade": 5.3,
+      "separation": 60.4,
+      "neighbor": 4,
+      "coast": 975.1,
+      "next": 60.4,
+      "endpoint_grades": [
+        6.1,
+        4.6
+      ],
+      "coords": [
+        [
+          1535,
+          235
+        ],
+        [
+          1395,
+          295
+        ]
+      ],
+      "sep": 60.41522986797286,
+      "tee_grade": 7.2,
+      "green_grade": 8.0
+    },
+    {
+      "n": 4,
+      "par": 4,
+      "yards": 411,
+      "metres": 375.7,
+      "bearing": 260.0,
+      "direction": "W",
+      "wind": "head",
+      "teeH": 43.6,
+      "greenH": 8.2,
+      "delta": -35.4,
+      "relief": 35.4,
+      "maxgrade": 18.1,
+      "separation": 60.4,
+      "neighbor": 3,
+      "coast": 571.3,
+      "next": 117.2,
+      "endpoint_grades": [
+        9.4,
+        6.4
+      ],
+      "coords": [
+        [
+          1340,
+          320
+        ],
+        [
+          1160,
+          350
+        ],
+        [
+          970,
+          385
+        ]
+      ],
+      "sep": 60.41522986797286,
+      "tee_grade": 10.1,
+      "green_grade": 7.9
+    },
+    {
+      "n": 5,
+      "par": 5,
+      "yards": 536,
+      "metres": 490.5,
+      "bearing": 294.7,
+      "direction": "WNW",
+      "wind": "cross",
+      "teeH": 8.1,
+      "greenH": 30.2,
+      "delta": 22.1,
+      "relief": 22.8,
+      "maxgrade": 12.8,
+      "separation": 106.9,
+      "neighbor": 6,
+      "coast": 174.2,
+      "next": 106.9,
+      "endpoint_grades": [
+        0.2,
+        1.4
+      ],
+      "coords": [
+        [
+          895,
+          295
+        ],
+        [
+          750,
+          240
+        ],
+        [
+          450,
+          90
+        ]
+      ],
+      "sep": 106.88779163215975,
+      "tee_grade": 1.7,
+      "green_grade": 4.0
+    },
+    {
+      "n": 6,
+      "par": 3,
+      "yards": 125,
+      "metres": 114.0,
+      "bearing": 195.3,
+      "direction": "SSW",
+      "wind": "cross",
+      "teeH": 32.1,
+      "greenH": 37.3,
+      "delta": 5.2,
+      "relief": 5.2,
+      "maxgrade": 10.2,
+      "separation": 106.9,
+      "neighbor": 5,
+      "coast": 82.6,
+      "next": 127.5,
+      "endpoint_grades": [
+        4.2,
+        9.2
+      ],
+      "coords": [
+        [
+          345,
+          110
+        ],
+        [
+          315,
+          220
+        ]
+      ],
+      "sep": 106.88779163215975,
+      "tee_grade": 4.8,
+      "green_grade": 9.3
+    },
+    {
+      "n": 7,
+      "par": 4,
+      "yards": 445,
+      "metres": 406.9,
+      "bearing": 148.0,
+      "direction": "SSE",
+      "wind": "cross",
+      "teeH": 36.2,
+      "greenH": 35.2,
+      "delta": -1.0,
+      "relief": 11.1,
+      "maxgrade": 17.2,
+      "separation": 127.5,
+      "neighbor": 6,
+      "coast": 138.7,
+      "next": 138.3,
+      "endpoint_grades": [
+        8.1,
+        8.9
+      ],
+      "coords": [
+        [
+          410,
+          305
+        ],
+        [
+          563.6,
+          407.9
+        ],
+        [
+          610,
+          625
+        ]
+      ],
+      "sep": 127.47548783981962,
+      "tee_grade": 8.4,
+      "green_grade": 15.1
+    },
+    {
+      "n": 8,
+      "par": 4,
+      "yards": 337,
+      "metres": 308.2,
+      "bearing": 189.1,
+      "direction": "S",
+      "wind": "cross",
+      "teeH": 21.4,
+      "greenH": 10.1,
+      "delta": -11.3,
+      "relief": 20.4,
+      "maxgrade": 24.6,
+      "separation": 87.4,
+      "neighbor": 9,
+      "coast": 82.7,
+      "next": 168.1,
+      "endpoint_grades": [
+        4.4,
+        15.4
+      ],
+      "coords": [
+        [
+          745,
+          655
+        ],
+        [
+          776.9,
+          830.7
+        ],
+        [
+          700,
+          935
+        ]
+      ],
+      "sep": 87.4305438619708,
+      "tee_grade": 11.0,
+      "green_grade": 16.9
+    },
+    {
+      "n": 9,
+      "par": 4,
+      "yards": 301,
+      "metres": 275.2,
+      "bearing": 77.2,
+      "direction": "ENE",
+      "wind": "tail",
+      "teeH": 25.8,
+      "greenH": 25.4,
+      "delta": -0.4,
+      "relief": 14.8,
+      "maxgrade": 24.4,
+      "separation": 76.9,
+      "neighbor": 10,
+      "coast": 245.9,
+      "next": 151.3,
+      "endpoint_grades": [
+        10.6,
+        9.8
+      ],
+      "coords": [
+        [
+          855,
+          870
+        ],
+        [
+          972.7,
+          820.9
+        ],
+        [
+          1120,
+          810
+        ]
+      ],
+      "sep": 76.86534364687581,
+      "tee_grade": 15.0,
+      "green_grade": 14.9
+    },
+    {
+      "n": 10,
+      "par": 4,
+      "yards": 330,
+      "metres": 302.2,
+      "bearing": 230.6,
+      "direction": "SW",
+      "wind": "head",
+      "teeH": 22.2,
+      "greenH": 31.4,
+      "delta": 9.2,
+      "relief": 11.3,
+      "maxgrade": 12.6,
+      "separation": 76.9,
+      "neighbor": 9,
+      "coast": 432.1,
+      "next": 132.4,
+      "endpoint_grades": [
+        5.8,
+        4.0
+      ],
+      "coords": [
+        [
+          1270,
+          830
+        ],
+        [
+          1140,
+          885
+        ],
+        [
+          1045,
+          1015
+        ]
+      ],
+      "sep": 76.86534364687581,
+      "tee_grade": 6.3,
+      "green_grade": 7.7
+    },
+    {
+      "n": 11,
+      "par": 4,
+      "yards": 400,
+      "metres": 365.8,
+      "bearing": 224.3,
+      "direction": "SW",
+      "wind": "head",
+      "teeH": 16.0,
+      "greenH": 14.3,
+      "delta": -1.8,
+      "relief": 8.6,
+      "maxgrade": 10.3,
+      "separation": 60.0,
+      "neighbor": 12,
+      "coast": 145.4,
+      "next": 81.4,
+      "endpoint_grades": [
+        3.9,
+        0.4
+      ],
+      "coords": [
+        [
+          915,
+          1040
+        ],
+        [
+          740,
+          1070
+        ],
+        [
+          705,
+          1255
+        ]
+      ],
+      "sep": 60.0,
+      "tee_grade": 5.9,
+      "green_grade": 8.8
+    },
+    {
+      "n": 12,
+      "par": 3,
+      "yards": 153,
+      "metres": 140.0,
+      "bearing": 90.0,
+      "direction": "E",
+      "wind": "tail",
+      "teeH": 12.0,
+      "greenH": 27.5,
+      "delta": 15.4,
+      "relief": 15.4,
+      "maxgrade": 17.4,
+      "separation": 60.0,
+      "neighbor": 11,
+      "coast": 154.4,
+      "next": 133.1,
+      "endpoint_grades": [
+        2.8,
+        2.9
+      ],
+      "coords": [
+        [
+          650,
+          1315
+        ],
+        [
+          790,
+          1315
+        ]
+      ],
+      "sep": 60.0,
+      "tee_grade": 6.3,
+      "green_grade": 13.3
+    },
+    {
+      "n": 13,
+      "par": 4,
+      "yards": 272,
+      "metres": 248.6,
+      "bearing": 82.6,
+      "direction": "E",
+      "wind": "tail",
+      "teeH": 10.9,
+      "greenH": 27.4,
+      "delta": 16.5,
+      "relief": 17.4,
+      "maxgrade": 14.2,
+      "separation": 65.0,
+      "neighbor": 14,
+      "coast": 408.0,
+      "next": 65.0,
+      "endpoint_grades": [
+        6.0,
+        4.7
+      ],
+      "coords": [
+        [
+          900,
+          1390
+        ],
+        [
+          1015,
+          1420
+        ],
+        [
+          1130,
+          1360
+        ]
+      ],
+      "sep": 65.0,
+      "tee_grade": 9.1,
+      "green_grade": 8.3
+    },
+    {
+      "n": 14,
+      "par": 5,
+      "yards": 456,
+      "metres": 416.7,
+      "bearing": 96.0,
+      "direction": "E",
+      "wind": "tail",
+      "teeH": 21.4,
+      "greenH": 7.8,
+      "delta": -13.6,
+      "relief": 14.6,
+      "maxgrade": 16.2,
+      "separation": 65.0,
+      "neighbor": 13,
+      "coast": 671.1,
+      "next": 103.1,
+      "endpoint_grades": [
+        6.7,
+        3.2
+      ],
+      "coords": [
+        [
+          1190,
+          1385
+        ],
+        [
+          1350,
+          1485
+        ],
+        [
+          1570,
+          1425
+        ]
+      ],
+      "sep": 65.0,
+      "tee_grade": 9.2,
+      "green_grade": 6.2
+    },
+    {
+      "n": 15,
+      "par": 4,
+      "yards": 429,
+      "metres": 392.6,
+      "bearing": 281.0,
+      "direction": "W",
+      "wind": "head",
+      "teeH": 13.2,
+      "greenH": 26.2,
+      "delta": 13.0,
+      "relief": 17.6,
+      "maxgrade": 14.2,
+      "separation": 60.2,
+      "neighbor": 16,
+      "coast": 645.9,
+      "next": 60.2,
+      "endpoint_grades": [
+        3.6,
+        11.0
+      ],
+      "coords": [
+        [
+          1595,
+          1325
+        ],
+        [
+          1405,
+          1280
+        ],
+        [
+          1210,
+          1250
+        ]
+      ],
+      "sep": 60.207972893961475,
+      "tee_grade": 5.3,
+      "green_grade": 13.6
+    },
+    {
+      "n": 16,
+      "par": 3,
+      "yards": 173,
+      "metres": 158.1,
+      "bearing": 71.6,
+      "direction": "ENE",
+      "wind": "tail",
+      "teeH": 25.8,
+      "greenH": 14.8,
+      "delta": -11.0,
+      "relief": 11.1,
+      "maxgrade": 12.0,
+      "separation": 60.2,
+      "neighbor": 15,
+      "coast": 635.2,
+      "next": 105.5,
+      "endpoint_grades": [
+        3.9,
+        1.3
+      ],
+      "coords": [
+        [
+          1215,
+          1190
+        ],
+        [
+          1365,
+          1140
+        ]
+      ],
+      "sep": 60.207972893961475,
+      "tee_grade": 6.2,
+      "green_grade": 3.6
+    },
+    {
+      "n": 17,
+      "par": 4,
+      "yards": 392,
+      "metres": 358.0,
+      "bearing": 54.7,
+      "direction": "NE",
+      "wind": "tail",
+      "teeH": 15.0,
+      "greenH": 19.4,
+      "delta": 4.4,
+      "relief": 5.0,
+      "maxgrade": 5.9,
+      "separation": 85.1,
+      "neighbor": 18,
+      "coast": 847.8,
+      "next": 85.1,
+      "endpoint_grades": [
+        0.6,
+        4.2
+      ],
+      "coords": [
+        [
+          1455,
+          1085
+        ],
+        [
+          1600,
+          1010
+        ],
+        [
+          1745,
+          880
+        ]
+      ],
+      "sep": 85.14693182963201,
+      "tee_grade": 1.6,
+      "green_grade": 7.1
+    },
+    {
+      "n": 18,
+      "par": 4,
+      "yards": 397,
+      "metres": 363.4,
+      "bearing": 266.6,
+      "direction": "W",
+      "wind": "head",
+      "teeH": 23.0,
+      "greenH": 16.8,
+      "delta": -6.2,
+      "relief": 7.2,
+      "maxgrade": 6.0,
+      "separation": 85.1,
+      "neighbor": 17,
+      "coast": 797.2,
+      "next": 132.0,
+      "endpoint_grades": [
+        6.8,
+        0.3
+      ],
+      "coords": [
+        [
+          1740,
+          795
+        ],
+        [
+          1560,
+          736
+        ],
+        [
+          1405,
+          815
+        ]
+      ],
+      "sep": 85.14693182963201,
+      "tee_grade": 7.3,
+      "green_grade": 3.1
+    }
+  ],
+  "compare": {
+    "5": {
+      "old": {
+        "coords": [
+          [
+            895,
+            295
+          ],
+          [
+            750,
+            240
+          ],
+          [
+            450,
+            90
+          ]
+        ],
+        "landing_yd": 185,
+        "points": [
+          [
+            895.0,
+            295.0
+          ],
+          [
+            737.4034457368879,
+            233.70172286844394
+          ],
+          [
+            450.0,
+            90.0
+          ]
+        ],
+        "headings": [
+          -2.7706422347037813,
+          -2.677945044588987,
+          -2.677945044588987
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          558.6,
+          474.6,
+          174.2
+        ],
+        "landing_p90": 6.0,
+        "tee_grade": 1.7,
+        "green_grade": 4.0,
+        "tee_flag_or_landing_clear": 0.41,
+        "approach_flag_clear": -3.91
+      },
+      "proposal": {
+        "coords": [
+          [
+            895,
+            295
+          ],
+          [
+            750,
+            240
+          ],
+          [
+            450,
+            90
+          ]
+        ],
+        "landing_yd": 185,
+        "points": [
+          [
+            895.0,
+            295.0
+          ],
+          [
+            737.4034457368879,
+            233.70172286844394
+          ],
+          [
+            450.0,
+            90.0
+          ]
+        ],
+        "headings": [
+          -2.7706422347037813,
+          -2.677945044588987,
+          -2.677945044588987
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          558.6,
+          474.6,
+          174.2
+        ],
+        "landing_p90": 6.0,
+        "tee_grade": 1.7,
+        "green_grade": 4.0,
+        "tee_flag_or_landing_clear": 0.41,
+        "approach_flag_clear": -3.91
+      }
+    },
+    "6": {
+      "old": {
+        "coords": [
+          [
+            345,
+            110
+          ],
+          [
+            315,
+            220
+          ]
+        ],
+        "landing_yd": null,
+        "points": [
+          [
+            345,
+            110
+          ],
+          [
+            315,
+            220
+          ]
+        ],
+        "headings": [
+          1.837048375945822,
+          1.837048375945822
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.07
+          ]
+        ],
+        "shore_distances": [
+          82.6,
+          91.3
+        ],
+        "landing_p90": null,
+        "tee_grade": 4.8,
+        "green_grade": 9.3,
+        "tee_flag_or_landing_clear": 0.77,
+        "approach_flag_clear": null
+      },
+      "proposal": {
+        "coords": [
+          [
+            345,
+            110
+          ],
+          [
+            315,
+            220
+          ]
+        ],
+        "landing_yd": null,
+        "points": [
+          [
+            345,
+            110
+          ],
+          [
+            315,
+            220
+          ]
+        ],
+        "headings": [
+          1.837048375945822,
+          1.837048375945822
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.07
+          ]
+        ],
+        "shore_distances": [
+          82.6,
+          91.3
+        ],
+        "landing_p90": null,
+        "tee_grade": 4.8,
+        "green_grade": 9.3,
+        "tee_flag_or_landing_clear": 0.77,
+        "approach_flag_clear": null
+      }
+    },
+    "7": {
+      "old": {
+        "coords": [
+          [
+            435,
+            300
+          ],
+          [
+            560,
+            400
+          ],
+          [
+            635,
+            635
+          ]
+        ],
+        "landing_yd": 200,
+        "points": [
+          [
+            435.0,
+            300.0
+          ],
+          [
+            566.932691834087,
+            421.7224344134725
+          ],
+          [
+            635.0,
+            635.0
+          ]
+        ],
+        "headings": [
+          0.7451673646558353,
+          1.2618655828711551,
+          1.2618655828711551
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          206.9,
+          222.6,
+          154.2
+        ],
+        "landing_p90": 10.2,
+        "tee_grade": 10.1,
+        "green_grade": 12.8,
+        "tee_flag_or_landing_clear": 0.5,
+        "approach_flag_clear": 0.05
+      },
+      "proposal": {
+        "coords": [
+          [
+            410,
+            305
+          ],
+          [
+            563.6,
+            407.9
+          ],
+          [
+            610,
+            625
+          ]
+        ],
+        "landing_yd": 205,
+        "points": [
+          [
+            410.0,
+            305.0
+          ],
+          [
+            564.1371366005711,
+            410.4131973272412
+          ],
+          [
+            610.0,
+            625.0
+          ]
+        ],
+        "headings": [
+          0.5998334114648262,
+          1.3602378201743999,
+          1.3602378201743999
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.99,
+            8.89,
+            6.78
+          ]
+        ],
+        "shore_distances": [
+          183.9,
+          227.9,
+          138.7
+        ],
+        "landing_p90": 11.0,
+        "tee_grade": 8.4,
+        "green_grade": 15.1,
+        "tee_flag_or_landing_clear": 0.55,
+        "approach_flag_clear": -0.79
+      }
+    },
+    "8": {
+      "old": {
+        "coords": [
+          [
+            685,
+            705
+          ],
+          [
+            825,
+            745
+          ],
+          [
+            935,
+            865
+          ]
+        ],
+        "landing_yd": 195,
+        "points": [
+          [
+            685.0,
+            705.0
+          ],
+          [
+            847.1001160516802,
+            769.1092175109239
+          ],
+          [
+            935.0,
+            865.0
+          ]
+        ],
+        "headings": [
+          0.37661370419078166,
+          0.8288490587889785,
+          0.8288490587889785
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            4.87
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          157.8,
+          268.3,
+          325.3
+        ],
+        "landing_p90": 16.7,
+        "tee_grade": 7.5,
+        "green_grade": 11.7,
+        "tee_flag_or_landing_clear": 0.37,
+        "approach_flag_clear": 1.53
+      },
+      "proposal": {
+        "coords": [
+          [
+            745,
+            655
+          ],
+          [
+            776.9,
+            830.7
+          ],
+          [
+            700,
+            935
+          ]
+        ],
+        "landing_yd": 195,
+        "points": [
+          [
+            745.0,
+            655.0
+          ],
+          [
+            776.8527688606918,
+            830.4398585838103
+          ],
+          [
+            700.0,
+            935.0
+          ]
+        ],
+        "headings": [
+          1.39119326526415,
+          2.204634728154363,
+          2.204634728154363
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.94,
+            11.39,
+            2.44
+          ],
+          [
+            3.42,
+            10.01,
+            5.46
+          ]
+        ],
+        "shore_distances": [
+          235.8,
+          181.1,
+          82.7
+        ],
+        "landing_p90": 18.5,
+        "tee_grade": 11.0,
+        "green_grade": 16.9,
+        "tee_flag_or_landing_clear": 0.35,
+        "approach_flag_clear": 0.16
+      }
+    },
+    "9": {
+      "old": {
+        "coords": [
+          [
+            955,
+            760
+          ],
+          [
+            1105,
+            820
+          ],
+          [
+            1205,
+            765
+          ]
+        ],
+        "landing_yd": 195,
+        "points": [
+          [
+            955.0,
+            760.0
+          ],
+          [
+            1119.6792939986099,
+            811.9263883007646
+          ],
+          [
+            1205.0,
+            765.0
+          ]
+        ],
+        "headings": [
+          0.30545032868665356,
+          -0.5028432109278614,
+          -0.5028432109278614
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          372.5,
+          516.8,
+          610.6
+        ],
+        "landing_p90": 14.1,
+        "tee_grade": 4.4,
+        "green_grade": 7.8,
+        "tee_flag_or_landing_clear": 0.62,
+        "approach_flag_clear": 0.25
+      },
+      "proposal": {
+        "coords": [
+          [
+            855,
+            870
+          ],
+          [
+            972.7,
+            820.9
+          ],
+          [
+            1120,
+            810
+          ]
+        ],
+        "landing_yd": 190,
+        "points": [
+          [
+            855.0,
+            870.0
+          ],
+          [
+            1018.7792313320152,
+            817.4901994465787
+          ],
+          [
+            1120.0,
+            810.0
+          ]
+        ],
+        "headings": [
+          -0.31025918111307277,
+          -0.07386401702740808,
+          -0.07386401702740808
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          245.9,
+          417.2,
+          517.6
+        ],
+        "landing_p90": 14.4,
+        "tee_grade": 15.0,
+        "green_grade": 14.9,
+        "tee_flag_or_landing_clear": 0.45,
+        "approach_flag_clear": 0.34
+      }
+    },
+    "10": {
+      "old": {
+        "coords": [
+          [
+            1270,
+            830
+          ],
+          [
+            1140,
+            885
+          ],
+          [
+            1045,
+            1015
+          ]
+        ],
+        "landing_yd": 220,
+        "points": [
+          [
+            1270.0,
+            830.0
+          ],
+          [
+            1104.5918902990386,
+            933.4532027486839
+          ],
+          [
+            1045.0,
+            1015.0
+          ]
+        ],
+        "headings": [
+          2.5826754552551296,
+          2.201875714266225,
+          2.201875714266225
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          661.4,
+          487.1,
+          432.1
+        ],
+        "landing_p90": 11.6,
+        "tee_grade": 6.3,
+        "green_grade": 7.7,
+        "tee_flag_or_landing_clear": 0.28,
+        "approach_flag_clear": 0.05
+      },
+      "proposal": {
+        "coords": [
+          [
+            1270,
+            830
+          ],
+          [
+            1140,
+            885
+          ],
+          [
+            1045,
+            1015
+          ]
+        ],
+        "landing_yd": 220,
+        "points": [
+          [
+            1270.0,
+            830.0
+          ],
+          [
+            1104.5918902990386,
+            933.4532027486839
+          ],
+          [
+            1045.0,
+            1015.0
+          ]
+        ],
+        "headings": [
+          2.5826754552551296,
+          2.201875714266225,
+          2.201875714266225
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          661.4,
+          487.1,
+          432.1
+        ],
+        "landing_p90": 11.6,
+        "tee_grade": 6.3,
+        "green_grade": 7.7,
+        "tee_flag_or_landing_clear": 0.28,
+        "approach_flag_clear": 0.05
+      }
+    },
+    "11": {
+      "old": {
+        "coords": [
+          [
+            915,
+            1040
+          ],
+          [
+            740,
+            1070
+          ],
+          [
+            705,
+            1255
+          ]
+        ],
+        "landing_yd": 190,
+        "points": [
+          [
+            915.0,
+            1040.0
+          ],
+          [
+            743.7619319377623,
+            1069.355097382098
+          ],
+          [
+            705.0,
+            1255.0
+          ]
+        ],
+        "headings": [
+          2.9718143796214544,
+          1.776635193261628,
+          1.776635193261628
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.65,
+            7.18
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          308.5,
+          148.9,
+          172.5
+        ],
+        "landing_p90": 14.4,
+        "tee_grade": 5.9,
+        "green_grade": 8.8,
+        "tee_flag_or_landing_clear": 0.26,
+        "approach_flag_clear": 0.44
+      },
+      "proposal": {
+        "coords": [
+          [
+            915,
+            1040
+          ],
+          [
+            740,
+            1070
+          ],
+          [
+            705,
+            1255
+          ]
+        ],
+        "landing_yd": 190,
+        "points": [
+          [
+            915.0,
+            1040.0
+          ],
+          [
+            743.7619319377623,
+            1069.355097382098
+          ],
+          [
+            705.0,
+            1255.0
+          ]
+        ],
+        "headings": [
+          2.9718143796214544,
+          1.776635193261628,
+          1.776635193261628
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.65,
+            7.18
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          308.5,
+          148.9,
+          172.5
+        ],
+        "landing_p90": 14.4,
+        "tee_grade": 5.9,
+        "green_grade": 8.8,
+        "tee_flag_or_landing_clear": 0.26,
+        "approach_flag_clear": 0.44
+      }
+    },
+    "12": {
+      "old": {
+        "coords": [
+          [
+            650,
+            1315
+          ],
+          [
+            790,
+            1315
+          ]
+        ],
+        "landing_yd": null,
+        "points": [
+          [
+            650,
+            1315
+          ],
+          [
+            790,
+            1315
+          ]
+        ],
+        "headings": [
+          0.0,
+          0.0
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          154.4,
+          275.5
+        ],
+        "landing_p90": null,
+        "tee_grade": 6.3,
+        "green_grade": 13.3,
+        "tee_flag_or_landing_clear": 0.25,
+        "approach_flag_clear": null
+      },
+      "proposal": {
+        "coords": [
+          [
+            650,
+            1315
+          ],
+          [
+            790,
+            1315
+          ]
+        ],
+        "landing_yd": null,
+        "points": [
+          [
+            650,
+            1315
+          ],
+          [
+            790,
+            1315
+          ]
+        ],
+        "headings": [
+          0.0,
+          0.0
+        ],
+        "screen_percent": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "shore_distances": [
+          154.4,
+          275.5
+        ],
+        "landing_p90": null,
+        "tee_grade": 6.3,
+        "green_grade": 13.3,
+        "tee_flag_or_landing_clear": 0.25,
+        "approach_flag_clear": null
+      }
+    }
+  },
+  "grid_sha256": "66c0e6e46cc5317bf0d2a1876a121a01deb29b44b11d92647ee171197f127559",
+  "study_only": true
+}

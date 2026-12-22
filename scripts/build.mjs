@@ -23,6 +23,7 @@ import {sources as preservationSources,geometryFor as preservationGeometry,revis
 import {sources as seamSources,geometryFor as seamGeometry,revisionNames as seamNames} from '../tiplinks/architectural-integration-v13.mjs';
 import {sources as standardSources,geometryFor as standardGeometry,revisionNames as standardNames} from '../tiplinks/architectural-standard-v14.mjs';
 import {newSources as frontSources,geometryFor as frontGeometry,revisionNames as frontNames} from '../tiplinks/front-nine.mjs';
+import {newSources as coastalSources,geometryFor as coastalGeometry,revisionNames as coastalNames} from '../tiplinks/coastal-corridor.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
 import {validateRegistry} from '../vendor/tipcore/registry/registry.mjs';
@@ -76,6 +77,7 @@ const summitSeam=await compileLabs([seamSources[2]],{geometryFor:seamGeometry});
 const seamAdmission=preservationAdmission.map((a,i)=>i===2?summitSeam.admitted[0]:a);
 const standardData=await compileLabs(standardSources,{geometryFor:standardGeometry});
 const frontData=await compileLabs(frontSources,{geometryFor:frontGeometry});
+const coastalData=await compileLabs(coastalSources,{geometryFor:coastalGeometry});
 if(!Course.same(standardData.admitted[2],summitSeam.admitted[0]))throw Error("Approved Summit admission changed");
 if(atlanticData.packages[0].manifestSha256!=='eb059abf1bf3d590b63df1b82796bf288c12b992f73ae26c9a02a1145abc6a60')throw Error('Previously approved Hole 6 changed');
 if(climbData.packages[0].manifestSha256!=='2da0a7a444caefa84cc33ac040275b3477f4952c0dd76f93549d5ef2618a9290')throw Error('Previously approved Hole 5 changed');
@@ -323,10 +325,20 @@ for(const name of ['front-nine','front-nine-cluster']){
 }
 await writeFile(join(dist,'lab/main-tiplinks-cluster-v18.mjs'),fairwayV13.replaceAll('cluster-v13.generated.mjs','cluster-v18.generated.mjs').replaceAll('fairway-coastal-cluster-v2.mjs','front-nine-cluster.mjs'));
 
+// V19 replaces only H7–9 with the approved coastal corridors; retain V17 and V18.
+for(const [i,name] of coastalNames.entries())await writeFile(join(dist,'tiplinks/'+name+'.generated.mjs'),js('data',{packages:[coastalData.packages[i]],artifacts:[coastalData.artifacts[i]],admitted:[coastalData.admitted[i]]}));
+await writeFile(join(dist,'tiplinks/cluster-v19.generated.mjs'),"import {clusterData as prev} from './cluster-v17.generated.mjs';\n"+coastalNames.map((name,i)=>"import {data as h"+i+"} from './"+name+".generated.mjs';").join('\n')+"\nexport const clusterData={packages:[...prev.packages,...h0.packages,...h1.packages,...h2.packages],artifacts:[...prev.artifacts,...h0.artifacts,...h1.artifacts,...h2.artifacts],admitted:[...prev.admitted,...h0.admitted,...h1.admitted,...h2.admitted]};\n");
+for(const name of ['coastal-corridor','coastal-corridor-cluster']){
+ let source=await readFile(join(root,'tiplinks',name+'.mjs'),'utf8');
+ for(const [a,b] of Object.entries({'opening':'opening-g2','opening-six-landforms-paint':'opening-six-landforms-paint-v1','cluster-world':'cluster-world-v1','coastal-landscape':'coastal-landscape-v2','landform-character-paint':'landform-character-paint-v2'}))source=source.replaceAll("'./"+a+".mjs'","'./"+b+".mjs'");
+ await writeFile(join(dist,'tiplinks',name+'.mjs'),source);
+}
+await writeFile(join(dist,'lab/main-tiplinks-cluster-v19.mjs'),fairwayV13.replaceAll('cluster-v13.generated.mjs','cluster-v19.generated.mjs').replaceAll('fairway-coastal-cluster-v2.mjs','coastal-corridor-cluster.mjs'));
+
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Front Nine · Completion V0.1')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v18.mjs"')
+ .replace('Playable Preview · V0.2B.6','Coastal Corridor · Reconstruction V0.1')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v19.mjs"')
  .replace('../lab/lab.css','../lab/lab-tiplinks-v2.css')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
  .replace('Two synthetic validation holes. Practice only.','Play Holes 1–9 on one continuous links landscape. Independent practice.')
@@ -344,5 +356,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...frontData.admitted],sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');
