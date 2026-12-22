@@ -8,13 +8,13 @@ try{
  browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1280,height:900}]){
   const ctx=await browser.newContext({viewport,hasTouch:viewport.width!==1280,reducedMotion:viewport.width===390?'no-preference':'reduce',serviceWorkers:'block'}),p=await ctx.newPage(),errors=[],external=[];
-  p.on('pageerror',e=>errors.push(e.message));await p.route(url=>/\/tiplinks\/(?:data\.generated|opening|ascent|cluster)\.mjs$/.test(url.pathname),r=>r.abort());p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
+  p.on('pageerror',e=>errors.push(e.message));await p.route(url=>/\/tiplinks\/(?:data\.generated|opening|ascent|cluster|ascent-g1|cluster-v1|cluster-v1\.generated|ascent-g1\.generated)\.mjs$/.test(url.pathname),r=>r.abort());p.on('request',r=>{if(!r.url().startsWith(base))external.push(r.url())});
   // Include the mobile share URL that previously triggered the query/hash
   // guard and a decorated index.html URL with attempted route overrides.
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
   await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
-  assert.equal(await p.locator('.hole-choice').count(),2);assert.match(await p.locator('#setup .eyebrow').textContent(),/Hole 2.*V0.1/);
+  assert.equal(await p.locator('.hole-choice').count(),2);assert.match(await p.locator('#setup .eyebrow').textContent(),/Hole 2.*V0.2/);
   assert.equal(await p.locator('[data-slug="tiplinks-hole-1"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#pin').inputValue(),'centre');
   console.log('PASS TIPLinks route, inert link metadata and default selection '+route);
@@ -24,7 +24,7 @@ try{
    await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption(second?'calm':'wsw');await p.locator('#pin').selectOption(second?'centre':'rear-right');await p.locator('#start').click();
    await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
    assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
-   assert.match(await p.locator('#diagnostics').textContent(),second?/tiplinks-ascent-g1 · 1\.0\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/);
+   assert.match(await p.locator('#diagnostics').textContent(),second?/tiplinks-ascent-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/);
    assert.equal(await p.locator('#hud-hole').textContent(),second?'Hole 2 · Par 5':'Hole 1 · Par 4');
    assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'2');
    const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
@@ -32,7 +32,15 @@ try{
    await p.locator('#expand-course').click();assert.equal(await p.locator('#expand-course').getAttribute('aria-pressed'),'true');await p.locator('#expand-course').click();
    await p.locator('#flyover').click();await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='green');assert.ok(!pix.equals(await canvas.screenshot()),'flyover/green view changes canvas');
    if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-green-'+viewport.width+'.png'});
-   await p.locator('#shot-view').click();await p.locator('#plan-view').click();assert.equal(await p.locator('#hole-plan').isVisible(),true);await p.locator('#close-plan').click();
+   await p.locator('#shot-view').click();await p.locator('#plan-view').click();assert.equal(await p.locator('#hole-plan').isVisible(),true);
+   await p.waitForFunction(()=>Number(document.querySelector('#hole-plan').dataset.planScaleX)>0);
+   for(const id of ['#map','#hole-plan']){
+    const canvas=p.locator(id),sx=+await canvas.getAttribute('data-plan-scale-x'),sy=+await canvas.getAttribute('data-plan-scale-y');
+    assert.ok(Math.abs(sx/sy-1)<.045,'true scale '+id+' '+sx+'/'+sy);
+   }
+   const planRect=await p.locator('#hole-plan').boundingBox(),closeRect=await p.locator('#close-plan').boundingBox();assert.ok(planRect.y+planRect.height<=closeRect.y+1,'button must not cover map');
+   if(process.env.TIPLINKS_SCREENSHOTS)await p.screenshot({path:process.env.TIPLINKS_SCREENSHOTS+'/'+slug+'-plan-'+viewport.width+'.png'});
+   await p.locator('#close-plan').click();
    await p.locator('#club').selectOption('Driver');await p.locator('#technical summary').click();await p.locator('#manual').check();await p.locator('#manual-strike').click();
    if(viewport.width===390){await p.waitForFunction(()=>document.documentElement.dataset.labState==='shot'&&Number(document.querySelector('#course-view').dataset.flightTrailPoints)>2,{},{timeout:30000});console.log('PASS active ball flight trail visible');}
    await p.waitForFunction(()=>['playing','complete','error'].includes(document.documentElement.dataset.labState)&&document.querySelector('#strokes').textContent!=='0',{},{timeout:60000});

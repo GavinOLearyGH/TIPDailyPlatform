@@ -2,7 +2,7 @@ import {mountProductHeader} from '../vendor/tipcore/components/product-menu/prod
 import {labData} from './data.generated.mjs';
 const connected=/\/connected\/(?:index\.html)?$/.test(location.pathname);
 const opening=/\/tiplinks\/(?:index\.html)?$/.test(location.pathname);
-let buildConnectedView;
+let buildConnectedView,tiplinksPlan;
 import {createLabCatalog,ENGINE} from '../construction/provider.mjs';
 import {createRenderer,makeAtlas,createRound,Controls,Physics,Execution,ClubLie,ShortGame,ShotHUD,ViewControls,Wind,canPlayShortShot,estimateShortCarry,fullBag} from '../engine/releases/0.1.0/index.mjs';
 import {swingClock,fitPull,wrapHeading,frameClock} from '../gameplay/swing.mjs';
@@ -98,7 +98,7 @@ function shotRead(now){
 }
 function updateMap(b){
  const a=animating?null:{x:b.x+Math.cos(heading)*Math.min(distance(),40),z:b.z+Math.sin(heading)*Math.min(distance(),40)};
- ShotHUD.drawShotMap(el('map'),atlas,active.course,{ball:b,trail:mapTrail,orangeTrail,aim:a,targets:[pin()],start:active.slot.teePosition});
+ (tiplinksPlan??ShotHUD.drawShotMap)(el('map'),atlas,active.course,{ball:b,trail:mapTrail,orangeTrail,aim:a,targets:[pin()],start:active.slot.teePosition});
 }
 function hideMarkers(){
  for(const id of ['ball-ring','aim-ring','face-pin-pulse','pull-line','pull-handle','pull-aim'])el(id).hidden=true;
@@ -146,9 +146,9 @@ function render(b=ball(),now=performance.now(),tick=clockTick){
 }
 function drawFullPlan(b){
  const cv=el('hole-plan'),dpr=Math.min(2,devicePixelRatio||1);
- cv.width=Math.max(1,Math.round(cv.clientWidth*dpr));cv.height=Math.max(1,Math.round(cv.clientHeight*dpr));
+ if(!tiplinksPlan){cv.width=Math.max(1,Math.round(cv.clientWidth*dpr));cv.height=Math.max(1,Math.round(cv.clientHeight*dpr))}
  const target=pin(),aim={x:b.x+Math.cos(heading)*Math.min(45,distance()),z:b.z+Math.sin(heading)*Math.min(45,distance())};
- ShotHUD.drawShotMap(cv,atlas,active.course,{ball:b,trail:mapTrail,orangeTrail,aim,targets:[target],start:active.slot.teePosition});
+ (tiplinksPlan??ShotHUD.drawShotMap)(cv,atlas,active.course,{ball:b,trail:mapTrail,orangeTrail,aim,targets:[target],start:active.slot.teePosition});
 }
 function drawSlopes(){
  const layer=el('slope-markers');
@@ -366,4 +366,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&bu
 // The connected proof selects only the two sealed packages by pathname.
  // Shared/mobile link decorations are inert; never use query or fragment
  // values to select a course, hole, pin, mode or configuration.
-try{if(!connected&&!opening&&(location.search||location.hash))throw Error('Unsupported lab route');if(opening){const [{clusterData},world]=await Promise.all([import('../tiplinks/cluster-v1.generated.mjs'),import('../tiplinks/cluster-v1.mjs')]);for(const pkg of clusterData.packages){const src=world.sources.find(s=>s.holeId===pkg.manifest.holes[0]?.holeId);if(!src||pkg.manifest.packageVersion!==src.packageVersion||pkg.manifest.holes[0].geometryRevision!==src.geometryRevision)throw Error('TIPLinks geometry and landscape revisions differ')}buildConnectedView=world.clusterView;catalog=await createLabCatalog(clusterData)}else if(connected){const [{connectedData},world]=await Promise.all([import('../connected/data.generated.mjs'),import('../connected/world.mjs')]);buildConnectedView=world.connectedView;catalog=await createLabCatalog(connectedData)}else catalog=await createLabCatalog(labData);selectCards();choose(catalog.list[0].slug);text('setup-status',opening?'Validated · Shared TIPLinks estate · Independent practice':connected?'Validated · Shared terrain · Independent practice':'Validated · Engine 0.1.0 · In-memory practice');document.documentElement.dataset.labState='ready'}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}
+try{if(!connected&&!opening&&(location.search||location.hash))throw Error('Unsupported lab route');if(opening){const [{clusterData},world,plan]=await Promise.all([import('../tiplinks/cluster-v2.generated.mjs'),import('../tiplinks/cluster-v2.mjs'),import('../tiplinks/plan-v2.mjs')]);tiplinksPlan=plan.drawProportionalShotMap;el('plan-overlay').classList.add('true-scale-plan');for(const pkg of clusterData.packages){const src=world.sources.find(s=>s.holeId===pkg.manifest.holes[0]?.holeId);if(!src||pkg.manifest.packageVersion!==src.packageVersion||pkg.manifest.holes[0].geometryRevision!==src.geometryRevision)throw Error('TIPLinks geometry and landscape revisions differ')}buildConnectedView=world.clusterView;catalog=await createLabCatalog(clusterData)}else if(connected){const [{connectedData},world]=await Promise.all([import('../connected/data.generated.mjs'),import('../connected/world.mjs')]);buildConnectedView=world.connectedView;catalog=await createLabCatalog(connectedData)}else catalog=await createLabCatalog(labData);selectCards();choose(catalog.list[0].slug);text('setup-status',opening?'Validated · Shared TIPLinks estate · Independent practice':connected?'Validated · Shared terrain · Independent practice':'Validated · Engine 0.1.0 · In-memory practice');document.documentElement.dataset.labState='ready'}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}

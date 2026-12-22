@@ -1,0 +1,9 @@
+{
+  "amends": "TIPLinks Routing Master Plan V0.3",
+  "hole": 2,
+  "revision": "V0.2",
+  "par": 5,
+  "yards": 482,
+  "coords": [[1600,605],[1645,460],[1659,390],[1652,330],[1630,260],[1600,182]],
+  "note": "Only Hole 2 is superseded. All other V0.3 routing entries remain authoritative."
+}

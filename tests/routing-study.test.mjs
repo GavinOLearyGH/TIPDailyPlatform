@@ -25,3 +25,20 @@ test('V0.3 numerical shot-camera study matches the current camera math and terra
  for(const s of plan){const tee=s.coords[0],green=s.coords.at(-1),f=s.first?.xy,q=s.second?.xy;assert.equal(clearance(tee,f??green,f ? .35 : 2),s.cameraTee.clearance);if(f)assert.equal(clearance(q??f,green,2),s.cameraApproach.clearance);if(q)assert.equal(clearance(f,q,.35),s.cameraSecondLanding.clearance);}
  assert.ok(plan[3].cameraTee.clearance<0);assert.ok(plan[6].cameraApproach.clearance>0&&plan[6].cameraApproach.clearance<.1);
 });
+test('approved isolated Hole 2 V0.2 amendment is a 482 yd natural sweep, within dry separated routing bands',()=>{
+ const a=JSON.parse(readFileSync(new URL('../docs/routing-hole2-v02.json',import.meta.url)));
+ assert.equal(a.hole,2);assert.equal(a.par,5);assert.equal(a.yards,482);assert.deepEqual(a.coords[0],plan[1].coords[0]);
+ assert.equal(Math.round(length(a.coords)/.9144),482);
+ assert.equal(dist(a.coords.at(-1),plan[1].coords.at(-1)),48);
+ const headings=segments(a.coords).map(([p,q])=>Math.atan2(q[0]-p[0],p[1]-q[1])*180/Math.PI);
+ assert.ok(Math.abs(headings.at(-1)-headings[0])>=30&&Math.abs(headings.at(-1)-headings[0])<=40);
+ assert.ok(headings.slice(1).every((h,i)=>Math.abs(h-headings[i])<=22));
+ const shore=Array.from({length:SITE.depth/5+1},(_,i)=>[coastX(i*5),i*5]);let min=Infinity;
+ for(const [p,q] of segments(a.coords)){
+  assert.ok(Math.min(p[0],q[0],SITE.width-p[0],SITE.width-q[0],p[1],q[1],SITE.depth-p[1],SITE.depth-q[1])>25);
+  assert.ok(Math.min(...segments(shore).map(([c,d])=>segDist(p,q,c,d)))>75);
+  for(const h of plan.filter(h=>h.n!==2))for(const [c,d] of segments(h.coords))min=Math.min(min,segDist(p,q,c,d));
+ }
+ assert.ok(min>=60,'other corridors separated: '+min);
+ assert.equal(plan.reduce((n,h)=>n+(h.n===2?a.yards:h.yards),0),6100);
+});
