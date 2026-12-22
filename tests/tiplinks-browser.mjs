@@ -14,7 +14,7 @@ try{
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
   await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
-  assert.equal(await p.locator('.hole-choice').count(),6);assert.match(await p.locator('#setup .eyebrow').textContent(),/Landform Character.*Hole 2 V0.2/);
+  assert.equal(await p.locator('.hole-choice').count(),6);assert.match(await p.locator('#setup .eyebrow').textContent(),/Opening Six.*Architectural Standard V1.0/);
   assert.equal(await p.locator('[data-slug="tiplinks-hole-1"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#pin').inputValue(),'centre');
   console.log('PASS TIPLinks route, inert link metadata and default selection '+route);
@@ -24,7 +24,7 @@ try{
    await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption(second||third||fourth||fifth||sixth?'calm':'wsw');await p.locator('#pin').selectOption(second||third||fourth||fifth||sixth?'centre':'rear-right');await p.locator('#start').click();
    await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
    assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
-   assert.match(await p.locator('#diagnostics').textContent(),sixth?/tiplinks-atlantic-window-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g2 · 1\.1\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g4 · 1\.3\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g4 · 1\.3\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g7 · 1\.6\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g5 · 1\.4\.0 · tipdaily-engine-0\.1\.0/);
+   assert.match(await p.locator('#diagnostics').textContent(),sixth?/tiplinks-atlantic-window-g3 · 1\.2\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g3 · 1\.2\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g5 · 1\.4\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g5 · 1\.4\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g7 · 1\.6\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/);
    assert.equal(await p.locator('#hud-hole').textContent(),sixth?'Hole 6 · Par 3':fifth?'Hole 5 · Par 5':fourth?'Hole 4 · Par 4':third?'Hole 3 · Par 3':second?'Hole 2 · Par 5':'Hole 1 · Par 4');
    assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'6');
    const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
@@ -77,7 +77,7 @@ try{
      // at the same existing flyover's representative coastal reveal frame.
      const proof=await p.evaluate(async()=>{
       const [{clusterData},world,{createLabCatalog},{createRenderer,makeAtlas},{flyoverPath,flyoverCamera}]=await Promise.all([
-       import('../tiplinks/cluster-v11.generated.mjs'),import('../tiplinks/landform-character-cluster-v2.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
+       import('../tiplinks/cluster-v12.generated.mjs'),import('../tiplinks/opening-six-landforms-cluster-v1.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
       const cat=await createLabCatalog(clusterData),a=await cat.open({slug:'tiplinks-hole-6',teeId:'standard',pinId:'centre'}),v=world.clusterView(a,cat),m=world.modules.at(-1),atlas=makeAtlas(a.course,v),b=v.bounds;
       const q=m.fromWorld({x:100,y:0,z:220}),color=Array.from(atlas.getContext('2d').getImageData(Math.floor((q.x-b.minX)/(b.maxX-b.minX)*atlas.width),Math.floor((q.z-b.minZ)/(b.maxZ-b.minZ)*atlas.height),1,1).data);
       const c=document.createElement('canvas');c.style.cssText='position:fixed;left:-900px;top:0;width:390px;height:600px';document.body.append(c);

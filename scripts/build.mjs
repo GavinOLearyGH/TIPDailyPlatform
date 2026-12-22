@@ -15,6 +15,7 @@ import {sources as climbSources,geometryFor as climbGeometry} from '../tiplinks/
 import {sources as atlanticSources,geometryFor as atlanticGeometry} from '../tiplinks/atlantic-window.mjs';
 import {sources as complexSources,geometryFor as complexGeometry,revisionNames as complexNames} from '../tiplinks/green-complex.mjs';
 import {sources as integratedSources,geometryFor as integratedGeometry} from '../tiplinks/landscape-integration.mjs';
+import {sources as openingSixSources,geometryFor as openingSixGeometry,revisionNames as openingSixNames} from '../tiplinks/opening-six-landforms.mjs';
 import {sources as characterSources,geometryFor as characterGeometry} from '../tiplinks/landform-character.mjs';
 import {ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {verifyEngine} from '../engine/testing/identity.mjs';
@@ -60,6 +61,7 @@ const atlanticData=await compileLabs(atlanticSources,{geometryFor:atlanticGeomet
 const complexData=await compileLabs(complexSources,{geometryFor:complexGeometry});
 const integratedData=await compileLabs([integratedSources[1]],{geometryFor:integratedGeometry});
 const characterData=await compileLabs([characterSources[1]],{geometryFor:characterGeometry});
+const openingSixData=await compileLabs(openingSixSources,{geometryFor:openingSixGeometry});
 if(atlanticData.packages[0].manifestSha256!=='eb059abf1bf3d590b63df1b82796bf288c12b992f73ae26c9a02a1145abc6a60')throw Error('Previously approved Hole 6 changed');
 if(climbData.packages[0].manifestSha256!=='2da0a7a444caefa84cc33ac040275b3477f4952c0dd76f93549d5ef2618a9290')throw Error('Previously approved Hole 5 changed');
 const approvedGreenHashes=['ae994254930b3e7d71e1066f8024dfbdd35fe5ea969167890651ed7086846bf1','be417707ef064c100fb5746c2e2aa01e800a55928272d935468c0c3571488b7d','7b2385ddef65f880b32c7d6a4a465e3ea3c4e6e83f0d12b2ba98d21a007b250a','240a06b5af3ec5685f2f4a452af398fb8504e29c01107374e37a71ecb8f51525'];
@@ -220,14 +222,27 @@ await writeFile(join(dist,'tiplinks/landform-character-paint-v2.mjs'),(await rea
 await writeFile(join(dist,'tiplinks/landform-character-cluster-v2.mjs'),(await readFile(join(root,'tiplinks/landform-character-cluster.mjs'),'utf8')).replace("'./cluster-world.mjs'","'./cluster-world-v1.mjs'").replace("'./coastal-landscape.mjs'","'./coastal-landscape-v2.mjs'").replace("'./green-complex-paint.mjs'","'./green-complex-paint-v2.mjs'").replace("'./landform-character.mjs'","'./landform-character-v2.mjs'").replace("'./landform-character-paint.mjs'","'./landform-character-paint-v2.mjs'"));
 await writeFile(join(dist,'lab/main-tiplinks-cluster-v11.mjs'),currentMain.replaceAll('cluster-v9.generated.mjs','cluster-v11.generated.mjs').replaceAll('green-complex-cluster-v2.mjs','landform-character-cluster-v2.mjs'));
 
+// V12: retain the approved H2 blob and all earlier revisions.
+for(let i=0;i<6;i++)if(i!==1){
+ const d={packages:[openingSixData.packages[i]],artifacts:[openingSixData.artifacts[i]],admitted:[openingSixData.admitted[i]]};
+ await writeFile(join(dist,'tiplinks/'+openingSixNames[i]+'.generated.mjs'),js('data',d));
+}
+await writeFile(join(dist,'tiplinks/cluster-v12.generated.mjs'),openingSixNames.map((name,i)=>"import {data as h"+i+"} from './"+name+".generated.mjs';").join('\n')+"\nexport const clusterData={packages:[...h0.packages,...h1.packages,...h2.packages,...h3.packages,...h4.packages,...h5.packages],artifacts:[...h0.artifacts,...h1.artifacts,...h2.artifacts,...h3.artifacts,...h4.artifacts,...h5.artifacts],admitted:[...h0.admitted,...h1.admitted,...h2.admitted,...h3.admitted,...h4.admitted,...h5.admitted]};\n");
+for(const name of ['opening-six-landforms','opening-six-landforms-paint','opening-six-landforms-cluster']){
+ let source=await readFile(join(root,'tiplinks',name+'.mjs'),'utf8');
+ for(const [a,b] of Object.entries({'landform-character':'landform-character-v2','atlantic-cluster':'atlantic-cluster-v2','landscape-integration-paint':'landscape-integration-paint-v1','opening-six-landforms':'opening-six-landforms-v1','opening-six-landforms-paint':'opening-six-landforms-paint-v1','cluster-world':'cluster-world-v1','coastal-landscape':'coastal-landscape-v2','landform-character-paint':'landform-character-paint-v2'}))source=source.replaceAll("'./"+a+".mjs'","'./"+b+".mjs'");
+ await writeFile(join(dist,'tiplinks',name+'-v1.mjs'),source);
+}
+await writeFile(join(dist,'lab/main-tiplinks-cluster-v12.mjs'),currentMain.replaceAll('cluster-v9.generated.mjs','cluster-v12.generated.mjs').replaceAll('green-complex-cluster-v2.mjs','opening-six-landforms-cluster-v1.mjs'));
+
 await cp(join(dist,'lab/lab.css'),join(dist,'lab/lab-tiplinks-v2.css'));
 const openingHtml=(await readFile(join(root,'lab/index.html'),'utf8'))
  .replace('TIPDaily — Course Lab','TIPDaily — TIPLinks')
- .replace('Playable Preview · V0.2B.6','Landform Character · Hole 2 V0.2')
- .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v11.mjs"')
+ .replace('Playable Preview · V0.2B.6','Opening Six · Architectural Standard V1.0')
+ .replace('src="../lab/main.mjs"','src="../lab/main-tiplinks-cluster-v12.mjs"')
  .replace('../lab/lab.css','../lab/lab-tiplinks-v2.css')
  .replace('>Course Lab</h1>','>TIPLinks</h1>')
- .replace('Two synthetic validation holes. Practice only.','Play Holes 1–6 on one continuous landscape. Hole 2: landform character prototype. Independent practice.')
+ .replace('Two synthetic validation holes. Practice only.','Play Holes 1–6 on one continuous landscape. Integrated green complexes and directional bunker faces. Independent practice.')
  .replace('Choose a test hole','Choose a hole')
  .replace('‹ Course Lab','‹ TIPLinks')
  .replace('<option value="tail">8 mph tailwind</option>','<option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option>');
@@ -242,5 +257,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:complexData.admitted.map((a,i)=>i===1?characterData.admitted[0]:a),sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:openingSixData.admitted,sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');
