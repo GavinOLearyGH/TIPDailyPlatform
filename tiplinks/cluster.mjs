@@ -17,11 +17,11 @@ const boundsCorners=b=>[[b.minX,b.minZ],[b.maxX,b.minZ],[b.maxX,b.maxZ],[b.minX,
 const rawWorld=(x,z)=>{const q=one.fromWorld({x,z,y:0});return one.rawHeight(q.x,q.z)+one.spec.transform.translation.y};
 const cache=new WeakMap();
 function grasses(g,m){if(!cache.has(g))cache.set(g,nativeGrass({bounds:g.bounds,surfaces:g.surfaces,toWorld:m.toWorld}));return cache.get(g)}
-export function clusterView(active,catalog){
+export function clusterView(active,catalog,{revisionSources=sources,paintCourse=paintLinksGround}={}){
  const owner=modules.find(m=>m.spec.holeId===active.slot.holeId);if(!owner)throw Error('Not a TIPLinks hole');
  const local=(m,x,z,y=0)=>owner.fromWorld(m.toWorld(x,z,y));
  const entries=modules.map(m=>{
-  const g=catalog.overview(m.spec.slug);if(!g||g.holeId!==m.spec.holeId||g.geometryRevision!==m.sources[0].geometryRevision)throw Error('Missing validated TIPLinks neighbor');
+  const g=catalog.overview(m.spec.slug);if(!g||g.holeId!==m.spec.holeId||g.geometryRevision!==revisionSources.find(s=>s.holeId===m.spec.holeId)?.geometryRevision)throw Error('Missing validated TIPLinks neighbor');
   const origin=local(m,0,0),angle=m.spec.transform.yawRadians-owner.spec.transform.yawRadians,
     transform={a:Math.cos(angle),b:Math.sin(angle),x:origin.x,z:origin.z};
   if(m===owner)Object.assign(transform,{a:1,b:0,x:0,z:0});
@@ -67,7 +67,7 @@ export function clusterView(active,catalog){
   ctx.putImageData(img,0,0);c.drawImage(cv,vb.minX,vb.minZ,vb.maxX-vb.minX,vb.maxZ-vb.minZ);c.restore();
   for(const e of entries){const {a,b,x,z}=e.transform,g=e.g.bounds;
    c.save();c.transform(a,b,-b,a,x,z);c.beginPath();c.rect(g.minX,g.minZ,g.maxX-g.minX,g.maxZ-g.minZ);c.clip();
-   paintLinksGround(c,{viewBounds:g,playBounds:g,shapes:e.course.shapes,toWorld:e.m.toWorld,tufts:e.tufts});c.restore();
+   paintCourse(c,{viewBounds:g,playBounds:g,shapes:e.course.shapes,toWorld:e.m.toWorld,tufts:e.tufts});c.restore();
   }
  }
  const layers=entries.slice().sort((a,b)=>Number(a.foreground)-Number(b.foreground)).map(e=>({course:e.foreground?{...e.course,paintGroundDetails:paint}:e.course,foreground:e.foreground,transform:e.transform}));
