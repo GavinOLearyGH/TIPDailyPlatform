@@ -14,7 +14,7 @@ try{
   const route=viewport.width===390?'tiplinks/?utm_source=chatgpt.com#preview':viewport.width===844?'tiplinks/index.html?course=fixture-b&hole=unknown&pin=right#other':'tiplinks/';
   await p.goto(base+route);await p.waitForFunction(()=>['ready','error'].includes(document.documentElement.dataset.labState),{},{timeout:60000});
   assert.equal(await p.locator('html').getAttribute('data-lab-state'),'ready',await p.locator('#setup-status').textContent());
-  assert.equal(await p.locator('.hole-choice').count(),6);assert.match(await p.locator('#setup .eyebrow').textContent(),/Fairway & Coastal Architecture.*V0.2/);
+  assert.equal(await p.locator('.hole-choice').count(),6);assert.match(await p.locator('#setup .eyebrow').textContent(),/Opening Six.*Architectural Integration V1.1/);
   assert.equal(await p.locator('[data-slug="tiplinks-hole-1"]').getAttribute('aria-pressed'),'true');
   assert.equal(await p.locator('#pin').inputValue(),'centre');
   console.log('PASS TIPLinks route, inert link metadata and default selection '+route);
@@ -24,7 +24,7 @@ try{
    await p.locator('[data-slug="'+slug+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#wind').selectOption(second||third||fourth||fifth||sixth?'calm':'wsw');await p.locator('#pin').selectOption(second||third||fourth||fifth||sixth?'centre':'rear-right');await p.locator('#start').click();
    await p.waitForFunction(()=>['playing','error'].includes(document.documentElement.dataset.labState),{},{timeout:90000});
    assert.equal(await p.locator('html').getAttribute('data-lab-state'),'playing',await p.locator('#setup-status').textContent());
-   assert.match(await p.locator('#diagnostics').textContent(),sixth?/tiplinks-atlantic-window-g4 · 1\.3\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g4 · 1\.3\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g6 · 1\.5\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g8 · 1\.7\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g7 · 1\.6\.0 · tipdaily-engine-0\.1\.0/);
+   assert.match(await p.locator('#diagnostics').textContent(),sixth?/tiplinks-atlantic-window-g5 · 1\.4\.0 · tipdaily-engine-0\.1\.0/:fifth?/tiplinks-long-climb-g5 · 1\.4\.0 · tipdaily-engine-0\.1\.0/:fourth?/tiplinks-descent-g7 · 1\.6\.0 · tipdaily-engine-0\.1\.0/:third?/tiplinks-summit-g7 · 1\.6\.0 · tipdaily-engine-0\.1\.0/:second?/tiplinks-ascent-g9 · 1\.8\.0 · tipdaily-engine-0\.1\.0/:/tiplinks-opening-g8 · 1\.7\.0 · tipdaily-engine-0\.1\.0/);
    assert.equal(await p.locator('#hud-hole').textContent(),sixth?'Hole 6 · Par 3':fifth?'Hole 5 · Par 5':fourth?'Hole 4 · Par 4':third?'Hole 3 · Par 3':second?'Hole 2 · Par 5':'Hole 1 · Par 4');
    assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'6');
    const canvas=p.locator('#course-view');const pix=await canvas.screenshot();shots.push(pix);
@@ -74,20 +74,22 @@ try{
     console.log('PASS Atlantic Window short-iron approach and green read');
     if(viewport.width===390){
      // Build the published graph on a separate, bounded rendering canvas,
-     // at the same existing flyover's representative coastal reveal frame.
+     // with an explicit diagnostic side-on camera (not the player flyover).
      const proof=await p.evaluate(async()=>{
       const [{clusterData},world,{createLabCatalog},{createRenderer,makeAtlas},{flyoverPath,flyoverCamera}]=await Promise.all([
-       import('../tiplinks/cluster-v13.generated.mjs'),import('../tiplinks/fairway-coastal-cluster-v2.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
+       import('../tiplinks/cluster-v14.generated.mjs'),import('../tiplinks/architectural-integration-cluster-v11.mjs'),import('../construction/provider.mjs'),import('../engine/releases/0.1.0/index.mjs'),import('../gameplay/cameras.mjs')]);
       const cat=await createLabCatalog(clusterData),a=await cat.open({slug:'tiplinks-hole-6',teeId:'standard',pinId:'centre'}),v=world.clusterView(a,cat),m=world.modules.at(-1),atlas=makeAtlas(a.course,v),b=v.bounds;
       const q=m.fromWorld({x:100,y:0,z:220}),color=Array.from(atlas.getContext('2d').getImageData(Math.floor((q.x-b.minX)/(b.maxX-b.minX)*atlas.width),Math.floor((q.z-b.minZ)/(b.maxZ-b.minZ)*atlas.height),1,1).data);
       const c=document.createElement('canvas');c.style.cssText='position:fixed;left:-900px;top:0;width:390px;height:600px';document.body.append(c);
-      const renderer=createRenderer(c,v.renderCourse,atlas,v,{sky:'clear',day:'2027-03-14'},{flagColor:a.geometry.flagColor}),path=flyoverPath(a.course,a.slot.teePosition),cam=world.coastalFlyoverCamera(6,a.course,path,.65,390/600);
-      renderer.frame({...cam,drone:true,ball:a.session.snapshot().round.ball,pin:a.slot.pinPosition});
+      const renderer=createRenderer(c,v.renderCourse,atlas,v,{sky:'clear',day:'2027-03-14'},{flagColor:a.geometry.flagColor}),path=flyoverPath(a.course,a.slot.teePosition),cam=world.coastalFlyoverCamera(6,a.course,path,.65,390/600),baseCam=flyoverCamera(a.course,path,.65,390/600);
+      const aligned=cam.eye[0]===baseCam.eye[0]&&cam.eye[2]===baseCam.eye[2]&&JSON.stringify(cam.target)===JSON.stringify(baseCam.target);
+      const diagnostic={eye:cam.eye,target:[q.x,q.y,q.z]};
+      renderer.frame({...diagnostic,drone:true,ball:a.session.snapshot().round.ball,pin:a.slot.pinPosition});
       const gl=c.getContext('webgl'),pixels=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
       let water=0;for(let i=0;i<pixels.length;i+=4){const [r,g,b]=[pixels[i],pixels[i+1],pixels[i+2]];if(b>g+8&&g>r+18&&g<165&&b<200)water++}
-      gl.getExtension('WEBGL_lose_context')?.loseContext();c.remove();return {color,water,waterLayers:v.waterLayers.length,plane:v.waterLayers[0].course.waterHeight};
+      gl.getExtension('WEBGL_lose_context')?.loseContext();c.remove();return {aligned,color,water,waterLayers:v.waterLayers.length,plane:v.waterLayers[0].course.waterHeight};
      });
-     assert.ok(proof.color[2]>proof.color[1]+9&&proof.color[2]>proof.color[0]+30,'ocean atlas mask');assert.equal(proof.waterLayers,1);assert.equal(proof.plane,-30);assert.ok(proof.water>200,'recognisable blue water in true flyover frame '+JSON.stringify(proof));console.log('PASS actual Atlantic water shader and portrait coastal flyover '+JSON.stringify(proof));
+     assert.ok(proof.color[2]>proof.color[1]+9&&proof.color[2]>proof.color[0]+30,'ocean atlas mask');assert.equal(proof.waterLayers,1);assert.equal(proof.plane,-30);assert.ok(proof.aligned,'published flyover retains corridor framing');assert.ok(proof.water>200,'recognisable blue water from diagnostic seaward view '+JSON.stringify(proof));console.log('PASS actual Atlantic water shader and forward portrait flyover '+JSON.stringify(proof));
     }
    }
    if(third){assert.equal(await p.locator('#lie').textContent(),'Green');await p.waitForFunction(()=>Number(document.querySelector('#course-view').dataset.tipFlagMarks)>0);assert.ok(await p.locator('.tiplinks-flag-identity').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)));console.log('PASS Summit green and projected TIP shield');
