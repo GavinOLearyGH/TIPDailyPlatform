@@ -5,13 +5,13 @@ import {groundAt,validateTopology} from '../construction/geometry.mjs';
 import {courseAdapter} from '../construction/provider.mjs';
 import {estateHeight as sampleHeight} from './estate-expansion-v05.mjs';
 import {nativeGrass,linksColor} from './landscape.mjs';
-export function createClusterView({modules,revisionSources,paintCourse,views}){
+export function createClusterView({modules,revisionSources,paintCourse,views,landscapeHeight=sampleHeight}){
  if(!Array.isArray(modules)||modules.length<2||revisionSources.length!==modules.length)throw Error('Invalid connected cluster');
  const estate=modules[0],placements=modules.map(m=>({holeId:m.spec.holeId,bounds:m.sources[0].bounds,transform:m.spec.transform}));
  validateTopology(placements,placements.slice(1).map((p,i)=>[placements[i].holeId,p.holeId]));
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),smooth=n=>{n=clamp(n,0,1);return n*n*(3-2*n)};
 const boundsCorners=b=>[[b.minX,b.minZ],[b.maxX,b.minZ],[b.maxX,b.maxZ],[b.minX,b.maxZ]];
-const rawWorld=(x,z)=>sampleHeight(x,z);
+const rawWorld=(x,z)=>landscapeHeight(x,z);
 const cache=new WeakMap();
 function grasses(g,m){if(!cache.has(g))cache.set(g,nativeGrass({bounds:g.bounds,surfaces:g.surfaces,toWorld:m.toWorld}));return cache.get(g)}
 return function clusterView(active,catalog){
