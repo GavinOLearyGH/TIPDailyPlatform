@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-tip-focus="0.1.4" data-tip-theme="heritage">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F5F2E9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>TIPLinks | Full Estate Landscape Review</title>
+<link rel="icon" href="../vendor/tipcore/assets/identity/favicon.ico"><link rel="stylesheet" href="../vendor/tipcore/design/tokens.css"><link rel="stylesheet" href="../vendor/tipcore/design/focus.css"><link rel="stylesheet" href="../terrain/terrain.css">
+<link rel="stylesheet" href="review.css">
+<script type="module" src="main.mjs"></script>
+</head>
+<body>
+<header class="mast"><a href="../" class="back">‹ TIPDaily Platform</a><span>The Irish Par</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">TIPLINKS · SUMMIT & HEADLAND REFINEMENT V1.1</p><h1>Full estate landscape</h1><p>Review the built front nine and proposed back nine together. Explore every tee and green site, or export the north-up plan for markup.</p></div><div class="summary"><strong>2,000 × 1,550 m</strong><span>9 playable · 9 proposed</span></div></section>
+<section class="explorer" aria-label="Terrain explorer">
+<div class="toolbar"><div class="segmented" role="group" aria-label="View type"><button id="aerial" aria-pressed="false">Aerial</button><button id="ground" aria-pressed="false">Ground view</button><button id="plan" aria-pressed="true">Topo plan</button></div><button id="reset" class="subtle">Reset view</button></div>
+<div class="stage" id="stage" data-view="plan">
+<canvas id="world" aria-label="Interactive 3D terrain. Drag to change viewing angle." tabindex="0" hidden></canvas>
+<canvas id="map" aria-label="Topographic terrain plan. Tap a land location to select a ground viewpoint." tabindex="0"></canvas>
+<canvas id="routing-overlay" aria-hidden="true" hidden></canvas>
+<div class="scene-label" id="scene-label">Full estate topographic plan</div>
+<div class="compass" id="compass" aria-hidden="true">N <span id="bearing">↑</span></div>
+<div class="map-legend" id="map-legend" hidden>5 m contours · 1–9 built / 10–18 proposed</div>
+<div class="zoom" id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
+<div class="position" id="position" aria-live="polite"></div>
+</div>
+<div class="view-controls"><label for="viewpoint">Viewpoint</label><select id="viewpoint"></select><div class="move" id="move" hidden role="group" aria-label="Move ground camera"><button data-move="left" aria-label="Move left">←</button><button data-move="forward" aria-label="Move forward">↑</button><button data-move="back" aria-label="Move backward">↓</button><button data-move="right" aria-label="Move right">→</button></div></div>
+<button id="export-plan" type="button">Download full topographical plan (PNG)</button>
+<label id="routes-toggle" hidden><input id="show-routes" type="checkbox" checked> Show routing overlay</label>
+<p class="hint" id="hint">Drag to orbit · use + / − to zoom. Switch to ground view to explore the land at eye level.</p>
+<p id="status" role="status">Loading landscape…</p>
+</section>
+<section class="details"><div><h2>One connected landscape</h2><p>The front nine shows the current playable terrain and surface outlines. Gold dashed lines mark the unchanged provisional back nine, without constructed fairways or greens. Ground viewpoints are for inspection, not play.</p></div><dl><div><dt>Estate elevation</dt><dd id="elevation-range">—</dd></div><div><dt>Terrain samples</dt><dd id="sample-count">—</dd></div><div><dt>Rendered mesh</dt><dd>5 m · current course terrain</dd></div><div><dt>North / datum</dt><dd>−Z / sea level 0 m</dd></div></dl></section>
+<p><a href="../tiplinks-headland-v11/">Play front nine review</a> · <a href="../terrain/">Original terrain study</a></p>
+<p class="foot">Landscape review only · No new playable holes · No engine or Course Data Contract changes · TIPDaily Engine 0.1.0 remains independent.</p>
+</main>
+</body></html>

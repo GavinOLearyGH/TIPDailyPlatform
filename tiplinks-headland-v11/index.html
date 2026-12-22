@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-tip-focus="0.1.4" data-tip-theme="heritage">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F5F2E9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>TIPDaily — TIPLinks | The Irish Par</title>
+<link rel="icon" href="../vendor/tipcore/assets/identity/favicon.ico">
+<link rel="stylesheet" href="../vendor/tipcore/design/tokens.css"><link rel="stylesheet" href="../vendor/tipcore/design/reference-components.css"><link rel="stylesheet" href="../vendor/tipcore/components/app-header/tip-shell-v1.1.css"><link rel="stylesheet" href="../vendor/tipcore/components/product-menu/menu.css"><link rel="stylesheet" href="../lab/lab-tiplinks-v2.css"><link rel="stylesheet" href="../vendor/tipcore/design/focus.css">
+<script type="module" src="../lab/main-tiplinks-headland-v11.mjs"></script>
+</head>
+<body>
+<div class="tip-shell"><div id="header"></div>
+<main id="main" class="lab-shell">
+<section id="setup">
+<a class="back" href="../">Platform catalog</a>
+<p class="eyebrow">Front Nine · Summit & Headland Refinement V1.1</p><h1 tabindex="-1">TIPLinks</h1><p class="muted">Choose any hole or start at Hole 1. After holing out, continue to the next hole with the same practice conditions.</p>
+<p><a href="../estate-headland-v11/">Explore full estate / download plan</a></p><div id="holes" class="hole-grid" role="group" aria-label="Choose a hole"></div>
+<section id="configuration" class="tip-card" hidden>
+<h2 id="configuration-title">Practice setup</h2><canvas id="setup-plan" aria-label="Selected hole plan"></canvas>
+<div class="fields"><label>Tee<select id="tee"></select></label><label>Pin<select id="pin"></select></label><label>Wind<select id="wind"><option value="calm">Calm</option><option value="cross">8 mph crosswind</option><option value="head">8 mph headwind</option><option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option></select></label><label>Wind behaviour<select id="wind-model"><option value="gust-v3">Natural gusts</option><option value="fixed">Fixed (testing)</option></select></label><label>Green speed<select id="stimp"><option>9</option><option>10</option><option selected>11</option><option>12</option><option>13</option><option>14</option></select></label><label>Ground<select id="precipitation"><option value="neutral">Neutral</option><option value="dry">Dry</option><option value="wet">Wet</option></select></label></div>
+<button id="start" class="tip-button tip-button--primary tip-button--block" type="button">Play hole</button>
+</section>
+<p id="setup-status" role="status">Validating course packages…</p>
+</section>
+<section id="game" hidden>
+<div class="game-head"><button class="text-button" type="button" id="leave">‹ TIPLinks</button><h1 id="hole-title" tabindex="-1">Practice</h1><span>Practice</span></div>
+<div id="stage" class="stage">
+<canvas id="course-view" tabindex="0" aria-label="Golf course. Swipe to turn; pull back from the ball to aim and set power, hold and release to hit. Use arrow keys and hold Space for keyboard play." aria-describedby="instructions"></canvas>
+<div class="game-hud">
+<div class="hud" aria-label="Shot conditions">
+<div class="hud-status"><span id="hud-hole"></span><span id="lie">Tee</span><span id="wind-label"><b id="wind-arrow" aria-hidden="true">↑</b><span id="wind-text">Calm</span></span><span id="score-label" aria-label="Score"><b id="score-value">E</b></span></div>
+<div class="hud-tip"><strong>TIP Says</strong><span><span id="distance"></span><span id="caddie-read" hidden></span></span></div>
+</div>
+<div class="side-panels">
+<div class="power-rail"><span>Power</span><strong id="power-label">0%</strong><div id="power" role="progressbar" aria-label="Shot power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="power-fill"></i></div><span id="putt-roll"></span></div>
+<button id="plan-view" class="map" type="button" aria-label="Open hole plan" aria-pressed="false"><canvas id="map" width="180" height="510" aria-label="Live hole minimap"></canvas><span>Plan</span></button>
+</div>
+<div class="view-tools">
+<button id="face-pin" type="button">Face pin</button>
+<div class="right-view-tools">
+<button id="green-view" type="button">Green view</button>
+<button id="flyover" type="button">Flyover</button>
+<button id="expand-course" aria-label="Fullscreen" type="button" aria-pressed="false" title="Fullscreen"><svg class="enter-fullscreen-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg><svg class="exit-fullscreen-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h4V4m12 4h-4V4M8 20v-4H4m12 4v-4h4"/></svg></button>
+</div>
+</div>
+<div class="shot-controls" id="controls"><div class="shot-selectors"><small id="club-risk" role="status" hidden></small><select id="club" aria-label="Club and stock distance"></select><label id="shot-type-control" hidden><select id="shot-type" aria-label="Shot type"><option value="">Standard</option><option value="chip-roll">Chip &amp; Roll</option><option value="chip-sit">Chip &amp; Sit</option><option value="chip-spin">Chip &amp; Spin</option></select></label></div><div class="last-shot-anchor"><button id="last-shot-toggle" type="button" aria-expanded="false" aria-controls="shot-summary" hidden>Last shot <span id="last-shot-distance"></span></button><section class="shot-summary" id="shot-summary" hidden aria-labelledby="shot-summary-title"><h2 id="shot-summary-title">Patchman</h2><p id="shot-summary-detail"></p><dl><div><dt>Carry</dt><dd id="shot-carry">—</dd></div><div><dt>Bounce + roll</dt><dd id="shot-roll">—</dd></div><div><dt>Total travel</dt><dd id="shot-total">—</dd></div></dl></section></div></div>
+</div>
+<div id="ball-ring" hidden></div><div id="aim-ring" hidden></div><div id="face-pin-pulse" hidden aria-hidden="true"></div><div id="pull-handle" hidden></div><div id="pull-line" hidden></div><div id="pull-aim" hidden></div>
+<div id="strike-panel" hidden aria-label="Strike timing"><span id="strike-hint">Release in the green zone</span><div class="strike-track"><i id="strike-zone"></i><i id="strike-perfect" hidden></i><b id="strike-marker"></b></div></div>
+<div id="green-readout" hidden><span id="green-read-text"></span><button id="shot-view" type="button">Back to shot</button></div>
+<div id="slope-markers" hidden aria-label="Downhill slope readings"></div>
+<div id="plan-overlay" hidden><canvas id="hole-plan" aria-label="Overhead fairway and hazard map"></canvas><button id="close-plan" type="button">Back to shot</button></div>
+</div>
+<div class="round-actions"><span id="stroke-label"><b id="strokes">0</b> strokes</span><p id="shot-status" role="status" aria-live="polite">Ready to play.</p><button id="reset" type="button" class="tip-button tip-button--secondary">Reset hole</button></div>
+<div id="result" class="tip-card" hidden><h2 id="result-heading">Hole complete</h2><p id="result-score"></p><button id="next-hole" class="tip-button tip-button--primary tip-button--block" type="button" hidden>Next hole</button><button id="again" class="tip-button tip-button--secondary tip-button--block" type="button">Play again</button></div>
+<details class="play-help"><summary>How to play</summary><p id="instructions">Swipe away from the ball to turn. Pull back from the ball to set power, slide left to aim right or right to aim left, hold and release in the green zone. Putts use power and aim. Driver on the tee: pull past 100% for Overdrive.</p><p>Keyboard: ← → aim · Hold Space for power, release to hit · Shift + Space for Driver Overdrive · Esc cancels.</p></details>
+<details id="technical"><summary>Lab controls</summary><p>Technical practice shots only. Normal play uses pull and release.</p><label class="check"><input id="manual" type="checkbox"> Enable manual shot testing</label><div id="manual-controls" hidden><label>Power <output id="test-power-value">100%</output><input type="range" id="test-power" min="2.5" max="110" step=".05" value="100"></label><label>Contact <output id="contact-value">0</output><input id="contact" type="range" min="-1" max="1" value="0" step=".01"></label><button id="manual-strike" class="tip-button tip-button--secondary" type="button">Test shot</button></div><p id="diagnostics"></p></details>
+</section>
+</main></div>
+</body></html>
