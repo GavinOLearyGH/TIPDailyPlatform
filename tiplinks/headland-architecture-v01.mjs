@@ -24,7 +24,7 @@ function valleyFairway(ring){
  return j===out.length-1?[...out,...arc]:[...out.slice(0,j+1),...arc,...out.slice(j+1)];
 }
 const h3={...old3,geometryRevision:'tiplinks-h3-bunker-v11',packageVersion:'2.4.0',surfaces:{...old3.surfaces,sand:[old3.surfaces.sand[0],moved3]},presentation:{...old3.presentation,descriptor:'TIPLinks Hole 3 · The Summit · Bunker siting V1.1'}};
-const h6={...old6,geometryRevision:'tiplinks-h6-headland-v1',packageVersion:'2.4.0',bounds:h6Bounds,tees:[{...old6.tees[0],...tee,yardage:newYards}],surfaces:{...old6.surfaces,tee:[teeRing],fairway:[valleyFairway(old6.surfaces.fairway[0])]},presentation:{...old6.presentation,descriptor:'TIPLinks Hole 6 · Elevated Tee & Atlantic Valley V1.0'}};
+const h6={...old6,geometryRevision:'tiplinks-h6-headland-v1-1',packageVersion:'2.4.1',bounds:h6Bounds,tees:[{...old6.tees[0],...tee,yardage:newYards}],surfaces:{...old6.surfaces,tee:[teeRing],fairway:[valleyFairway(old6.surfaces.fairway[0])]},presentation:{...old6.presentation,descriptor:'TIPLinks Hole 6 · Elevated Tee & Atlantic Valley V1.0'}};
 export const modules=previous.modules.map((m,i)=>i===2?{...m,sources:[h3]}:i===5?{...m,sources:[h6]}:m),sources=modules.map(m=>m.sources[0]),changedSources=[h3,h6],revisionNames=['summit-bunker-g2','headland-tee-g1'];
 export function refineThree(base){return previous.refineGeometry(h3,base,m3)}
 
@@ -44,7 +44,16 @@ export function refineSix(g){
   const k=j*nx+i,x=b.minX+i,z=b.minZ+j,q=[x,z],w=m6.toWorld(x,z),raw=baseHeight(g,x,z),r=Math.hypot((x-tee.x)/10,(z-tee.z)/9);
   let h=raw+landformDelta(w.x,w.z);
   // Tee pad follows the crest but is genuinely level across the tee surface.
-  h+=(teeWorldY-datum+.008*(x-tee.x)-.006*(z-tee.z)-h)*(1-smooth((r-.65)/.55));
+  h+=(teeWorldY-datum-.025*(x-tee.x)-.006*(z-tee.z)-h)*(1-smooth((r-.65)/.55));
+  // Feather the forward tee shoulder down into the headland. At normal
+  // player eye-level the putting surface must be visible over the crest,
+  // without raising the camera or flattening the surrounding dune.
+  const u=x-tee.x,axis=tee.z+(pin.z-tee.z)*u/(pin.x-tee.x),d=Math.max(0,u-5.6);
+  if(u>5.6&&u<48){
+   const target=teeWorldY-datum-.14-.46*(d-.65*(1-Math.exp(-d/.65)));
+   const excess=Math.max(0,h-target),feather=smooth(excess/.45);
+   h-=excess*feather*(1-smooth((Math.abs(z-axis)-8)/11))*(1-smooth((u-34)/14));
+  }
   // Protect the entire existing green complex, bunker faces and final approach.
   const preserve=x>=132||protectedRings.some(r=>gap(q,r)<2.2);
   if(preserve)h=raw;else if(x>121)h=raw+(h-raw)*(1-smooth((x-121)/11));

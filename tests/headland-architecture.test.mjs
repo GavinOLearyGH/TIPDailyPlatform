@@ -10,6 +10,7 @@ import {estateHeight} from '../tiplinks/headland-terrain-v01.mjs';
 import {coastX,playableHeight} from '../tiplinks/atlantic-v04-terrain.mjs';
 import {createLabCatalog,ENGINE,PROVIDER} from '../construction/provider.mjs';
 import {contains,edgeDistance,slopeAt,groundAt,surfaceAt,validateTopology} from '../construction/geometry.mjs';
+import {shotCamera} from '../engine/releases/0.1.0/core/controls.mjs';
 import {createRound,Physics} from '../engine/releases/0.1.0/index.mjs';
 import * as C from '../vendor/tipcore-course/course/1.0.0/index.mjs';
 const before=await createLabCatalog(old),after=await createLabCatalog(now),older=await createLabCatalog(preBunkers);
@@ -63,6 +64,15 @@ test('H6 moves to a real higher crest, playable valley and exact original green/
  for(let x=76;x<=130;x++)for(let z=-35;z<=35;z++)if(surfaceAt(g,x,z)==='fairway'&&g.surfaces.sand.every(r=>gap([x,z],r)>4)){count++;max=Math.max(max,slopeAt(g,x,z))}
  assert.ok(count>200);assert.ok(max<.20,'playable full width in valley');
  for(const pin of a.pkg.manifest.holes[0].pins)await open(6,pin.pinId);
+ // Use the actual unchanged shot camera, not a higher inspection eye.
+ const {eye}=shotCamera(t,a.course.ground,aim(t,p),false,false);
+ const distance=Math.hypot(p.x-eye[0],p.z-eye[2]);let clearance=Infinity;
+ for(let d=3;d<distance-2;d+=.25){
+  const u=d/distance,x=eye[0]+u*(p.x-eye[0]),z=eye[2]+u*(p.z-eye[2]),y=eye[1]+u*(p.y-eye[1]);
+  clearance=Math.min(clearance,y-a.course.ground(x,z));
+ }
+ assert.ok(clearance>.06,'actual tee camera can see green surface over the crest');
+ console.log('H6 eye-to-green minimum clearance m',clearance.toFixed(2));
  const r=createRound(a.course,a.setup);r.hit('4 Hybrid',.8,aim(r.state.ball,p),0);settle(r);assert.equal(r.getLie().surface,'green');assert.equal(r.state.penalties,0);
  console.log('H6 vertical drop yd',drop.toFixed(2),'valley lowest sample',valley.toFixed(2),'max valley fairway grade',max.toFixed(3));
 });
