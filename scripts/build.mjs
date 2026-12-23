@@ -1,3 +1,5 @@
+import {publishSaddle} from './saddle-preview-v01.mjs';
+import {hole16} from '../tiplinks/saddle-v01.mjs';
 import {publishCrossDune} from './cross-dune-preview-v01.mjs';
 import {hole14 as extended14} from '../tiplinks/long-dunes-v02.mjs';
 import {hole15} from '../tiplinks/cross-dune-v01.mjs';
@@ -470,6 +472,8 @@ const longDunesData=await compileLabs(hole14.sources,{geometryFor:hole14.geometr
 await publishLongDunes(root,dist,longDunesData);
 const crossDuneData=await compileLabs([...extended14.sources,...hole15.sources],{geometryFor:s=>s.localNumber===14?extended14.geometryFor(s):hole15.geometryFor(s)});
 await publishCrossDune(root,dist,crossDuneData);
+const saddleData=await compileLabs(hole16.sources,{geometryFor:hole16.geometryFor});
+await publishSaddle(root,dist,saddleData);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
@@ -480,5 +484,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],tipLinksAtlanticAdmission:[...standardData.admitted.slice(0,5),...atlanticV04Data.admitted],tipLinksAtlanticArchitectureAdmission:[...standardData.admitted.slice(0,5),...architectureData.admitted],tipLinksBunkerArchitectureAdmission:bunkerData.admitted,tipLinksHole10Admission:returnData.admitted,tipLinksHole11Admission:shelfData.admitted,tipLinksSouthernHeadlandAdmission:southernData.admitted,tipLinksDuneTraverseAdmission:duneData.admitted,tipLinksLongDunesAdmission:longDunesData.admitted,tipLinksCrossDuneAdmission:crossDuneData.admitted,tipLinksHeadlandAdmission:bunkerData.admitted.map((v,i)=>i===2?headlandData.admitted[0]:i===5?headlandData.admitted[1]:v),sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],tipLinksAtlanticAdmission:[...standardData.admitted.slice(0,5),...atlanticV04Data.admitted],tipLinksAtlanticArchitectureAdmission:[...standardData.admitted.slice(0,5),...architectureData.admitted],tipLinksBunkerArchitectureAdmission:bunkerData.admitted,tipLinksHole10Admission:returnData.admitted,tipLinksHole11Admission:shelfData.admitted,tipLinksSouthernHeadlandAdmission:southernData.admitted,tipLinksDuneTraverseAdmission:duneData.admitted,tipLinksLongDunesAdmission:longDunesData.admitted,tipLinksCrossDuneAdmission:crossDuneData.admitted,tipLinksSaddleAdmission:saddleData.admitted,tipLinksHeadlandAdmission:bunkerData.admitted.map((v,i)=>i===2?headlandData.admitted[0]:i===5?headlandData.admitted[1]:v),sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');
