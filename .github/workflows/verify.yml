@@ -239,3 +239,24 @@ jobs:
         with:
           name: tiplinks-hole17-review
           path: hole17-views/
+
+  homeward-ridge-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node --test tests/homeward-ridge.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Hole 17 to 18 progression, finishing-hole mobile views and completed estate
+        run: node tests/homeward-ridge-browser.mjs
+        env:
+          HOLE18_SCREENSHOTS: hole18-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-hole18-review
+          path: hole18-views/
