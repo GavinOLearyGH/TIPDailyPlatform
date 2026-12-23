@@ -176,3 +176,24 @@ jobs:
         with:
           name: tiplinks-hole14-review
           path: hole14-views/
+
+  cross-dune-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node --test tests/cross-dune.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Hole 15 mobile ridge and fifteen-hole estate review
+        run: node tests/cross-dune-browser.mjs
+        env:
+          HOLE15_SCREENSHOTS: hole15-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-hole15-review
+          path: hole15-views/
