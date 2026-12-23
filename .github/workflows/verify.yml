@@ -323,3 +323,24 @@ jobs:
         with:
           name: tiplinks-back-nine-phase-c
           path: back-nine-bunker-views/
+
+  estate-vegetation-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node --test tests/estate-vegetation.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Phase D mobile connected estate views
+        run: node tests/estate-vegetation-browser.mjs
+        env:
+          ESTATE_VEGETATION_SCREENSHOTS: estate-vegetation-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-estate-vegetation-phase-d
+          path: estate-vegetation-views/
