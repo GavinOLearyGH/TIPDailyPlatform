@@ -1,0 +1,6 @@
+.weather-card{margin:1rem 0;padding:1rem;background:#fff;border:1px solid #c9d3c8;border-radius:12px;display:grid;gap:.55rem}
+.weather-card h2,.weather-card p{margin:0}.weather-card label{display:grid;gap:.3rem;font-weight:650}
+.weather-card select{width:100%;min-height:44px;background:#f7f7f1;color:#173e2c;border:1px solid #82998a;border-radius:7px;padding:.45rem;font:inherit}
+.weather-card #weather-title{color:#205e39}.weather-card #weather-playing{font-weight:650}
+.weather-card .weather-source{font-size:.75rem;line-height:1.45}.weather-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem;background:#f3f4ee;padding:.5rem}
+#game-weather{max-width:8rem;white-space:normal;text-align:right;font-size:.72rem}.fields label[hidden]{display:none}
