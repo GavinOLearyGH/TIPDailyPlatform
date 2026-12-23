@@ -60,6 +60,7 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  ...['dune-traverse-v01','dune-traverse-cluster-v01','dune-traverse-h13-g1.generated','cluster-v30.generated'].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-hole13.mjs','tiplinks-hole13/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-h13/'+n),
   ...['return-atlantic-v02','atlantic-shelf-v02','southern-pot-carving-v01','southern-headland-v01','southern-headland-cluster-v01','southern-headland-h10-g2.generated','southern-headland-h11-g2.generated','southern-headland-h12-g2.generated','cluster-v29.generated'].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-hole12.mjs','tiplinks-hole12/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-h12/'+n),
   ...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-v06/'+n),'tiplinks/routing-v06.mjs','tiplinks/routing-v06-study.mjs',
   ...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-v07/'+n),'tiplinks/southern-ridge-v07.mjs','tiplinks/routing-v07.mjs','tiplinks/routing-v07-study.mjs',
