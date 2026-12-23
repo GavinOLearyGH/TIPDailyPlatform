@@ -1,0 +1,12 @@
+import {clusterData as prev} from './cluster-v35.generated.mjs';
+import {data as h0} from './back-nine-h10-phase-a.generated.mjs';
+import {data as h1} from './back-nine-h11-phase-a.generated.mjs';
+import {data as h2} from './back-nine-h12-phase-a.generated.mjs';
+import {data as h3} from './back-nine-h13-phase-a.generated.mjs';
+import {data as h4} from './back-nine-h14-phase-a.generated.mjs';
+import {data as h5} from './back-nine-h15-phase-a.generated.mjs';
+import {data as h6} from './back-nine-h16-phase-a.generated.mjs';
+import {data as h7} from './back-nine-h17-phase-a.generated.mjs';
+import {data as h8} from './back-nine-h18-phase-a.generated.mjs';
+const back=[h0,h1,h2,h3,h4,h5,h6,h7,h8];
+export const clusterData=Object.fromEntries(['packages','artifacts','admitted'].map(k=>[k,[...prev[k].slice(0,9),...back.flatMap(h=>h[k])]]));
