@@ -281,3 +281,24 @@ jobs:
         with:
           name: tiplinks-back-nine-phase-a
           path: back-nine-views/
+
+  back-nine-green-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node --test tests/back-nine-green.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Back nine mobile green complex views
+        run: node tests/back-nine-green-browser.mjs
+        env:
+          BACK_NINE_GREEN_SCREENSHOTS: back-nine-green-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-back-nine-phase-b
+          path: back-nine-green-views/
