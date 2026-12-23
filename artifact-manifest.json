@@ -275,6 +275,20 @@
       "manifestSha256": "4662451af69144c127539bbf044639a6aec40daaed8c071ddb6884e0d673923f"
     }
   ],
+  "tipLinksDuneTraverseAdmission": [
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000013",
+      "packageVersion": "1.0.0",
+      "manifestSha256": "ab20c640b33c8952f3ea16dedfa82f601babf3d2c08a0d3bbedeb681c03616db"
+    }
+  ],
+  "tipLinksLongDunesAdmission": [
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000014",
+      "packageVersion": "1.0.0",
+      "manifestSha256": "f687ed130a6b4795bb88e6170313a678632b91a79580c0210e73ee39f3c496a5"
+    }
+  ],
   "tipLinksHeadlandAdmission": [
     {
       "courseId": "8b4b2b40-72a0-4b42-a632-300000000001",
@@ -322,18 +336,11 @@
       "manifestSha256": "6fd27a9ba13899a716d674427772923b87b15c3722951520ef1a8af641667f0c"
     }
   ],
-  "tipLinksDuneTraverseAdmission": [
-    {
-      "courseId": "8b4b2b40-72a0-4b42-a632-300000000013",
-      "packageVersion": "1.0.0",
-      "manifestSha256": "ab20c640b33c8952f3ea16dedfa82f601babf3d2c08a0d3bbedeb681c03616db"
-    }
-  ],
   "sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "404.html": "068fbd6f0e0c172193533e01e9e3ee2d4ae169a53ef4084acf2c9d76fb4b4a6b",
     "access/mock.mjs": "86a82c27c7ca2d9526e68fd5fecd8945e7997746aba00346ad79b5e5a665bf63",
-    "app/main.mjs": "ca411185e7623105619d548e68947f327d00fd2c0db42fb84286e39d832460af",
+    "app/main.mjs": "2f1223dbfe2176f8d16feefc630d2b8fe6fbb8177bc4e1af066819bf56e470a7",
     "app/preview.css": "d564bf78f2c3a7db72b66516513311eddee8cba16a75fabfbd4e3e2cdd2961b3",
     "app/public-fixtures.generated.mjs": "85ff1a5a1369d9bd223ccc607b876480502db3f3120f3da37382ca54121353bf",
     "app/release.generated.mjs": "fe9877052c2ba857da4f1def9f756307b4b59aff9b18327f9a8f1d2d6989b549",
@@ -408,6 +415,12 @@
     "estate-h13/plan.mjs": "4f273eb231ef51189442c1ffd40e70465eb0445470053c491c46fe9c0676209a",
     "estate-h13/review.css": "7706d1148d39039ba961d646eeb3685f9d8d2c8891cc973c8c97a02700487aae",
     "estate-h13/viewer.mjs": "6d1691e856ea1902cabab351045f545dd33b5cfee092b1f1bcfc62be83d62b42",
+    "estate-h14/index.html": "fb14cfdda275129fe271b5821781c05ae2d670478433ca416856720e5486a58a",
+    "estate-h14/main.mjs": "e54b23290d0f457c9e710920030b28953ac49eabeec10659511da6454f363ad4",
+    "estate-h14/model.mjs": "8919060d711e255abd88768354c02cf2d0120b46131086554b89678d31f95fd7",
+    "estate-h14/plan.mjs": "c6c3b9604ec127dcc0d595f39f9bb72013f6014271752a9d05ec43b1c5265b62",
+    "estate-h14/review.css": "7706d1148d39039ba961d646eeb3685f9d8d2c8891cc973c8c97a02700487aae",
+    "estate-h14/viewer.mjs": "6d1691e856ea1902cabab351045f545dd33b5cfee092b1f1bcfc62be83d62b42",
     "estate-headland/index.html": "1b7bd5afad0bc7cdd07e13f21ed30edfe2e1a552bd70bb3fe566c1c0fac09ce2",
     "estate-headland/main.mjs": "a459428528818e8c8541f950410299dcfcaf9ca2cf7db01b18784f9ebdb90b47",
     "estate-headland/model.mjs": "bc6b2f76de5956844935d31d5bb9a967231dc2f1b17dca4501bdcafa911feacd",
@@ -483,6 +496,7 @@
     "lab/main-tiplinks-hole11.mjs": "d2e6b4d446d0873d742b63f72f4da8412adc8fa3439348b695a861489e43c821",
     "lab/main-tiplinks-hole12.mjs": "b0e6e76115e7ac1b8751935b84461c125a5db6d0b74b53e117a89664d61eff7b",
     "lab/main-tiplinks-hole13.mjs": "e2f878c8bb638584807473340cb34d9619c92e16e2505c2ce9e470e1e355120b",
+    "lab/main-tiplinks-hole14.mjs": "e4013ea89c6f7eb4c68780402ce00fd90ed215851e7322e20eb010c8c667364d",
     "lab/main-tiplinks-review.mjs": "c553021b29a8fc047a9bd6e4e7e93ad519d075f773747368f6fd05261e9cfdd4",
     "lab/main-tiplinks-ridge.mjs": "aa0ab44b16407c694c30dc12988420ba07f451f0652c29ffcc07514d971cf5ba",
     "lab/main.mjs": "075d6973d32b3bed79347af54644e3e50dd4e2713826b0f65cb25b95a064a26f",
@@ -574,6 +588,7 @@
     "tiplinks/cluster-v28.generated.mjs": "ea9daaa7b8742f5970aabab39f36ef6fe363093d6c324a0603dfa4846fb8eab1",
     "tiplinks/cluster-v29.generated.mjs": "51656c3ff63b569652a7f203ebc6de495705dc7079f408ff8f75f75cd2fdcfbf",
     "tiplinks/cluster-v30.generated.mjs": "be5770729862307774a8c450f7beff4f45b73637a976dc6eb290e9224794b5fb",
+    "tiplinks/cluster-v31.generated.mjs": "0a712e633c0342b0b3666326104dde7595c678cc31f35b33f3f68641f5115599",
     "tiplinks/cluster-v4.generated.mjs": "8cef5f0ec6a4ddec093be3fdff1fee3653ca3e73b04b69a70ae132a5fa05e8f0",
     "tiplinks/cluster-v4.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
     "tiplinks/cluster-v5-base.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
@@ -647,6 +662,9 @@
     "tiplinks/long-climb-g4.generated.mjs": "713169fcfd5a46fb791e95f42a5fe832a3671fcedaba62cf51e491fd5601073b",
     "tiplinks/long-climb-g5.generated.mjs": "ce5cbb65719ca2dcf859ba436da2ba30835d7e5c666d4787b8285cadc514fcaf",
     "tiplinks/long-climb-g6.generated.mjs": "40e0323a9b8e81cb5d399a62e1b37926325003162bb9424c857fd65066c30ca5",
+    "tiplinks/long-dunes-cluster-v01.mjs": "4bc1745b14f9daeffd766cd9dca36f801a2c40a81e116712f52fc2075bd5c23d",
+    "tiplinks/long-dunes-h14-g1.generated.mjs": "e60bbc8788dda5905e813a3a0faa98a911eae00d55dec6d4c6c2faf64e5416f4",
+    "tiplinks/long-dunes-v01.mjs": "ceff195dca5d03a130d831c7efc403e61c158ba38c6d2f7347d1f2b5830346e7",
     "tiplinks/opening-g2.mjs": "17d8998a15918054a29aaef53c40956643e06903193aa892da73fdf677530e05",
     "tiplinks/opening-g3.generated.mjs": "8ff2c094ce7869bbccdc028e95074d462b3e2b768bd11b1819c907ff86634fdc",
     "tiplinks/opening-g4.generated.mjs": "2a45facb53344a36ad3063da2ef0b56d9196d6b601e340222d1c347a1032dd39",
@@ -702,6 +720,7 @@
     "tiplinks-hole11/index.html": "107cef62bdcfe96035ffefebff671992b01630914f46387aef55a54cf08d57a9",
     "tiplinks-hole12/index.html": "94049aa9dad09f9125f01442900cca834b31e726eff4a01bbf5801288a33256f",
     "tiplinks-hole13/index.html": "b1bcde18c959569313bb655e16b49341f1d13553238e294bd3744152883d04a2",
+    "tiplinks-hole14/index.html": "997727e8f4d27ac32e01ade7ca276f728fd5f10cab42fed382b1ca283e7c7a01",
     "tiplinks-review/index.html": "5904c49dde8718e8c67f0d884c714acb1ced8f2d3370a89a28547347c28f37e3",
     "tiplinks-ridge/index.html": "40ea7ebe325f67f350281c053dc6511d9e8c56dc8e7c225cb8205811087173dd",
     "vendor/tipcore/assets/identity/apple-touch-icon.png": "40bfb30f3794e0fe8fca7046b4994733fb22447b8396be6ed1ca4916dd0bf1bc",
