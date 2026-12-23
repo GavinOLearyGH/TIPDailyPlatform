@@ -1,0 +1,8 @@
+# TIPLinks — Hole 12 V0.1 · The Southern Headland
+Approved V0.8 alignment: tee [525,1405], green [435,1580], par 3, 215 yd. Preserve route, yardage, course IDs, engine, Course Data Contract and remaining provisional routes. New connected review of twelve playable holes with H10 and H11 versioned architectural refinements; their earlier previews remain available. H1–9 exact packages, artifacts and admissions.
+
+H12 retains the existing headland ascent, raises the tee by about two metres within the native shoulder, and grades a broad running entrance into a natural green shelf. Three asymmetric pots protect the front-right, short-left and rear-right; no forced carry. Green contouring is directional, with gentle pin areas and a mown inland recovery apron.
+
+H10 and H11 retain original fairway polygons, tee and pin horizontal positions, routing, par and yardage. Four pots per hole are strengthened through widened irregular sand cuts, deeper floors, increased flagward faces, lower recovery exits and native dune shoulder blending. Green complexes have enlarged irregular outlines and directional relief extending into the surrounding ground, instead of raised edge rings. Previous H10/H11 admissions remain archived; only the new review uses revised versions. 
+
+Full estate remains 6,655 yards par 72 (3,345 out / 3,310 in); H13–18 are planning only. Pages: /TIPDailyPlatform/tiplinks-hole12/ and /TIPDailyPlatform/estate-h12/. Sequential practice through Hole 12. Tests cover exact previous admissions, shifts/grades, actual shots, bunker escapes, pin constraints, terrain seams, coastal camera checks and mobile browser review.

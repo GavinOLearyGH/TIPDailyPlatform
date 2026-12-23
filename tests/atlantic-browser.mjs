@@ -25,7 +25,7 @@ try{
   await p.locator('#reset').click();await p.waitForTimeout(400);assert.equal(await p.locator('#stage').getAttribute('data-view'),'aerial');
   if(process.env.ATLANTIC_SCREENSHOTS)await p.locator('#stage').screenshot({path:process.env.ATLANTIC_SCREENSHOTS+'/aerial-'+viewport.width+'.png'});
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await p.getByRole('link',{name:'Play existing TIPLinks holes (unchanged)'}).click();await p.waitForURL('**/tiplinks/');assert.ok(await p.locator('h1').isVisible());
+  await p.getByRole('link',{name:'Play existing TIPLinks holes (unchanged)'}).click();await p.waitForURL('**/tiplinks/');assert.ok(await p.getByRole('heading',{name:'TIPLinks',exact:true}).isVisible());
   await ctx.close();console.log('PASS Atlantic landscape '+viewport.width+'×'+viewport.height+'; aerial/zoom/topo/seven ground views/movement/isolation/existing course link');
  }
  const ctx=await browser.newContext({viewport:{width:390,height:844}});await ctx.addInitScript(()=>{const a=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...r){return t==='webgl'?null:a.call(this,t,...r)}});

@@ -113,3 +113,24 @@ jobs:
           path: hole11-views/
       - run: npm run test:connected-browser
       - run: npm run test:tiplinks-browser
+
+  southern-headland-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node --test tests/southern-headland.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Hole 12 mobile headland and twelve-hole estate review
+        run: node tests/southern-headland-browser.mjs
+        env:
+          HOLE12_SCREENSHOTS: hole12-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-hole12-review
+          path: hole12-views/
