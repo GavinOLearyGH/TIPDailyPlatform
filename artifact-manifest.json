@@ -322,11 +322,18 @@
       "manifestSha256": "6fd27a9ba13899a716d674427772923b87b15c3722951520ef1a8af641667f0c"
     }
   ],
+  "tipLinksDuneTraverseAdmission": [
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000013",
+      "packageVersion": "1.0.0",
+      "manifestSha256": "ab20c640b33c8952f3ea16dedfa82f601babf3d2c08a0d3bbedeb681c03616db"
+    }
+  ],
   "sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "404.html": "068fbd6f0e0c172193533e01e9e3ee2d4ae169a53ef4084acf2c9d76fb4b4a6b",
     "access/mock.mjs": "86a82c27c7ca2d9526e68fd5fecd8945e7997746aba00346ad79b5e5a665bf63",
-    "app/main.mjs": "6ddf624a5856454c5d9d7558f5c47d0837adcd30c51d26143220c8053a5f7c4e",
+    "app/main.mjs": "ca411185e7623105619d548e68947f327d00fd2c0db42fb84286e39d832460af",
     "app/preview.css": "d564bf78f2c3a7db72b66516513311eddee8cba16a75fabfbd4e3e2cdd2961b3",
     "app/public-fixtures.generated.mjs": "85ff1a5a1369d9bd223ccc607b876480502db3f3120f3da37382ca54121353bf",
     "app/release.generated.mjs": "fe9877052c2ba857da4f1def9f756307b4b59aff9b18327f9a8f1d2d6989b549",
@@ -395,6 +402,12 @@
     "estate-h12/plan.mjs": "1529f7c93e334bd2dc159acbb81b843a6ba9bd27a4cc919e3d0029a973864d18",
     "estate-h12/review.css": "7706d1148d39039ba961d646eeb3685f9d8d2c8891cc973c8c97a02700487aae",
     "estate-h12/viewer.mjs": "6d1691e856ea1902cabab351045f545dd33b5cfee092b1f1bcfc62be83d62b42",
+    "estate-h13/index.html": "cb55f6a6da3eff34579e037e86b27e980e6c6745af3f530bde57af03f3c68697",
+    "estate-h13/main.mjs": "c39736bac934aa1f296424b8333b9a14bd87ee48f0abf3ba79a185b59606e56b",
+    "estate-h13/model.mjs": "f4ee92cd4dc33f3fd95913eedc71de164e691ccc7beaa2099bddfd2409026389",
+    "estate-h13/plan.mjs": "4f273eb231ef51189442c1ffd40e70465eb0445470053c491c46fe9c0676209a",
+    "estate-h13/review.css": "7706d1148d39039ba961d646eeb3685f9d8d2c8891cc973c8c97a02700487aae",
+    "estate-h13/viewer.mjs": "6d1691e856ea1902cabab351045f545dd33b5cfee092b1f1bcfc62be83d62b42",
     "estate-headland/index.html": "1b7bd5afad0bc7cdd07e13f21ed30edfe2e1a552bd70bb3fe566c1c0fac09ce2",
     "estate-headland/main.mjs": "a459428528818e8c8541f950410299dcfcaf9ca2cf7db01b18784f9ebdb90b47",
     "estate-headland/model.mjs": "bc6b2f76de5956844935d31d5bb9a967231dc2f1b17dca4501bdcafa911feacd",
@@ -469,6 +482,7 @@
     "lab/main-tiplinks-hole10.mjs": "146d9c12b8656ddf1becbc98d967977d6dd99e325062723a8e9d78842df003b3",
     "lab/main-tiplinks-hole11.mjs": "d2e6b4d446d0873d742b63f72f4da8412adc8fa3439348b695a861489e43c821",
     "lab/main-tiplinks-hole12.mjs": "b0e6e76115e7ac1b8751935b84461c125a5db6d0b74b53e117a89664d61eff7b",
+    "lab/main-tiplinks-hole13.mjs": "e2f878c8bb638584807473340cb34d9619c92e16e2505c2ce9e470e1e355120b",
     "lab/main-tiplinks-review.mjs": "c553021b29a8fc047a9bd6e4e7e93ad519d075f773747368f6fd05261e9cfdd4",
     "lab/main-tiplinks-ridge.mjs": "aa0ab44b16407c694c30dc12988420ba07f451f0652c29ffcc07514d971cf5ba",
     "lab/main.mjs": "075d6973d32b3bed79347af54644e3e50dd4e2713826b0f65cb25b95a064a26f",
@@ -559,6 +573,7 @@
     "tiplinks/cluster-v27.generated.mjs": "b92d5421ba31b6b470c2214d02ec603f2d7bc34f03e5b058fde33d8ef50d1760",
     "tiplinks/cluster-v28.generated.mjs": "ea9daaa7b8742f5970aabab39f36ef6fe363093d6c324a0603dfa4846fb8eab1",
     "tiplinks/cluster-v29.generated.mjs": "51656c3ff63b569652a7f203ebc6de495705dc7079f408ff8f75f75cd2fdcfbf",
+    "tiplinks/cluster-v30.generated.mjs": "be5770729862307774a8c450f7beff4f45b73637a976dc6eb290e9224794b5fb",
     "tiplinks/cluster-v4.generated.mjs": "8cef5f0ec6a4ddec093be3fdff1fee3653ca3e73b04b69a70ae132a5fa05e8f0",
     "tiplinks/cluster-v4.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
     "tiplinks/cluster-v5-base.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
@@ -586,6 +601,9 @@
     "tiplinks/descent.mjs": "308a0dd40202165943b42e811f91a62f612900f9d04c72eb6f08996419c0a6f8",
     "tiplinks/dune-passage-g1.generated.mjs": "fd6a1654978208d8cf5d7ddf8848e7964e097c63ec829a4f6e05b30a10245aec",
     "tiplinks/dune-passage-g2.generated.mjs": "a9a66d8cf03a0e7833ef518d0f8f65f03d82a9423bcfa0f1d3f984d7acedc93b",
+    "tiplinks/dune-traverse-cluster-v01.mjs": "2d315dc8ee00eb061a9eb008cfe78416b8b11b1a4daea82115ccb3b9b464d673",
+    "tiplinks/dune-traverse-h13-g1.generated.mjs": "49c6daf0c760ef768b885c8904926092194393d2db85788b4bba39f6996e6b18",
+    "tiplinks/dune-traverse-v01.mjs": "4737464264da00c91ddbad2ee1acaf72664769f33dffc3ab6828b0057721021f",
     "tiplinks/estate-expansion-cluster-v05.mjs": "63f60f7fb6fc07d09d31f39d0aa349787d6d0ffa882133ccf4d93fd7b152e886",
     "tiplinks/estate-expansion-coast-v05.mjs": "3f6c0cbdefbe1e8de5acec9b252b3bd540e6b27bfb813a02cd005aedcce0b547",
     "tiplinks/estate-expansion-v05.mjs": "cce6ebe91bba663ec2d35048ea49ddd6af80c535d40b2438bd9790a5f4ed7415",
@@ -683,6 +701,7 @@
     "tiplinks-hole10/index.html": "cdcde9dc29ac099f35e0399c0e05ad0a67d0709e090828fa4520c3b0188c1a16",
     "tiplinks-hole11/index.html": "107cef62bdcfe96035ffefebff671992b01630914f46387aef55a54cf08d57a9",
     "tiplinks-hole12/index.html": "94049aa9dad09f9125f01442900cca834b31e726eff4a01bbf5801288a33256f",
+    "tiplinks-hole13/index.html": "b1bcde18c959569313bb655e16b49341f1d13553238e294bd3744152883d04a2",
     "tiplinks-review/index.html": "5904c49dde8718e8c67f0d884c714acb1ced8f2d3370a89a28547347c28f37e3",
     "tiplinks-ridge/index.html": "40ea7ebe325f67f350281c053dc6511d9e8c56dc8e7c225cb8205811087173dd",
     "vendor/tipcore/assets/identity/apple-touch-icon.png": "40bfb30f3794e0fe8fca7046b4994733fb22447b8396be6ed1ca4916dd0bf1bc",
