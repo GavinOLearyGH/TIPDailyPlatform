@@ -369,6 +369,53 @@
       "manifestSha256": "a73aaafb2a20d72c991f71f6693a11c1e9c0ac791f28b2d6d066bcf4994d08f7"
     }
   ],
+  "tipLinksBackNineGreenAdmission": [
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000010",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "620261adc0f34d87ed9b780d0599d56d073e1f2726484bb484460c827511c682"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000011",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "11a774ff5d2da74f1c876357dfcdd7d464d70f40f40091d3cc274618c71446c9"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000012",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "e7e7304042b159bbfe0e85dfc596a60e5d3c7c437521a96a827efdb2280e6954"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000013",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "2f5b0da6502cf303882bf25ad7983e23c78ab032abd6e2a13b9c5baa33cc10d7"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000014",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "d884fd01fc559fc57fd06ebe15098ccc0403470877891ed91b3982a64562a7fb"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000015",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "808a569eba47934d20777e7d8e14bba966ce4f86f596c855d0ab600c9c694ed6"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000016",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "11e7b9841b269c6b425f95c428f81575aa40272dffbc671a78f15b84a7721c2a"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000017",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "4386bb0d73efdf50b806d240c3dd0a3fd2153c1b7253ffae698b00896b1bff56"
+    },
+    {
+      "courseId": "8b4b2b40-72a0-4b42-a632-300000000018",
+      "packageVersion": "2.1.0",
+      "manifestSha256": "91699f418e3ae55e439020bc5eec23a40404295034c072b0ec4fdc25f9afef99"
+    }
+  ],
   "tipLinksHeadlandAdmission": [
     {
       "courseId": "8b4b2b40-72a0-4b42-a632-300000000001",
@@ -420,7 +467,7 @@
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "404.html": "068fbd6f0e0c172193533e01e9e3ee2d4ae169a53ef4084acf2c9d76fb4b4a6b",
     "access/mock.mjs": "86a82c27c7ca2d9526e68fd5fecd8945e7997746aba00346ad79b5e5a665bf63",
-    "app/main.mjs": "b455a0025c6939265ae4a61e30af1513f7db373f10d89d1855fbb2c37110331f",
+    "app/main.mjs": "307f95befa229c6aa4d3d8306a7f25095d8c4a7f6ca7a3d72ea3f26d734af2ae",
     "app/preview.css": "d564bf78f2c3a7db72b66516513311eddee8cba16a75fabfbd4e3e2cdd2961b3",
     "app/public-fixtures.generated.mjs": "85ff1a5a1369d9bd223ccc607b876480502db3f3120f3da37382ca54121353bf",
     "app/release.generated.mjs": "fe9877052c2ba857da4f1def9f756307b4b59aff9b18327f9a8f1d2d6989b549",
@@ -470,6 +517,12 @@
     "estate-back-nine/plan.mjs": "2ae7f8d9a9e5049487df3bf56f0688055b9d16b7b3bfbf0209a9ffa90aeb3657",
     "estate-back-nine/review.css": "7706d1148d39039ba961d646eeb3685f9d8d2c8891cc973c8c97a02700487aae",
     "estate-back-nine/viewer.mjs": "6d1691e856ea1902cabab351045f545dd33b5cfee092b1f1bcfc62be83d62b42",
+    "estate-back-nine-greens/index.html": "4ea0f900bc60079d5b72cf040a8157498ae1daa3899fd1ef8817a887e489f9be",
+    "estate-back-nine-greens/main.mjs": "b488c34018e11e61535b5ecc7533f958814488de8bd27714b4498291f3ee385f",
+    "estate-back-nine-greens/model.mjs": "7de399748c8132cdf015bad8a35b1a6d7592d68a3e382a8cfb82056af4b0d374",
+    "estate-back-nine-greens/plan.mjs": "14cfac4f74a8e6e922b1a0c81c8f713ac09e243ebc19efa68fbee753bf6bd699",
+    "estate-back-nine-greens/review.css": "7706d1148d39039ba961d646eeb3685f9d8d2c8891cc973c8c97a02700487aae",
+    "estate-back-nine-greens/viewer.mjs": "6d1691e856ea1902cabab351045f545dd33b5cfee092b1f1bcfc62be83d62b42",
     "estate-bunkers/index.html": "895aa985291f8d1f4668081f59cfcc18858863465599494a209b8281535ee024",
     "estate-bunkers/main.mjs": "751c8397f15cbc93a832d71dd5708ad4c858fa7fcf2cb6d949c15f154a90445f",
     "estate-bunkers/model.mjs": "290072219204553afa182ad4cfe4c554e8c1952f7889a1b8dbbdad2f70a6b9f9",
@@ -579,6 +632,7 @@
     "lab/index.html": "11c6f761eb0b4181c9c959d03d881cbf0f23cf2de4a77de055723fed42415cc9",
     "lab/lab-tiplinks-v2.css": "405be66508cd68fd1ab770063ec7b9cf1dc3a430b26f0d7b4de1b430a47e2625",
     "lab/lab.css": "405be66508cd68fd1ab770063ec7b9cf1dc3a430b26f0d7b4de1b430a47e2625",
+    "lab/main-tiplinks-back-nine-greens.mjs": "a5ea2605f4bbeb4ff3de90b5728a6880f3cd93e35f5815e538bbfaa31a67bcab",
     "lab/main-tiplinks-back-nine.mjs": "48bd72a4fb6050f122b66b4b7eb7c9d3a346c513b42628da0ed6ecc378403d66",
     "lab/main-tiplinks-bunkers.mjs": "b0e40610ce33c74882a0e5e210b742d5a68ad1f33b646b52d6c9b6640969b3be",
     "lab/main-tiplinks-cluster-v10.mjs": "714fb4e9ae7dc3d19d96936a572160364c64c4f669172ceed654dcc1e79e577f",
@@ -674,15 +728,25 @@
     "tiplinks/atlantic-window-g6.generated.mjs": "c9785b36e4179c5aa093cd9a71ece267cf2a650613b1484abfc3a6bb9bf2edf3",
     "tiplinks/atlantic-world-v04.mjs": "6377a455d4f093bdd04e93d4f945212894f64e89b9dd944c0f1a85752a5a4429",
     "tiplinks/back-nine-fairway-cluster-v10.mjs": "ec6343b51f16b38b302ee35e7fbc0d45df87af532b627b32edb710dae1995b11",
+    "tiplinks/back-nine-green-cluster-v10.mjs": "4c40eaf1e3fb368b5130b34d42a67257d07dc961e471dd40bfb7177893d026a6",
     "tiplinks/back-nine-h10-phase-a.generated.mjs": "aa6ba6c4fc92c0f932290f396b1273a1d884c79dccc585f310b96bd60032cd50",
+    "tiplinks/back-nine-h10-phase-b.generated.mjs": "049037b5bc64379e1d229c68b466fde98e7137f0958cc28f39c5c0d10f19dfa9",
     "tiplinks/back-nine-h11-phase-a.generated.mjs": "6ab6f6380795dbf968aa4d46aedc36bd3ef6d12a087aac740768197883fe745d",
+    "tiplinks/back-nine-h11-phase-b.generated.mjs": "76ec3bbeabeac29c3b8d40e48a838d35f03aa9ecba0c0ac607d8eefc2e3e5b8f",
     "tiplinks/back-nine-h12-phase-a.generated.mjs": "f2cd4db366cdedf375300600d9f04a663e02f211241ff0caa5b6e78bfb4d3f6f",
+    "tiplinks/back-nine-h12-phase-b.generated.mjs": "7361747b5b800eb3c4c2d3981b55b00694ce5f80e53f633af1c8f0bc231759d9",
     "tiplinks/back-nine-h13-phase-a.generated.mjs": "0535ffbe6cb3860aad84399a0dc816cc356383033168f187ac8cb43b539ea58e",
+    "tiplinks/back-nine-h13-phase-b.generated.mjs": "0b3efeb98f8ea90525978c1adae34ecddcb89f9e96aee3b9e74dec2f8fa02b7e",
     "tiplinks/back-nine-h14-phase-a.generated.mjs": "781c87726fb59a5a8bb895092fa08ee403dca9c08fca34272c9163db6e0efbac",
+    "tiplinks/back-nine-h14-phase-b.generated.mjs": "7dc3f895fedff146a89f40afb835cbe41df8ca100f19e9a4810f0d5c73b28e70",
     "tiplinks/back-nine-h15-phase-a.generated.mjs": "1f756288eea5a46724219c81a95599fdda2e97505f00326925030199b202ef1c",
+    "tiplinks/back-nine-h15-phase-b.generated.mjs": "9c26da39971de6377350fb5fec7e78b759b8cb4e3216f77dbad977bfc0c168ad",
     "tiplinks/back-nine-h16-phase-a.generated.mjs": "d20a1a26a48e55184f9819c608c28bc69f18534def789ba35a078ba30126f38f",
+    "tiplinks/back-nine-h16-phase-b.generated.mjs": "e1a83fc1b5bde5a4ae452bade72d8d4aab22a8195fa1dd35d4e98095b7bf99d1",
     "tiplinks/back-nine-h17-phase-a.generated.mjs": "2f7278eb50312c941c608bcf58b3a62cba39570af69f5d6444f0bb9ede939f30",
+    "tiplinks/back-nine-h17-phase-b.generated.mjs": "de668407e0f1fc9f62f98169a127107fe88337ab6c0f508e723bdfaf5777c8fa",
     "tiplinks/back-nine-h18-phase-a.generated.mjs": "56c2ad903133a8e3e6e99acc4801d612f6edc54516bd2949b0606995605ca60a",
+    "tiplinks/back-nine-h18-phase-b.generated.mjs": "ade86eb352bb65cef3395020b299fb06694c7a20984f13579d4e2313bd1882d1",
     "tiplinks/bunker-architecture-cluster-v10.mjs": "e1e223dbf8e2313dacd433af3d3325312a3ed95364f3040f88ce5ef29fdf145f",
     "tiplinks/bunker-architecture-v10.mjs": "5b4c0e9ce3cd86ea22ec7bae74c01d5a4a6aff42b1540aab8394542e53f07265",
     "tiplinks/bunker-hole-1-g1.generated.mjs": "7fd4d787dd5961c08d7ae12c380e43748f7138c04b5a43985e347715998a7954",
@@ -719,6 +783,7 @@
     "tiplinks/cluster-v34.generated.mjs": "7cb7b4c379c98156b97bef7594fa00994fe8fd331f93b80bfb20332915cc4789",
     "tiplinks/cluster-v35.generated.mjs": "689d06098f0c2cb772e8445de48a0f46b0af22ebf2956ddd2689c23884df7438",
     "tiplinks/cluster-v36.generated.mjs": "112b3d6c241ca2b3a03c3f192ae42cf160f53158ae8edcd0defb29460d6fe14c",
+    "tiplinks/cluster-v37.generated.mjs": "a94f7dd670edc9dd3bd8b8c7214d8cbef48ef47bed846049a572c14baf3f748d",
     "tiplinks/cluster-v4.generated.mjs": "8cef5f0ec6a4ddec093be3fdff1fee3653ca3e73b04b69a70ae132a5fa05e8f0",
     "tiplinks/cluster-v4.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
     "tiplinks/cluster-v5-base.mjs": "c1c1fa542bee2d0db6743db160a92f7add85139d86fec9ec4f2bbc94865cb2df",
@@ -858,6 +923,7 @@
     "tiplinks-atlantic/index.html": "996776899da40dad32f8beaf59567da3fc3b1a645abbabff0d46a381d15b1b0d",
     "tiplinks-atlantic-architecture/index.html": "371fa740f3e01be0da3af0c2cc6f8631c7e93b4c7418d245d59d7e0515db05c7",
     "tiplinks-back-nine/index.html": "540b4bc563abbb78b40a580fc8aba7ae828e523634037746411333fa06a7e4fd",
+    "tiplinks-back-nine-greens/index.html": "2fb6a606eac1ce795c8d5c7d0eff581b15d32c1f60d662fd3c6f792f96781b6a",
     "tiplinks-bunkers/index.html": "007a974bc274d37ecd56079541ddcf66b713002cde85ec1aa76df7bbb28169b1",
     "tiplinks-estate-v05/index.html": "097a8ab5d809d13795da70d95d8949f8a24c28e302f031970a04d638a4d78f95",
     "tiplinks-headland/index.html": "a53e2301f9d9ceddceb837d9894e188e245af4cae5f2969e812a5b269ec517c6",
