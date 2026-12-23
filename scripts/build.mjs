@@ -1,3 +1,4 @@
+import {publishPartnerEvent} from './partner-event-preview-v121.mjs';
 import {publishDailyWeather} from './daily-weather-preview-v10.mjs';
 import {publishEstateVegetation} from './estate-vegetation-preview-v10.mjs';
 import {publishBackNineBunkers} from './back-nine-bunker-preview-v10.mjs';
@@ -152,7 +153,7 @@ const appFiles = [
 for(const p of ['index.html','guide.css','guide.mjs'])appFiles.push(['course-development/'+p,'course-development/'+p]);
 for(const p of ['index.html','marketing.css','marketing.mjs','evidence-2026-12-22.json'])appFiles.push(['marketing-partnerships/'+p,'marketing-partnerships/'+p]);
 for(const p of ['index.html','showcase.css','showcase.mjs','assets/estate.jpg','assets/tee.jpg','assets/green.jpg'])appFiles.push(['partnership-showcase/'+p,'partnership-showcase/'+p]);
-for(const p of ['index.html','event.css','event.mjs','event-model.mjs','event-qr.png'])appFiles.push(['partner-event/'+p,'partner-event/'+p]);
+for(const p of ['index.html','event.css','event.mjs','event-model.mjs','event-store.mjs','event-qr.png'])appFiles.push(['partner-event/'+p,'partner-event/'+p]);
 for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
 for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/ascent.mjs','tiplinks/summit.mjs','tiplinks/descent.mjs','tiplinks/flag-identity.mjs','tiplinks/cluster.mjs','tiplinks/plan-v2.mjs'])appFiles.push([p,p]);
 for(const p of ['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'])appFiles.push(['terrain/'+p,'terrain/'+p]);
@@ -496,6 +497,7 @@ const backNineGreenData=await publishBackNineGreen(root,dist);
 const backNineBunkerData=await publishBackNineBunkers(root,dist);
 await publishEstateVegetation(root,dist);
 await publishDailyWeather(root,dist);
+await publishPartnerEvent(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
