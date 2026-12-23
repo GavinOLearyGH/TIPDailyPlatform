@@ -1,3 +1,4 @@
+import {publishBackNineBunkers} from './back-nine-bunker-preview-v10.mjs';
 import {publishBackNineGreen} from './back-nine-green-preview-v10.mjs';
 import {publishBackNineFairway} from './back-nine-fairway-preview-v10.mjs';
 import {publishHomewardRidge} from './homeward-ridge-preview-v01.mjs';
@@ -486,6 +487,7 @@ const homewardRidgeData=await compileLabs(hole18.sources,{geometryFor:hole18.geo
 await publishHomewardRidge(root,dist,homewardRidgeData);
 const backNineFairwayData=await publishBackNineFairway(root,dist);
 const backNineGreenData=await publishBackNineGreen(root,dist);
+const backNineBunkerData=await publishBackNineBunkers(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
@@ -496,5 +498,5 @@ async function walk(dir){
  }
 }
 await walk(dist);
-await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],tipLinksAtlanticAdmission:[...standardData.admitted.slice(0,5),...atlanticV04Data.admitted],tipLinksAtlanticArchitectureAdmission:[...standardData.admitted.slice(0,5),...architectureData.admitted],tipLinksBunkerArchitectureAdmission:bunkerData.admitted,tipLinksHole10Admission:returnData.admitted,tipLinksHole11Admission:shelfData.admitted,tipLinksSouthernHeadlandAdmission:southernData.admitted,tipLinksDuneTraverseAdmission:duneData.admitted,tipLinksLongDunesAdmission:longDunesData.admitted,tipLinksCrossDuneAdmission:crossDuneData.admitted,tipLinksSaddleAdmission:saddleData.admitted,tipLinksRisingDiagonalAdmission:risingDiagonalData.admitted,tipLinksHomewardRidgeAdmission:homewardRidgeData.admitted,tipLinksBackNineFairwayAdmission:backNineFairwayData.admitted,tipLinksBackNineGreenAdmission:backNineGreenData.admitted,tipLinksHeadlandAdmission:bunkerData.admitted.map((v,i)=>i===2?headlandData.admitted[0]:i===5?headlandData.admitted[1]:v),sha256:hashes},null,2)+'\n');
+await writeFile(join(dist,'artifact-manifest.json'),JSON.stringify({displayVersion:release.displayVersion,engineReference:release.engineReference,tipCoreVersion:release.tipCoreVersion,pinnedCoreCommit:release.pinnedCoreCommit,courseContract:release.courseContract,engine:release.engine,labAdmission:labData.admitted,connectedProofAdmission:connectedData.admitted,tipLinksAdmission:[...standardData.admitted,...coastalData.admitted],tipLinksAtlanticAdmission:[...standardData.admitted.slice(0,5),...atlanticV04Data.admitted],tipLinksAtlanticArchitectureAdmission:[...standardData.admitted.slice(0,5),...architectureData.admitted],tipLinksBunkerArchitectureAdmission:bunkerData.admitted,tipLinksHole10Admission:returnData.admitted,tipLinksHole11Admission:shelfData.admitted,tipLinksSouthernHeadlandAdmission:southernData.admitted,tipLinksDuneTraverseAdmission:duneData.admitted,tipLinksLongDunesAdmission:longDunesData.admitted,tipLinksCrossDuneAdmission:crossDuneData.admitted,tipLinksSaddleAdmission:saddleData.admitted,tipLinksRisingDiagonalAdmission:risingDiagonalData.admitted,tipLinksHomewardRidgeAdmission:homewardRidgeData.admitted,tipLinksBackNineFairwayAdmission:backNineFairwayData.admitted,tipLinksBackNineGreenAdmission:backNineGreenData.admitted,tipLinksBackNineBunkerAdmission:backNineBunkerData.admitted,tipLinksHeadlandAdmission:bunkerData.admitted.map((v,i)=>i===2?headlandData.admitted[0]:i===5?headlandData.admitted[1]:v),sha256:hashes},null,2)+'\n');
 console.log('Built preview-only dist/ ('+Object.keys(hashes).length+' files + integrity manifest).');
