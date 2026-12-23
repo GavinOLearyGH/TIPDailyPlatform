@@ -34,3 +34,5 @@ Open /TIPDailyPlatform/ and select Play test holes. For browser tests install Pl
 - [Engine runtime manifest](engine/releases/0.1.0/manifest.json)
 
 Public Pages publishes the V0.1B public fixture/redacted validation catalog plus an explicitly public practice-only lab; no restricted assets, reference/testing vectors, records or third-party runtime requests. Browser session state is memory-only. No shared product navigation or activity status. Further course refinement and production release require separate approval.
+
+- TIPLinks Daily Weather & Atlantic Playing Conditions V1.0: [Playable weather review](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-daily-weather/) · [weather integration detail](docs/tiplinks-daily-weather-v10.md). Independent archive and existing engine cap; no official play.

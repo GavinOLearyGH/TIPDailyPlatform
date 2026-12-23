@@ -15,11 +15,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm run check
+      - run: python3 tests/valentia-publisher.test.py
       - name: Install browser test dependency
         run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: node tests/course-development-browser.mjs
+      - run: node tests/valentia-weather-browser.mjs
       - run: npm run test:engine-browser
       - run: npm run test:lab-browser
   terrain-verification:

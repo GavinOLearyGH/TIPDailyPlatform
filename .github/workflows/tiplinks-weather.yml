@@ -1,0 +1,52 @@
+name: Lock TIPLinks Valentia forecast
+on:
+  schedule:
+    - cron: '15 21,22,23 * * *'
+      timezone: 'Europe/Dublin'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tiplinks-weather
+  cancel-in-progress: false
+jobs:
+  lock-tomorrow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Lock tomorrow's 10 am Irish forecast (never overwrite)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Reject late scheduled runs arriving after the intended Irish evening.
+          hour=$(TZ=Europe/Dublin date +%H)
+          if [[ "$hour" < "21" ]]; then
+            echo 'Outside Irish evening lock window. No record changed.'
+            exit 0
+          fi
+          day=$(date -u -d tomorrow +%F)
+          previous=$(date -u +%F)
+          path="repos/$GH_REPO/contents/weather-locks/$day.json"
+          if gh api "$path?ref=tiplinks-weather" --silent; then
+            echo "Already locked $day."
+            exit 0
+          fi
+          args=()
+          if gh api "repos/$GH_REPO/contents/weather-locks/$previous.json?ref=tiplinks-weather" --jq .content > previous.b64; then
+            base64 -d previous.b64 > previous.json
+            args=(--previous previous.json)
+          fi
+          python3 weather/publish-valentia.py --day "$day" "${args[@]}" > forecast.json
+          node --input-type=module -e "import {readFileSync} from 'node:fs';import {validateWeather} from './weather/valentia.mjs';validateWeather(JSON.parse(readFileSync('forecast.json')),process.argv[1]);" "$day"
+          [[ "$day" == "$(date -u -d tomorrow +%F)" ]]
+          # No content SHA -> GitHub rejects any attempted replacement.
+          gh api --method PUT "$path" --silent -f branch=tiplinks-weather \
+            -f message="Lock TIPLinks Valentia forecast for $day" -f content="$(base64 -w 0 forecast.json)"
+          echo "Published immutable forecast for $day."

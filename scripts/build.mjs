@@ -1,3 +1,4 @@
+import {publishDailyWeather} from './daily-weather-preview-v10.mjs';
 import {publishEstateVegetation} from './estate-vegetation-preview-v10.mjs';
 import {publishBackNineBunkers} from './back-nine-bunker-preview-v10.mjs';
 import {publishBackNineGreen} from './back-nine-green-preview-v10.mjs';
@@ -491,6 +492,7 @@ const backNineFairwayData=await publishBackNineFairway(root,dist);
 const backNineGreenData=await publishBackNineGreen(root,dist);
 const backNineBunkerData=await publishBackNineBunkers(root,dist);
 await publishEstateVegetation(root,dist);
+await publishDailyWeather(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
