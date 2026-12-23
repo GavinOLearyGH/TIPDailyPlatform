@@ -155,3 +155,24 @@ jobs:
         with:
           name: tiplinks-hole13-review
           path: hole13-views/
+
+  long-dunes-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node --test tests/long-dunes.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Hole 14 mobile valley and fourteen-hole estate review
+        run: node tests/long-dunes-browser.mjs
+        env:
+          HOLE14_SCREENSHOTS: hole14-views
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiplinks-hole14-review
+          path: hole14-views/

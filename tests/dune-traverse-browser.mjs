@@ -22,8 +22,9 @@ try{
  if(out)await p.locator('#stage').screenshot({path:join(out,'h13-tee.png')});
  await p.locator('#plan-view').click();if(out)await p.locator('#stage').screenshot({path:join(out,'h13-plan.png')});await p.locator('#close-plan').click();
  await p.locator('#flyover').click();await p.waitForTimeout(1000);if(out)await p.locator('#stage').screenshot({path:join(out,'h13-flyover.png')});
+ await p.waitForFunction(()=>document.querySelector('#stage').dataset.view==='green');if(out)await p.locator('#stage').screenshot({path:join(out,'h13-green.png')});
  await p.locator('#shot-view').click();
- await p.locator('#green-view').click();await p.waitForTimeout(800);if(out)await p.locator('#stage').screenshot({path:join(out,'h13-green.png')});await p.locator('#shot-view').click();
+ assert.equal(await p.locator('#green-view').isHidden(),true); // The par-five tee uses Flyover, which ends in Green View.
  await p.locator('#technical summary').click();await p.locator('#manual').check();
  await p.locator('#club').selectOption('Driver');await p.locator('#test-power').evaluate(el=>{el.value=100;el.dispatchEvent(new Event('input',{bubbles:true}))});await p.locator('#manual-strike').click();
  await p.waitForFunction(()=>document.documentElement.dataset.labState==='playing'&&document.querySelector('#strokes').textContent==='1',{},{timeout:90000});
