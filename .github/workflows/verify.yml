@@ -21,6 +21,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: node tests/course-development-browser.mjs
+      - run: node tests/marketing-partnerships-browser.mjs
       - run: node tests/valentia-weather-browser.mjs
       - run: npm run test:engine-browser
       - run: npm run test:lab-browser

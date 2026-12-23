@@ -8,6 +8,12 @@ Independent multi-course virtual golf platform for The Irish Par (TIP Games). Tw
 
 This is the reusable stage-gated workflow for future original courses, with architecture, landscape, construction, validation and release standards and copyable kickoff/milestone prompts. It is based on TIPLinks through Phase D, not a finished-course or production sign-off. Use it alongside the current course-construction framework and release pins.
 
+## Marketing & Partnership Playbook V1.0
+
+[Open the marketing review on Pages](https://gavinolearygh.github.io/TIPDailyPlatform/marketing-partnerships/) · [source](marketing-partnerships/index.html) · [evidence refresh and governance](docs/marketing-partnerships.md).
+
+Companion to the course development playbook: positioning, anonymised Springhaven aggregate snapshot, offering catalog, conversation briefs, fundraising scenarios, reusable sales assets and prompts. Review only; no player records or source SQL are published.
+
 ## Local development
 Node 20+; no runtime dependencies or network required.
 ```sh

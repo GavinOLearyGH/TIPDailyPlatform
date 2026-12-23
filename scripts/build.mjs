@@ -150,6 +150,7 @@ const appFiles = [
  ['access/mock.mjs','access/mock.mjs']
 ];
 for(const p of ['index.html','guide.css','guide.mjs'])appFiles.push(['course-development/'+p,'course-development/'+p]);
+for(const p of ['index.html','marketing.css','marketing.mjs','evidence-2026-12-22.json'])appFiles.push(['marketing-partnerships/'+p,'marketing-partnerships/'+p]);
 for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
 for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/ascent.mjs','tiplinks/summit.mjs','tiplinks/descent.mjs','tiplinks/flag-identity.mjs','tiplinks/cluster.mjs','tiplinks/plan-v2.mjs'])appFiles.push([p,p]);
 for(const p of ['index.html','terrain.css','model.mjs','plan.mjs','viewer.mjs','main.mjs'])appFiles.push(['terrain/'+p,'terrain/'+p]);
