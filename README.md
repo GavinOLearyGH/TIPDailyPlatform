@@ -1,6 +1,12 @@
 # TIPDaily Platform — V0.2B.6 compact Patchman disclosure
 
-Independent multi-course virtual golf platform for The Irish Par (TIP Games). Two original synthetic validation holes (par 3 and par 4) using exactly TIPDaily Engine 0.1.0. TIPLinks front-nine connected practice preview (Coastal Corridor Reconstruction V0.1); no official play, real player data, auth, services or production deployment. Springhaven remains permanently independent.
+Independent multi-course virtual golf platform for The Irish Par (TIP Games). Two original synthetic validation holes (par 3 and par 4) using exactly TIPDaily Engine 0.1.0. TIPLinks full 18-hole connected practice preview (Full Estate Landscape & Visual Identity Phase D); no official play, real player data, auth, services or production deployment. Springhaven remains permanently independent.
+
+## Course Development Playbook
+
+[Open the developer playbook on Pages](https://gavinolearygh.github.io/TIPDailyPlatform/course-development/) · [source](course-development/index.html).
+
+This is the reusable stage-gated workflow for future original courses, with architecture, landscape, construction, validation and release standards and copyable kickoff/milestone prompts. It is based on TIPLinks through Phase D, not a finished-course or production sign-off. Use it alongside the current course-construction framework and release pins.
 
 ## Local development
 Node 20+; no runtime dependencies or network required.
@@ -27,4 +33,4 @@ Open /TIPDailyPlatform/ and select Play test holes. For browser tests install Pl
 - [Engine baseline](engine/baseline.json) (read-only reference, not a dependency)
 - [Engine runtime manifest](engine/releases/0.1.0/manifest.json)
 
-Public Pages publishes the V0.1B public fixture/redacted validation catalog plus an explicitly public practice-only lab; no restricted assets, reference/testing vectors, records or third-party runtime requests. Browser session state is memory-only. No shared product navigation or activity status. Back-nine construction and production release require separate approval.
+Public Pages publishes the V0.1B public fixture/redacted validation catalog plus an explicitly public practice-only lab; no restricted assets, reference/testing vectors, records or third-party runtime requests. Browser session state is memory-only. No shared product navigation or activity status. Further course refinement and production release require separate approval.

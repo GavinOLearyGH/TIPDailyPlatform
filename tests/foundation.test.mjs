@@ -60,6 +60,7 @@ test('registry retains seven approved products; platform does not override route
 test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
+  'course-development/index.html','course-development/guide.css','course-development/guide.mjs',
   ...['back-nine-fairway-cluster-v10','cluster-v36.generated',...Array.from({length:9},(_,i)=>'back-nine-h'+(i+10)+'-phase-a.generated')].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-back-nine.mjs','tiplinks-back-nine/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-back-nine/'+n),
   ...['back-nine-green-cluster-v10','cluster-v37.generated',...Array.from({length:9},(_,i)=>'back-nine-h'+(i+10)+'-phase-b.generated')].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-back-nine-greens.mjs','tiplinks-back-nine-greens/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-back-nine-greens/'+n),
   ...['back-nine-bunker-cluster-v10','cluster-v38.generated',...Array.from({length:9},(_,i)=>'back-nine-h'+(i+10)+'-phase-c.generated')].map(n=>'tiplinks/'+n+'.mjs'),'lab/main-tiplinks-back-nine-bunkers.mjs','tiplinks-back-nine-bunkers/index.html',...['index.html','model.mjs','main.mjs','plan.mjs','viewer.mjs','review.css'].map(n=>'estate-back-nine-bunkers/'+n),

@@ -21,7 +21,7 @@ let catalog,store,renderEpoch=0;
 const policy=data.publicPolicy;
 const redacted=data.summary.restrictedProjection;
 function home(){
- const hero=title('Select a course','Multi-course foundation and playable course construction preview. Synthetic courses only.');
+ const hero=title('Select a course','Multi-course foundation, TIPLinks practice and course-development resources. Preview only.');
  const list=block('Course catalog');
  const a=node('div',undefined,'course-row');a.append(node('div','Course A','course-name'),node('p','Public fixture · New York','tip-muted'),link('Open course','#course/fixture-a','tip-button tip-button--primary tip-button--block'));
  const b=node('div',undefined,'course-row');b.append(node('div',redacted.label,'course-name'),node('p','Restricted fixture · Local test results only','tip-muted'),link('View validation','#course/fixture-b','tip-button tip-button--secondary tip-button--block'));
@@ -30,7 +30,8 @@ function home(){
  checks.append(label('Daily competitions','Independent'),label('Simulated progress','Separate'),label('Archived configuration','Preserved'),label('Mock policy checks','4 models passed'));
  const lab=block('Course Lab');lab.append(node('p','Play the two original synthetic validation holes with the independent engine.'),link('Play test holes','lab/index.html','tip-button tip-button--primary tip-button--block'));
  const terrain=block('TIPLinks');terrain.append(node('p','Review Phase D native marram, fescue, gorse and dune textures across all 18 holes, with the approved playing geometry unchanged.'),link('Play TIPLinks · Full Estate Phase D','tiplinks-estate-vegetation/index.html','tip-button tip-button--primary tip-button--block'),link('Full Estate — Landscape Phase D','estate-vegetation/index.html','tip-button tip-button--secondary tip-button--block'),link('Previous Phase C bunker review','tiplinks-back-nine-bunkers/index.html','tip-button tip-button--secondary tip-button--block'),link('Previous Phase B green complex review','tiplinks-back-nine-greens/index.html','tip-button tip-button--secondary tip-button--block'),link('Previous Phase A fairway review','tiplinks-back-nine/index.html','tip-button tip-button--secondary tip-button--block'),link('Previous 18-hole playable build','tiplinks-hole18/index.html','tip-button tip-button--secondary tip-button--block'),link('Previous Routing Master Plan V0.7','estate-v07/index.html','tip-button tip-button--secondary tip-button--block'),link('Digital Terrain Study','terrain/index.html','tip-button tip-button--secondary tip-button--block'),link('Atlantic Corridor — Landscape Preview','atlantic/index.html','tip-button tip-button--secondary tip-button--block'));
- main.replaceChildren(hero,lab,terrain,list,checks,releaseDetails());
+ const developer=block('Developer resources');developer.append(node('p','Course Development Playbook — the full workflow, architectural standards, validation gates and copyable prompts for future courses.'),link('Open Course Development Playbook','course-development/index.html','tip-button tip-button--primary tip-button--block'));
+ main.replaceChildren(hero,developer,lab,terrain,list,checks,releaseDetails());
 }
 function releaseDetails(){
  const d=node('details',undefined,'tip-card release-details');d.append(node('summary','Release information'));
