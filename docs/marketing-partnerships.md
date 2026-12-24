@@ -13,3 +13,7 @@ Positioning, offerings, evidence, audience discovery briefs, scenario tool, TIPL
 
 ## Delivery
 Source files reside under marketing-partnerships/. Build copies them unchanged, along with existing shared course-development styles and copy functionality. Use the standard preview and publish only scoped artifacts. Review on mobile and desktop, including all clipboard and calculation controls, print preview and links. No changes to gameplay, weather, engine or course packages.
+
+### V1.4 — Partner Event Delivery & Reporting
+
+The new organiser workspace is the fourth partnership asset: from partner offer and demonstrable golf to configuring, rehearsing and reporting a single-hole event. It includes a planned window, readiness checks, player entry/QR sign, local rehearsal stages, replaceable single-session measurement snapshot, separate illustrative USD scenario and exportable partner review. It is deliberately **not** a live event manager, shared leaderboard, online payment or event-wide analytics solution. The existing verified Springhaven aggregate evidence remains separate and no player records or identifiers are published.
