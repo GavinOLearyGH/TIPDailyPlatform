@@ -1,13 +1,16 @@
 import {mountProductHeader} from '../vendor/tipcore/components/product-menu/product-menu.mjs';
 import {nextReviewSetup} from './review-progression.mjs';
 import {labData} from './data.generated.mjs';
-import {EVENT,scoreShot} from '../partner-event/event-model.mjs';
-import {createEventStore} from '../partner-event/event-store.mjs';
-let eventStore,pending,eventCommitted=false;
-function returnToEvent(){try{if(pending&&!eventCommitted)eventStore.cancel(pending.token)}catch{}location.replace('index.html?v=1.2.1#player')}
+import {scoreShot} from '../partner-event/event-model-v13.mjs';
+import {createEventStore} from '../partner-event/event-store-v13.mjs';
+import {EVENT as DEFAULT_EVENT,configFromSearch,eventHref,holeFor,holeLabel,conditionsLabel} from '../partner-event/event-config.mjs';
+let EVENT=DEFAULT_EVENT,configError=null,eventStore,pending,eventCommitted=false;
+try{EVENT=configFromSearch(location.search)}catch(e){configError=e}
+const returnHref=()=>eventHref(EVENT);
+function returnToEvent(){try{if(pending&&!eventCommitted)eventStore.cancel(pending.token)}catch{}location.replace(returnHref())}
 function commitTeeShot(after){if(after.revision!==1)throw Error('Only one tee shot per event attempt');const outcome=after.shots.at(-1).outcome;eventStore.complete(pending.token,scoreShot({outcome,pin:active.slot.pinPosition,surface:active.course.surface(outcome.to.x,outcome.to.z)}));eventCommitted=true;}
 const connected=/\/connected\/(?:index\.html)?$/.test(location.pathname);
-const opening=/\/partner-event\/play\.html$/.test(location.pathname);
+const opening=/\/partner-event\/play(?:-v13)?\.html$/.test(location.pathname);
 let buildConnectedView,tiplinksPlan,tiplinksFlagMount,flagIdentity;
 import {createLabCatalog,ENGINE} from '../construction/provider.mjs';
 import {createRenderer,makeAtlas,createRound,Controls,Physics,Execution,ClubLie,ShortGame,ShotHUD,ViewControls,Wind,canPlayShortShot,estimateShortCarry,fullBag} from '../engine/releases/0.1.0/index.mjs';
@@ -16,7 +19,7 @@ import {puttingRead,landingRead,caddieMessage,patchmanDistances,patchmanShotDeta
 import {nextShotRead,shotGreenGrid,nearGreenEdge} from '../gameplay/green-guidance-v1.mjs';
 import {coastalFlyoverCamera} from '../tiplinks/estate-vegetation-cluster-v10.mjs';
 import {flyoverPath,flyoverCamera,puttingGreenCamera,shotViewCamera} from '../gameplay/cameras.mjs';
-mountProductHeader(document.querySelector('#header'),{currentId:'tipdaily',environment:'test',homeHref:'index.html?v=1.2.1#player',discoveryEnabled:false,beforeNavigate:()=>false});
+mountProductHeader(document.querySelector('#header'),{currentId:'tipdaily',environment:'test',homeHref:returnHref(),discoveryEnabled:false,beforeNavigate:()=>false});
 const el=id=>document.getElementById(id),text=(id,v)=>el(id).textContent=v;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),bearing=(a,b)=>Math.atan2(b.z-a.z,b.x-a.x),yards=m=>Math.round(m/.9144),feet=m=>(m/.3048).toFixed(1);
 let catalog,selected,active,renderer,canvas,atlas,gridRegion,current,readRound,wind,heading=0,charge=0,swing,drag,turnDrag,keyStarted,keyOverdrive=false,animationId,generation=0,animating=false,contextLost=false,lastSetup,shotCount=0,view='shot',tour,anchor,facePulse,trajectory=[],mapTrail=[],orangeTrail=false,clockTick=0,lastClock=0,lastRender=0,lastMapRender=0,shotCameraState=null,shotCameraTime=0;
@@ -327,7 +330,7 @@ function animateShot(r,expected){
   if(JSON.stringify(r.state)!==JSON.stringify(expected.round)){contextLost=true;updateControls();text('shot-status','Engine replay mismatch. Return to the event to check your result.');document.documentElement.dataset.labState='error';return}
   current=expected;refreshRound();const lastShot=expected.shots.at(-1).outcome;summary(lastShot);
   text('shot-status',lastShot.metrics.contact+' · '+({out:'Out of bounds · One penalty',water:'Water · One penalty',holed:'Holed'}[lastShot.outcome]??'Ball at rest'));
-  updateHud();updateControls();render();document.documentElement.dataset.labState='complete';location.replace('index.html?v=1.2.1#player');
+  updateHud();updateControls();render();document.documentElement.dataset.labState='complete';location.replace(returnHref());
  }
  function frame(now){
   if(epoch!==generation||contextLost)return;
@@ -371,4 +374,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active&&bu
 // The connected proof selects only the two sealed packages by pathname.
  // Shared/mobile link decorations are inert; never use query or fragment
  // values to select a course, hole, pin, mode or configuration.
-try{eventStore=createEventStore(sessionStorage);pending=eventStore.read().pending;if(!pending){location.replace('index.html?v=1.2.1#player');throw Error('No active event attempt')}if(!opening)throw Error('Unsupported event route');if(opening){const [{clusterData},world,plan,flags]=await Promise.all([import('../tiplinks/cluster-v38.generated.mjs'),import('../tiplinks/estate-vegetation-cluster-v10.mjs'),import('../tiplinks/plan-v2.mjs'),import('../tiplinks/flag-identity-v1.mjs')]);tiplinksFlagMount=flags.mountFlagIdentity;tiplinksPlan=plan.drawProportionalShotMap;el('plan-overlay').classList.add('true-scale-plan');for(const pkg of clusterData.packages){const src=world.sources.find(s=>s.holeId===pkg.manifest.holes[0]?.holeId);if(!src||pkg.manifest.packageVersion!==src.packageVersion||pkg.manifest.holes[0].geometryRevision!==src.geometryRevision)throw Error('TIPLinks geometry and landscape revisions differ')}buildConnectedView=world.clusterView;catalog=await createLabCatalog(clusterData)}else if(connected){const [{connectedData},world]=await Promise.all([import('../connected/data.generated.mjs'),import('../connected/world.mjs')]);buildConnectedView=world.connectedView;catalog=await createLabCatalog(connectedData)}else catalog=await createLabCatalog(labData);const eventHole=catalog.list.find(h=>h.slug===EVENT.slug);if(!eventHole||eventHole.par!==3||eventHole.tees.find(t=>t.teeId===EVENT.teeId)?.yardage!==155)throw Error('Event configuration mismatch');text('event-attempt','Attempt '+pending.attempt+' of '+EVENT.attempts);await start(EVENT)}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}
+try{if(configError)throw configError;if(el('event-loader-title'))text('event-loader-title',EVENT.name);if(el('event-loader-hole'))text('event-loader-hole','TIPLinks · '+holeLabel(EVENT)+' · '+conditionsLabel(EVENT));document.querySelector('#setup .back').href=returnHref();eventStore=createEventStore(sessionStorage,EVENT);pending=eventStore.read().pending;if(!pending){location.replace(returnHref());throw Error('No active event attempt')}if(!opening)throw Error('Unsupported event route');if(opening){const [{clusterData},world,plan,flags]=await Promise.all([import('../tiplinks/cluster-v38.generated.mjs'),import('../tiplinks/estate-vegetation-cluster-v10.mjs'),import('../tiplinks/plan-v2.mjs'),import('../tiplinks/flag-identity-v1.mjs')]);tiplinksFlagMount=flags.mountFlagIdentity;tiplinksPlan=plan.drawProportionalShotMap;el('plan-overlay').classList.add('true-scale-plan');for(const pkg of clusterData.packages){const src=world.sources.find(s=>s.holeId===pkg.manifest.holes[0]?.holeId);if(!src||pkg.manifest.packageVersion!==src.packageVersion||pkg.manifest.holes[0].geometryRevision!==src.geometryRevision)throw Error('TIPLinks geometry and landscape revisions differ')}buildConnectedView=world.clusterView;catalog=await createLabCatalog(clusterData)}else if(connected){const [{connectedData},world]=await Promise.all([import('../connected/data.generated.mjs'),import('../connected/world.mjs')]);buildConnectedView=world.connectedView;catalog=await createLabCatalog(connectedData)}else catalog=await createLabCatalog(labData);const eventHole=catalog.list.find(h=>h.slug===EVENT.slug);if(!eventHole||eventHole.par!==3||eventHole.tees.find(t=>t.teeId===EVENT.teeId)?.yardage!==holeFor(EVENT).yards||!eventHole.pins.some(p=>p.pinId===EVENT.pinId))throw Error('Event configuration mismatch');text('event-attempt','Attempt '+pending.attempt+' of '+EVENT.attempts);await start(EVENT)}catch(e){text('setup-status','Course validation failed: '+e.message);el('start').disabled=true;document.documentElement.dataset.labState='error'}
