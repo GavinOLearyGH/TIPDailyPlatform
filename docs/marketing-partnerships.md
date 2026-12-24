@@ -17,3 +17,7 @@ Source files reside under marketing-partnerships/. Build copies them unchanged, 
 ### V1.4 — Partner Event Delivery & Reporting
 
 The new organiser workspace is the fourth partnership asset: from partner offer and demonstrable golf to configuring, rehearsing and reporting a single-hole event. It includes a planned window, readiness checks, player entry/QR sign, local rehearsal stages, replaceable single-session measurement snapshot, separate illustrative USD scenario and exportable partner review. It is deliberately **not** a live event manager, shared leaderboard, online payment or event-wide analytics solution. The existing verified Springhaven aggregate evidence remains separate and no player records or identifiers are published.
+
+### V1.5 — Course Partnership Experience
+
+The partner-facing course discovery asset (`course-partnership/index.html`) connects the review showcase to the 12 existing Course Development Playbook gates. Partners can discuss a signature hole, curated collection, nine holes or 18 holes using authentic TIPLinks imagery and playable previews, then prepare a local copyable/printable discovery brief and first-gate development handoff. Proposed ongoing programming and measurement remain independent of the verified historical aggregate. No private club access, live services, payment, quotes, deadlines or actual outcomes are inferred. See `docs/course-partnership.md` for scope and release boundaries.

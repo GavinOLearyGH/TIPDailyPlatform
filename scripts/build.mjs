@@ -153,6 +153,7 @@ const appFiles = [
 for(const p of ['index.html','guide.css','guide.mjs'])appFiles.push(['course-development/'+p,'course-development/'+p]);
 for(const p of ['index.html','marketing.css','marketing.mjs','evidence-2026-12-22.json'])appFiles.push(['marketing-partnerships/'+p,'marketing-partnerships/'+p]);
 for(const p of ['index.html','showcase.css','showcase.mjs','assets/estate.jpg','assets/tee.jpg','assets/green.jpg'])appFiles.push(['partnership-showcase/'+p,'partnership-showcase/'+p]);
+for(const p of ['index.html','course-partnership.css','course-partnership.mjs','partnership-model.mjs'])appFiles.push(['course-partnership/'+p,'course-partnership/'+p]);
 for(const p of ['index.html','event.css','event.mjs','event-model.mjs','event-store.mjs','event-qr.png','event-config.mjs','event-v13.mjs','event-model-v13.mjs','event-store-v13.mjs','configure.html','configure.css','configure.mjs','configure-v14.mjs','qr-code.mjs','qr-LICENSE.txt','organiser.html','organiser.css','organiser.mjs','organiser-link.mjs','delivery-model.mjs'])appFiles.push(['partner-event/'+p,'partner-event/'+p]);
 for(const p of ['lab/index.html','lab/lab.css','lab/main.mjs','construction/geometry.mjs','construction/provider.mjs','gameplay/swing.mjs','gameplay/reads.mjs','gameplay/cameras.mjs'])appFiles.push([p,p]);
 for(const p of ['connected/world.mjs','tiplinks/opening.mjs','tiplinks/landscape.mjs','tiplinks/ascent.mjs','tiplinks/summit.mjs','tiplinks/descent.mjs','tiplinks/flag-identity.mjs','tiplinks/cluster.mjs','tiplinks/plan-v2.mjs'])appFiles.push([p,p]);
