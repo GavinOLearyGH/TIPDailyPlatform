@@ -94,6 +94,7 @@ test('changed rules and identity yield independent ledgers, quotas, rankings and
 });
 test('adapter uses a TIPCore safe relative home route and dynamically validates configured hole',()=>{
  const adapter=readFileSync(new URL('../dist/lab/main-tiplinks-partner-event-v13.mjs',import.meta.url),'utf8');
+ assert.equal(adapter,readFileSync(new URL('../dist/lab/main-tiplinks-partner-event.mjs',import.meta.url),'utf8'));
  assert.match(adapter,/homeHref:returnHref\(\)/);assert.match(adapter,/eventHref\(EVENT\)/);assert.match(adapter,/createEventStore\(sessionStorage,EVENT\)/);assert.match(adapter,/holeFor\(EVENT\)\.yards/);
  for(const c of Object.values(PRESETS)){assert.match(eventHref(c),/^(?:\.\.?\/|#|\/[^/])/);assert.doesNotMatch(eventHref(c),/[\\\s]/)}
  const cfg=readFileSync(new URL('../partner-event/configure.html',import.meta.url),'utf8');assert.match(cfg,/Open playable preview/);assert.match(cfg,/noindex,nofollow/);
