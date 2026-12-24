@@ -21,3 +21,7 @@ The new organiser workspace is the fourth partnership asset: from partner offer 
 ### V1.5 — Course Partnership Experience
 
 The partner-facing course discovery asset (`course-partnership/index.html`) connects the review showcase to the 12 existing Course Development Playbook gates. Partners can discuss a signature hole, curated collection, nine holes or 18 holes using authentic TIPLinks imagery and playable previews, then prepare a local copyable/printable discovery brief and first-gate development handoff. Proposed ongoing programming and measurement remain independent of the verified historical aggregate. No private club access, live services, payment, quotes, deadlines or actual outcomes are inferred. See `docs/course-partnership.md` for scope and release boundaries.
+
+### V1.6 — Commercial Partnership Toolkit
+
+Use `commercial-partnership/index.html` to connect the event/course discovery scope, conversation-readiness checklist, proposed commercial structure and seven review materials. No preset rates; optional internal fee assumptions use an explicit currency and recurring term, are not approved proposals and are excluded from the partner-facing drafts. The Course Partnership Experience can explicitly export a validated local handoff to paste into the Toolkit. Neither page stores leads or sends communications. See `docs/commercial-partnership.md`.

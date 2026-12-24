@@ -19,3 +19,5 @@ The development kickoff cites the current playbooks, course contract, strategic 
 
 ## Platform boundaries
 Existing course development methodology, gameplay/HUD, swing mechanics, weather, original TIPLinks 18 holes, engine, Course Data Contract, event pages, V1.3 configuration and V1.4 delivery/reporting are unchanged. No live competition backend, secure member access, scheduled events, actual payments, event-wide metrics, pricing or production partner launch. New deployments require approved materials, rights, defined operations and separate validation; private member access is not provided by public GitHub Pages. Review assets noindex/nofollow, not authentication. Treat all scope selections as proposed, not signed agreements.
+
+V1.6 adds an explicit **Copy commercial inputs** action to the V1.5 discovery brief and a link to the Commercial Partnership Toolkit. The versioned input handoff is copied only by user action, pasted manually, and validated against the original V1.5 fields. The destination resets fee assumptions and checklist state. No names or selections are placed into a URL, persisted, or transmitted.

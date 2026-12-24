@@ -1,0 +1,15 @@
+# V1.6 — Commercial Partnership Toolkit
+
+Review-only commercial workspace: `commercial-partnership/index.html`. Entry points are the Platform catalog, marketing playbook, development playbook, V1.1 showcase, and V1.5 course discovery. Authentic existing TIPLinks course and V1.3/V1.4 event previews remain linked. No changes to gameplay, HUD, engine, Course Data Contract, weather, holes, Springhaven, TIPmas, production deployment or any event code.
+
+## Discovery workflow
+Select one-day event, seasonal/multi-day challenge, one signature hole, 2–8 signature holes (illustrative count), nine or 18 holes, partner type, objective, intended access, creative reference approach and meeting context. An optional name must be public or fictional. Audience, course scope, purpose, access and approvals reuse the V1.5 model where applicable; V1.3/V1.4 event preview is the one-day proof rather than a promised official event. A seasonal series is an unimplemented live programme to scope, not an available backend.
+
+The discussion checklist is self-attested topic progress, never certification or delivery authorisation. The V1.5 page can copy a versioned, validated JSON handoff, explicitly pasted into V1.6; importing replaces draft selections, resets discussion checks and leaves fee assumptions blank. A rejected handoff never modifies the active draft. No URL encoding, browser storage, remote calls, contact data, CRM, emails sent, quote approval or personal data.
+
+## Commercial assumptions and materials
+Three structures: scoped pilot; defined build project; initial build plus separately considered ongoing service. Currency is USD, EUR or GBP, default USD, no automatic FX. Fee entries start blank and explicit zero is distinct from unknown. Only complete fields generate an illustrative total. One-time fees and recurring service assumptions are entered by the operator, calculated in integer cents, max 1,000,000 per input and 1–60 months for illustration. No rate cards, guarantees, tax computation, transfer, payment or settlement. Inactive recurring fields clear and are excluded. Internal worksheet only; amounts deliberately do not appear in partner proposal, email, call guide, conference follow-up, pilot plan or agenda.
+
+Seven generated materials: discovery meeting agenda, nonbinding partner proposal, pilot/delivery plan, cold email, call guide, conference follow-up, internal commercial worksheet. Copy the full text or invoke print/save PDF for the selected material, not a generated contract or sent communication. Review all text before distribution. Proposal preserves the agreed rights and validation gates, references the original practice/demo links, requires explicit acceptance and separates actual measured outcomes from hypothetical possibilities. Existing founding aggregate remains unchanged and named external use remains approval-gated.
+
+V1.6 is a preview-only opportunity tool; no live official competitions, secure membership, schedule enforcement, real fundraising/payment, event-wide analytics or new deployment.
