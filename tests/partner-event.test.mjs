@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {EVENT,createEvent,recordAttempt,finishEvent,metrics,scoreShot,sampleLeaderboard,scenario,feetLabel} from '../partner-event/event-model.mjs';
+import {EVENT,createEvent,recordAttempt,finishEvent,metrics,scoreShot,sampleLeaderboard,scenario,feetLabel} from '../partner-event/event-model-v13.mjs';
 const pin={x:10,z:10};
 const shot=(outcome,x=10,z=10,surface='green')=>scoreShot({outcome:{outcome,to:{x,z},metrics:{contact:'Clean',total:100}},pin,surface});
 test('real settled proximity, ace and penalty scoring',()=>{
@@ -30,7 +30,7 @@ test('scenario applies cents, boundaries and costs, not actual outcomes',()=>{
  assert.equal(scenario({participants:-9,contribution:-10,sponsor:'abc',costs:1}).net,-1);
 });
 test('review boundary and connected navigation',()=>{
- const html=readFileSync(new URL('../partner-event/index.html',import.meta.url),'utf8'),controller=readFileSync(new URL('../partner-event/event.mjs',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../partner-event/index.html',import.meta.url),'utf8'),controller=readFileSync(new URL('../partner-event/event-v13.mjs',import.meta.url),'utf8');
  assert.match(html,/noindex,nofollow/);assert.match(html,/Fictional event/);assert.match(html,/not a live competition/);assert.match(html,/No registration or payment/);
  assert.doesNotMatch(controller,/localStorage|fetch\(/);
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
@@ -40,7 +40,7 @@ test('review boundary and connected navigation',()=>{
  assert.equal(EVENT.attempts,5);
 });
 
-import {createEventStore} from '../partner-event/event-store.mjs';
+import {createEventStore} from '../partner-event/event-store-v13.mjs';
 test('tab-local ledger reserves, resumes, counts exactly once, cancels and resets',()=>{
  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
  let ledger=createEventStore(storage);
@@ -59,10 +59,10 @@ test('tab-local ledger reserves, resumes, counts exactly once, cancels and reset
 });
 test('generated event stage and actual input/camera presentation are identical to TIPLinks',()=>{
  const read=p=>readFileSync(new URL('../dist/'+p,import.meta.url),'utf8');
- const orig=read('tiplinks-estate-vegetation/index.html'),event=read('partner-event/play.html');
+ const orig=read('tiplinks-estate-vegetation/index.html'),event=read('partner-event/play-v13.html');
  const stage=s=>s.slice(s.indexOf('<div id="stage"'),s.indexOf('<div class="round-actions">'));
  assert.equal(stage(orig),stage(event));
- const original=read('lab/main-tiplinks-estate-vegetation.mjs'),adapter=read('lab/main-tiplinks-partner-event.mjs');
+ const original=read('lab/main-tiplinks-estate-vegetation.mjs'),adapter=read('lab/main-tiplinks-partner-event-v13.mjs');
  const part=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
  assert.equal(part(original,'function startSwing','function shoot'),part(adapter,'function startSwing','function shoot'));
  assert.equal(part(original,'function idleFrame','async function start'),part(adapter,'function idleFrame','async function start'));
@@ -70,4 +70,31 @@ test('generated event stage and actual input/camera presentation are identical t
  assert.match(adapter,/cluster-v38\.generated\.mjs/);assert.match(adapter,/estate-vegetation-cluster-v10\.mjs/);
  assert.match(adapter,/commitTeeShot\(after\)/);assert.doesNotMatch(adapter,/el\('manual-strike'\)\.onclick/);
  assert.match(event,/<details id="technical" hidden>/);
+});
+
+import {HOLES,PRESETS,validateEvent,encodeEvent,decodeEvent,eventKey,eventHref,configFromSearch} from '../partner-event/event-config.mjs';
+import {qrMatrix} from '../partner-event/qr-code.mjs';
+test('configuration round-trips, validates supported fields and rejects malformed/duplicate links',()=>{
+ const c=validateEvent({...PRESETS.club,name:"Éire Club's Challenge",organiser:'Sample Club',cause:'Community Fund',sponsor:'Example Sponsor',pinId:'rear-right',attempts:2,stimp:14,precipitation:'wet'});
+ assert.deepEqual(decodeEvent(encodeEvent(c)),c);assert.equal(eventKey(configFromSearch(new URL(eventHref(c),'https://example.com/').search)),eventKey(c));
+ assert.equal(configFromSearch('?entry=qr').slug,EVENT.slug);assert.throws(()=>configFromSearch('?event=broken'),/Invalid/);
+ assert.throws(()=>configFromSearch('?event=x&event=y'),/Duplicate/);for(const invalid of [{slug:'private'},{attempts:11},{pinId:'custom'},{format:'stroke'},{wind:'storm'},{stimp:15},{name:''},{name:'a\n'},{organiser:'x'.repeat(49)}])assert.throws(()=>validateEvent({...EVENT,...invalid}));
+ assert.ok(eventHref(c).startsWith('./preview.html?'));assert.ok(eventHref(c,'play-v13.html','').startsWith('./play-v13.html?'));
+ assert.throws(()=>eventHref(c,'https://example.com'),/Unsupported/);
+ const q=qrMatrix(new URL(eventHref(c),'https://gavinolearygh.github.io/TIPDailyPlatform/partner-event/').href);
+ assert.ok(q.length>=21&&q.length===q[0].length);assert.equal(q[0].slice(0,7).every(Boolean),true);
+});
+test('changed rules and identity yield independent ledgers, quotas, rankings and capacity',()=>{
+ const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+ const c=validateEvent({...EVENT,format:'ace',attempts:2,name:'Sample ace event'}),a=createEventStore(storage,c),b=createEventStore(storage,EVENT);
+ a.begin('a1');a.complete('a1',shot('rest',11,10));assert.equal(a.read().state.finished,false);assert.equal(metrics(a.read().state,c).remaining,1);assert.equal(sampleLeaderboard(a.read().state,c).filter(r=>!r.example).length,0);assert.equal(b.read().state.attempts.length,0);
+ a.begin('a2');a.complete('a2',shot('holed'));assert.equal(a.read().state.finished,true);assert.equal(sampleLeaderboard(a.read().state,c).filter(r=>!r.example).length,1);
+ assert.equal(scenario({participants:100,contribution:0,sponsor:0,costs:0},c).capacity,200);assert.throws(()=>a.begin('third'),/complete/);
+ assert.equal(createEventStore(storage,{...c,name:'Other event'}).read().state.attempts.length,0);
+});
+test('adapter uses a TIPCore safe relative home route and dynamically validates configured hole',()=>{
+ const adapter=readFileSync(new URL('../dist/lab/main-tiplinks-partner-event-v13.mjs',import.meta.url),'utf8');
+ assert.match(adapter,/homeHref:returnHref\(\)/);assert.match(adapter,/eventHref\(EVENT\)/);assert.match(adapter,/createEventStore\(sessionStorage,EVENT\)/);assert.match(adapter,/holeFor\(EVENT\)\.yards/);
+ for(const c of Object.values(PRESETS)){assert.match(eventHref(c),/^(?:\.\.?\/|#|\/[^/])/);assert.doesNotMatch(eventHref(c),/[\\\s]/)}
+ const cfg=readFileSync(new URL('../partner-event/configure.html',import.meta.url),'utf8');assert.match(cfg,/Open playable preview/);assert.match(cfg,/noindex,nofollow/);
 });

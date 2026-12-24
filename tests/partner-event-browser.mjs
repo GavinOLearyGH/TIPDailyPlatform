@@ -31,17 +31,17 @@ try{
  assert.ok(end-y>8,'room to pull back');
  // Exercise the actual pull-back pointer path, no manual test controls.
  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,end,{steps:5});await p.waitForTimeout(200);await p.mouse.up();
- await p.waitForURL(/\/partner-event\/index\.html\?v=1\.2\.1#player$/,{timeout:90000});await p.locator('#shot-result').waitFor();
+ await p.waitForURL(/\/partner-event\/preview\.html\?v=1\.3#player$/,{timeout:90000});await p.locator('#shot-result').waitFor();
  assert.equal(await p.locator('#remaining').textContent(),'4');assert.equal(await p.locator('#report-attempts').textContent(),'1');
  assert.equal(await p.locator('#participants').inputValue(),'120');
  await p.reload();assert.equal(await p.locator('#remaining').textContent(),'4');
  await open('#next');assert.match(await p.locator('#event-attempt').textContent(),/2 of 5/);
- await p.locator('#leave').click();await p.waitForURL(/\/partner-event\/index\.html\?v=1\.2\.1#player$/);
+ await p.locator('#leave').click();await p.waitForURL(/\/partner-event\/preview\.html\?v=1\.3#player$/);
  assert.equal(await p.locator('#remaining').textContent(),'4');
  await p.locator('#finish').click();assert.ok(await p.locator('#completed').isVisible());assert.equal(await p.locator('#remaining').textContent(),'0');
  assert.equal(await p.locator('#report-attempts').textContent(),'1');
  await open('#restart');assert.match(await p.locator('#event-attempt').textContent(),/1 of 5/);
- await p.locator('#leave').click();await p.waitForURL(/\/partner-event\/index\.html\?v=1\.2\.1#player$/);assert.equal(await p.locator('#report-attempts').textContent(),'0');
+ await p.locator('#leave').click();await p.waitForURL(/\/partner-event\/preview\.html\?v=1\.3#player$/);assert.equal(await p.locator('#report-attempts').textContent(),'0');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log('PASS mobile actual TIPLinks HUD, green and flyover views, plan, pointer pull/release, settled result, retained ledger, cancellation, early finish, restart, QR, projection, no external requests');
  await ctx.close();
