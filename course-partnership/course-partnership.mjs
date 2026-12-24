@@ -1,3 +1,4 @@
+import {encodeCourseTransfer} from '../commercial-partnership/commercial-model.mjs';
 import {AUDIENCES,SCOPES,PURPOSES,ACCESS,REFERENCES,DEFAULT,validateBrief,makeBrief,briefText,kickoffText} from './partnership-model.mjs';
 const el=id=>document.getElementById(id),set=(id,value)=>{el(id).textContent=value};
 const fields={name:'partner-name',audience:'partner-type',scope:'course-scope',purpose:'primary-objective',access:'intended-access',references:'reference-approach'};
@@ -16,9 +17,9 @@ function render(){
   el('brief-metrics').replaceChildren(...b.metrics.map(m=>{const li=document.createElement('li');li.textContent=m;return li}));
   set('brief-access',b.accessNote);set('brief-rights',b.referenceNote);
   set('brief-note',b.cautions.filter(m=>!['Scope, timeline, costs and delivery model are not quoted or agreed.', 'All proposed live competitions, shared reporting, access, payment and operational capabilities must be separately validated before commitments.', 'Use original or explicitly authorised assets only; confirm rights and approval before any external use.',b.accessNote,b.referenceNote].includes(m)).join(' ')||'Scope, price, schedule and live service readiness require a separate agreed proposal.');
-  const summary=briefText(current);el('brief-text').value=summary;el('kickoff-text').value=kickoffText(current);set('print-summary-text',summary);el('brief-error').hidden=true;
- }catch(e){current=null;set('brief-error',e.message);el('brief-error').hidden=false;el('brief-text').value='';el('kickoff-text').value='';set('print-summary-text','Invalid discovery input. Please correct your brief before printing.')}
- for(const id of ['copy-brief','copy-kickoff','print-brief'])el(id).disabled=!current;
+  const summary=briefText(current);el('brief-text').value=summary;el('kickoff-text').value=kickoffText(current);el('commercial-text').value=encodeCourseTransfer(current);set('print-summary-text',summary);el('brief-error').hidden=true;
+ }catch(e){current=null;set('brief-error',e.message);el('brief-error').hidden=false;el('brief-text').value='';el('kickoff-text').value='';el('commercial-text').value='';set('print-summary-text','Invalid discovery input. Please correct your brief before printing.')}
+ for(const id of ['copy-brief','copy-kickoff','copy-commercial','print-brief'])el(id).disabled=!current;
  set('copy-feedback','');
 }
 for(const id of Object.values(fields))el(id).addEventListener(id==='partner-name'?'input':'change',render);
@@ -34,5 +35,6 @@ async function copy(id,label){
 }
 el('copy-brief').addEventListener('click',()=>copy('brief-text','Discovery brief'));
 el('copy-kickoff').addEventListener('click',()=>copy('kickoff-text','Development handoff'));
+el('copy-commercial').addEventListener('click',()=>copy('commercial-text','Commercial inputs'));
 el('print-brief').addEventListener('click',()=>{if(current)window.print()});
 write(DEFAULT);
