@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-tip-focus="0.1.4" data-tip-theme="heritage">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F5F2E9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<title>Explore TIPLinks | The Irish Par</title>
+<link rel="icon" href="../vendor/tipcore/assets/identity/favicon.ico"><link rel="stylesheet" href="../vendor/tipcore/design/tokens.css"><link rel="stylesheet" href="../vendor/tipcore/design/focus.css"><link rel="stylesheet" href="../terrain/terrain.css">
+<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="public.css?v=4.7.0"><script type="module" src="main.mjs"></script>
+</head>
+<body class="public-course">
+<header class="mast"><a href="https://gavinolearygh.github.io/TIP_Website_v3.2.3/v4-preview/golf/partnerships/showcase/" class="back">‹ Back to showcase</a><span>The Irish Par</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">TIPGolf · Course showcase</p><h1>Explore TIPLinks.</h1><p>Discover our original 18-hole virtual Irish links course. Explore a connected landscape from the air, at ground level or on the course map.</p></div><div class="summary"><strong>6,710 yd · Par 72</strong><span>3,345 out · 3,365 in</span></div></section>
+<section class="explorer" aria-label="Terrain explorer">
+<div class="toolbar"><div class="segmented" role="group" aria-label="View type"><button id="aerial" aria-pressed="false">Aerial</button><button id="ground" aria-pressed="false">Ground view</button><button id="plan" aria-pressed="true">Course map</button></div><button id="reset" class="subtle">Reset view</button></div>
+<div class="stage" id="stage" data-view="plan">
+<canvas id="world" aria-label="Interactive 3D terrain. Drag to change viewing angle." tabindex="0" hidden></canvas>
+<canvas id="map" aria-label="Topographic terrain plan. Tap a land location to select a ground viewpoint." tabindex="0"></canvas>
+<canvas id="routing-overlay" aria-hidden="true" hidden></canvas>
+<div class="scene-label" id="scene-label">Full estate topographic plan</div>
+<div class="compass" id="compass" aria-hidden="true">N <span id="bearing">↑</span></div>
+<div class="map-legend" id="map-legend" hidden>5 m contours · 18 playable</div>
+<div class="zoom" id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
+<div class="position" id="position" aria-live="polite"></div>
+</div>
+<div class="view-controls"><label for="viewpoint">Viewpoint</label><select id="viewpoint"></select><div class="move" id="move" hidden role="group" aria-label="Move ground camera"><button data-move="left" aria-label="Move left">←</button><button data-move="forward" aria-label="Move forward">↑</button><button data-move="back" aria-label="Move backward">↓</button><button data-move="right" aria-label="Move right">→</button></div></div>
+<label id="study-toggle"><input id="show-study" type="checkbox"> Show direct connections &amp; landing references</label>
+<button id="export-plan" type="button">Download full topographical plan (PNG)</button>
+<label id="routes-toggle" hidden><input id="show-routes" type="checkbox" checked> Show routing overlay</label>
+<p class="hint" id="hint">Drag to orbit · use + / − to zoom. Switch to ground view to explore the land at eye level.</p>
+<div class="vegetation-key" aria-label="Landscape palette"><span><i class="marram"></i> Exposed marram</span><span><i class="fescue"></i> Fixed-dune fescue</span><span><i class="gorse"></i> Sheltered gorse</span></div>
+<p id="status" role="status">Loading landscape…</p>
+</section>
+<section class="details"><div><h2>One connected landscape</h2><p>All eighteen holes display their actual playable surfaces on the continuous estate. Select a viewpoint to inspect the ridge, saddle, coastal outlooks or the final valley.</p></div><dl><div><dt>Estate elevation</dt><dd id="elevation-range">—</dd></div><div><dt>Terrain samples</dt><dd id="sample-count">—</dd></div><div><dt>Rendered mesh</dt><dd>5 m · current course terrain</dd></div><div><dt>North / datum</dt><dd>−Z / sea level 0 m</dd></div></dl></section>
+<section class="routing-study" aria-labelledby="route-heading"><h2 id="route-heading">Complete course review</h2><p id="routing-summary"></p><p>The scorecard lists the admitted standard yardages. Elevations are sampled along the route centrelines on the actual connected terrain.</p><div class="route-table-wrap"><table><thead><tr><th>Hole</th><th>Par</th><th>Standard yd</th><th>Tee → green (m)</th><th>Max centreline grade</th><th>Next tee (m)</th></tr></thead><tbody id="routing-study"></tbody></table></div>
+<h3>Individual hole profile</h3>
+<label for="study-hole">Hole</label><select id="study-hole"></select>
+<p id="study-intent"></p>
+<canvas id="profile" aria-label="Actual hole centreline elevation profile"></canvas>
+<p class="hint">Height in metres · distance in yards · separate vertical scale for readability</p>
+<dl class="profile-metrics" id="profile-metrics"></dl>
+<p class="hint">Longitudinal grades are sampled along the centreline, not a measure of every playable area. Direct connection distances are not designed walking paths.</p>
+<button id="inspect-tee" type="button">Inspect tee</button>
+<button id="inspect-green" type="button">Inspect green</button>
+</section>
+<div class="public-actions"><a class="public-action" href="../tiplinks-estate-vegetation/">Play TIPLinks ↗</a><a class="public-action secondary" href="https://gavinolearygh.github.io/TIP_Website_v3.2.3/v4-preview/golf/partnerships/showcase/#enquire">Discuss a course partnership</a></div>
+<p class="foot">Original virtual course · Playable preview · The Irish Par</p>
+</main>
+</body></html>
