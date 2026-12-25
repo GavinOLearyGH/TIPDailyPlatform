@@ -1,0 +1,12 @@
+.saved-round{margin:12px 0;padding:14px;border:1px solid var(--tip-border-subtle);border-radius:12px;background:var(--tip-surface);color:var(--tip-heading)}
+.saved-round h2{margin:0 0 5px;font-size:1.08rem}
+.saved-round p{margin:0 0 10px;font-size:.88rem;line-height:1.45;color:var(--tip-muted)}
+.saved-round .tip-button{min-height:44px;margin-top:6px}
+.saved-round [hidden],#round-recovery [hidden]{display:none!important}
+.saved-round .saved-discard,#round-discard{border:0;background:transparent;font:inherit;font-size:.82rem;color:var(--tip-muted);text-decoration:underline;padding:10px 0;cursor:pointer;min-height:44px}
+#round-discard{display:block;text-align:left}
+#round-save-status{margin:0 4px 5px;font-size:.77rem;color:var(--tip-muted)}
+[data-player-entry=round][data-saved-blocked=true] #configuration,[data-player-entry=round][data-saved-blocked=true] #round-preview{display:none}
+[data-player-entry=round][data-saved-blocked=true] .weather-card{display:none}
+[data-player-entry=round] .game-head #leave{white-space:nowrap;font-size:.83rem}
+@media(max-width:360px){[data-player-entry=round] .game-head #leave{font-size:.75rem;white-space:normal}}
