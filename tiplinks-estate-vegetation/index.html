@@ -4,24 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#F5F2E9">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
-<title>TIPDaily — TIPLinks | The Irish Par</title>
-<link rel="icon" href="../vendor/tipcore/assets/identity/favicon.ico">
-<link rel="stylesheet" href="../vendor/tipcore/design/tokens.css"><link rel="stylesheet" href="../vendor/tipcore/design/reference-components.css"><link rel="stylesheet" href="../vendor/tipcore/components/app-header/tip-shell-v1.1.css"><link rel="stylesheet" href="../vendor/tipcore/components/product-menu/menu.css"><link rel="stylesheet" href="../lab/lab-tiplinks-v2.css"><link rel="stylesheet" href="../vendor/tipcore/design/focus.css">
-<script type="module" src="../lab/main-tiplinks-estate-vegetation.mjs"></script>
+<title>TIPLinks | The Irish Par</title>
+<meta name="description" content="TIPLinks — The Irish Par’s original 18-hole virtual links course. Independent practice with custom or Atlantic playing conditions.">
+<link rel="icon" href="../vendor/tipcore-0.4.0/assets/identity/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../vendor/tipcore-0.4.0/assets/identity/favicon-32.png">
+<link rel="apple-touch-icon" href="../vendor/tipcore-0.4.0/assets/identity/apple-touch-icon.png">
+<link rel="stylesheet" href="../vendor/tipcore-0.4.0/design/tokens.css"><link rel="stylesheet" href="../vendor/tipcore-0.4.0/design/reference-components.css"><link rel="stylesheet" href="../vendor/tipcore-0.4.0/components/app-header/tip-shell-v1.1.css"><link rel="stylesheet" href="../vendor/tipcore-0.4.0/components/product-menu/menu.css"><link rel="stylesheet" href="../lab/lab-tiplinks-v2.css"><link rel="stylesheet" href="../tiplinks-player/player.css"><link rel="stylesheet" href="../vendor/tipcore-0.4.0/design/focus.css">
+<script type="module" src="../lab/main-tiplinks-player-v01.mjs"></script>
 </head>
 <body>
-<div class="tip-shell"><div id="header"></div>
+<div class="tip-shell tiplinks-player"><div id="header"></div>
 <main id="main" class="lab-shell">
 <section id="setup">
-<a class="back" href="../">Platform catalog</a>
-<p class="eyebrow">Full Estate Landscape & Visual Identity V1.0 · Phase D</p><h1 tabindex="-1">TIPLinks</h1><p class="muted">Play all eighteen holes in sequence, or choose any hole. After holing out, continue to the next hole with the same practice conditions.</p>
-<p><a href="../estate-vegetation/">Explore full estate / download plan</a></p><div id="holes" class="hole-grid" role="group" aria-label="Choose a hole"></div>
+<div class="tiplinks-intro"><p class="eyebrow">TIPGolf · Play the Course</p><h1 tabindex="-1">TIPLinks</h1><p class="course-facts">18 holes · Par 72 · 6,710 yards</p><p class="muted">Our original Irish links course. Play at your own pace, one hole at a time or from tee to green across the estate.</p><a class="tip-button tip-button--primary tip-button--block" href="../tiplinks-daily-weather/">Play with daily Atlantic weather</a></div>
+<h2 class="practice-heading">Custom practice</h2><p class="practice-note">Choose your hole and playing conditions. No official score is recorded.</p><div id="holes" class="hole-grid" role="group" aria-label="Choose a hole"></div>
 <section id="configuration" class="tip-card" hidden>
 <h2 id="configuration-title">Practice setup</h2><canvas id="setup-plan" aria-label="Selected hole plan"></canvas>
 <div class="fields"><label>Tee<select id="tee"></select></label><label>Pin<select id="pin"></select></label><label>Wind<select id="wind"><option value="calm">Calm</option><option value="cross">8 mph crosswind</option><option value="head">8 mph headwind</option><option value="tail">8 mph tailwind</option><option value="wsw">8 mph WSW (prevailing)</option></select></label><label>Wind behaviour<select id="wind-model"><option value="gust-v3">Natural gusts</option><option value="fixed">Fixed (testing)</option></select></label><label>Green speed<select id="stimp"><option>9</option><option>10</option><option selected>11</option><option>12</option><option>13</option><option>14</option></select></label><label>Ground<select id="precipitation"><option value="neutral">Neutral</option><option value="dry">Dry</option><option value="wet">Wet</option></select></label></div>
 <button id="start" class="tip-button tip-button--primary tip-button--block" type="button">Play hole</button>
 </section>
-<p id="setup-status" role="status">Validating course packages…</p>
+<p id="setup-status" role="status">Preparing the course…</p>
+<details class="developer-links"><summary>Developer resources</summary><a href="../">Platform catalog</a><a href="../estate-vegetation/">Full estate landscape &amp; plan</a><a href="../course-development/">Course development playbook</a><a href="../marketing-partnerships/">Marketing &amp; partnerships</a></details>
 </section>
 <section id="game" hidden>
 <div class="game-head"><button class="text-button" type="button" id="leave">‹ TIPLinks</button><h1 id="hole-title" tabindex="-1">Practice</h1><span>Practice</span></div>
@@ -55,7 +58,7 @@
 <div class="round-actions"><span id="stroke-label"><b id="strokes">0</b> strokes</span><p id="shot-status" role="status" aria-live="polite">Ready to play.</p><button id="reset" type="button" class="tip-button tip-button--secondary">Reset hole</button></div>
 <div id="result" class="tip-card" hidden><h2 id="result-heading">Hole complete</h2><p id="result-score"></p><button id="next-hole" class="tip-button tip-button--primary tip-button--block" type="button" hidden>Next hole</button><button id="again" class="tip-button tip-button--secondary tip-button--block" type="button">Play again</button></div>
 <details class="play-help"><summary>How to play</summary><p id="instructions">Swipe away from the ball to turn. Pull back from the ball to set power, slide left to aim right or right to aim left, hold and release in the green zone. Putts use power and aim. Driver on the tee: pull past 100% for Overdrive.</p><p>Keyboard: ← → aim · Hold Space for power, release to hit · Shift + Space for Driver Overdrive · Esc cancels.</p></details>
-<details id="technical"><summary>Lab controls</summary><p>Technical practice shots only. Normal play uses pull and release.</p><label class="check"><input id="manual" type="checkbox"> Enable manual shot testing</label><div id="manual-controls" hidden><label>Power <output id="test-power-value">100%</output><input type="range" id="test-power" min="2.5" max="110" step=".05" value="100"></label><label>Contact <output id="contact-value">0</output><input id="contact" type="range" min="-1" max="1" value="0" step=".01"></label><button id="manual-strike" class="tip-button tip-button--secondary" type="button">Test shot</button></div><p id="diagnostics"></p></details>
+<details id="technical"><summary>Developer shot testing</summary><p>Technical practice shots only. Normal play uses pull and release.</p><label class="check"><input id="manual" type="checkbox"> Enable manual shot testing</label><div id="manual-controls" hidden><label>Power <output id="test-power-value">100%</output><input type="range" id="test-power" min="2.5" max="110" step=".05" value="100"></label><label>Contact <output id="contact-value">0</output><input id="contact" type="range" min="-1" max="1" value="0" step=".01"></label><button id="manual-strike" class="tip-button tip-button--secondary" type="button">Test shot</button></div><p id="diagnostics"></p></details>
 </section>
 </main></div>
 </body></html>
