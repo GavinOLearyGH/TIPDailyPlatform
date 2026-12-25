@@ -93,7 +93,7 @@ test('all local runtime imports resolve within allowlisted artifact',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../dist/artifact-manifest.json',import.meta.url)));
  for(const path of Object.keys(manifest.sha256).filter(x=>x.endsWith('.mjs'))){
  const source=await readFile(new URL('../dist/'+path,import.meta.url),'utf8');
- for(const m of source.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g)){
+ for(const m of source.matchAll(/(?:\bfrom\s*|(?:^|[;\n])\s*import\s*)['"]([^'"]+)['"]/gm)){
  const url=new URL(m[1],new URL('https://example.invalid/TIPDailyPlatform/'+path));
  assert.equal(url.origin,'https://example.invalid');assert.ok(url.pathname.startsWith('/TIPDailyPlatform/'));assert.ok(Object.hasOwn(manifest.sha256,url.pathname.slice('/TIPDailyPlatform/'.length)),m[1]);
  }

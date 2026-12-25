@@ -1,3 +1,4 @@
+import {persistenceAddedPaths} from '../scripts/tiplinks-round-v02c.mjs';
 import {roundAddedPaths} from '../scripts/tiplinks-round-v02b.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,7 +44,7 @@ test('both branded shells retain the exact original game stage and generated gam
  // not just the course packages. Exactly three public presentation files change.
  const changed=Object.keys(baseline.sha256).filter(p=>manifest.sha256[p]!==baseline.sha256[p]).sort();
  assert.deepEqual(changed,['app/main.mjs','tiplinks-daily-weather/index.html','tiplinks-estate-vegetation/index.html']);
- assert.deepEqual(Object.keys(manifest.sha256).filter(p=>!(p in baseline.sha256)).sort(),[...playerAddedPaths,...journeyAddedPaths,...roundAddedPaths].sort());
+ assert.deepEqual(Object.keys(manifest.sha256).filter(p=>!(p in baseline.sha256)).sort(),[...playerAddedPaths,...journeyAddedPaths,...roundAddedPaths,...persistenceAddedPaths].sort());
  for(const daily of [false,true]){
   const route=daily?'tiplinks-daily-weather':'tiplinks-practice',html=await read('dist/'+route+'/index.html');
   const old=await read('dist/lab/main-'+(daily?'tiplinks-daily-weather':'tiplinks-estate-vegetation')+'.mjs'),branded=await read('dist/lab/main-tiplinks-'+(daily?'weather-player':'player')+'-v01.mjs');

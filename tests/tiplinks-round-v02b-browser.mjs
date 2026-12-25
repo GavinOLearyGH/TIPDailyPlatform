@@ -54,8 +54,9 @@ try{for(const [name,driver] of [['chromium',chromium],['webkit',webkit]]){
     assert.equal(await p.locator('#next-hole').textContent(),'Next hole · 7');await p.locator('#next-hole').click();await lab('playing');
     assert.match(await p.locator('#hud-hole').textContent(),/Hole 7/);assert.equal(await p.locator('#strokes').textContent(),'0');assert.equal(await p.locator('#score-value').textContent(),'-1');assert.equal(await p.locator('#round-conditions').textContent(),conditions);assert.equal(await p.locator('#round-progress').textContent(),'1 of 3 holes complete');await overflow();await shot('next');
    }
-   p.once('dialog',d=>d.dismiss());await p.locator('#leave').click();assert.equal(await p.locator('#game').isVisible(),true);
-   p.once('dialog',d=>d.accept());await p.locator('#leave').click();await p.waitForURL('**/tiplinks-estate-vegetation/');assert.match(await p.locator('h1').innerText(),/Welcome to TIPLinks/);
+   if(!await p.locator('#round-scorecard').evaluate(e=>e.open))await p.locator('#round-scorecard summary').click();
+   p.once('dialog',d=>d.dismiss());await p.locator('#round-discard').click();assert.equal(await p.locator('#game').isVisible(),true);
+   p.once('dialog',d=>d.accept());await p.locator('#round-discard').click();await p.waitForURL('**/tiplinks-estate-vegetation/');assert.match(await p.locator('h1').innerText(),/Welcome to TIPLinks/);
   }
   assert.deepEqual(errors,[]);await ctx.close();console.log('PASS '+name+' '+viewport.width+'×'+viewport.height+' · round setup, boundaries, scores, conditions and lifecycle');
  }}finally{await browser.close()}

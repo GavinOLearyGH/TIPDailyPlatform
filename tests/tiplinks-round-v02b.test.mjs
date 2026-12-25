@@ -1,3 +1,4 @@
+import {persistenceAddedPaths} from '../scripts/tiplinks-round-v02c.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -55,8 +56,8 @@ test('actual admitted Hole 6 engine hole-out and penalty are counted exactly onc
 });
 test('V0.2A asset seal: only round selector files change, old gameplay, physics, weather, landscape and contract bit-identical',async()=>{
  const b=await json('tests/fixtures/tiplinks-v02b-baseline.json'),m=await json('dist/artifact-manifest.json');
- assert.deepEqual(Object.keys(b.sha256).filter(p=>b.sha256[p]!==m.sha256[p]).sort(),['tiplinks-play/index.html','tiplinks-player/player-v02a.mjs']);
- assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(b.sha256,p)).sort(),[...roundAddedPaths].sort());
+ assert.deepEqual(Object.keys(b.sha256).filter(p=>b.sha256[p]!==m.sha256[p]).sort(),['tiplinks-estate-vegetation/index.html','tiplinks-play/index.html','tiplinks-player/player-v02a.mjs']);
+ assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(b.sha256,p)).sort(),[...roundAddedPaths,...persistenceAddedPaths].sort());
  const html=await read('dist/tiplinks-round/index.html'),old=await read('dist/tiplinks-daily-weather/index.html'),part=s=>s.slice(s.indexOf('<div id="stage"'),s.indexOf('<div class="round-actions">'));
  assert.equal(part(html),part(old));const base=await read('dist/lab/main-tiplinks-weather-player-v01.mjs'),controller=await read('dist/lab/main-tiplinks-round-v02b.mjs');assert.equal(controller,roundController(base));
  const portion=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));

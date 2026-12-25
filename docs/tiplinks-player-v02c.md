@@ -1,0 +1,20 @@
+# TIPLinks V0.2C — Round Persistence & Restoration
+
+## Player journey
+
+The registered TIPLinks homepage remains the same. One device-local saved round is surfaced on the homepage, format selector and round setup; no Clubhouse Resume or Activity Awareness integration is introduced. "Save & exit" returns to TIPLinks immediately. The player may resume the original round, or explicitly discard it after confirmation before starting another. Starting a new format cannot silently replace a saved round. Practice is independent and unsaved.
+
+The saved round preserves its original course day (even after midnight UTC), selected format and exact hole lineup, standard tees, centre pins and its original validated Valentia conditions. No new weather data is fetched for restoration. Subsequent gusts continue from the last accepted engine wind tick; idle elapsed time, aim, power and partially held swings are intentionally not persisted. The scorecard and Patchman data are reconstructed from the actual engine results. After hole-out, an interrupted round resumes on the next hole; after final hole-out it resumes at the result. The completed checkpoint is cleared when results are opened. Play Again creates a fresh saved round with the same lineup and conditions.
+
+## Persistence boundary and correctness
+
+- Single product-scoped browser-localStorage key `tiplinks.preview.round.v1`. No player identifiers, cloud service, account, analytics, official scoring, history or cross-device sync. No writes to other product keys.
+- Versioned, size-bounded, validated journal. A build-generated compatibility seal includes the exact admitted course manifests, pinned provider/engine reference, weather adaptation, round planning and engine session source. Incompatible or damaged data is surfaced without automatic deletion.
+- Each engine-accepted command is committed synchronously before visual animation begins; no shot is credited merely because a swing began. Stored witnesses include strokes, penalties, completion, settled ball position and mode, teed flag, tick and outcome. The original engine replays every accepted command from the admitted tee under the original conditions; all witnesses must match. Exact engine snapshots are restored, not injected into the engine.
+- Completed holes are admitted and recorded once through the V0.2B round model. The incomplete hole's real replayed engine session is passed to the unchanged renderer. No replay of already completed hole animations. Completed results remain review-only; no authoritative scoring.
+- Compare-before-write and read-back verification, revision and storage-event checks prevent stale tabs from continuing after a detected competing change. This is an on-device, single-active-round design, not a transactional multi-user or multi-device service. Storage denial/quota error is surfaced; an unpersisted shot is not presented as durably saved. The last successful checkpoint can be restored; if storage is unavailable, use Practice. Clearing browser data or private-session cleanup may remove the saved round.
+- Explicit Save & exit retains data; Discard round explicitly deletes the single saved checkpoint. Existing in-round global navigation guards remain until leaving/results. No change to Course Data Contract, TIPCore, course content, weather provider, gameplay mechanics, HUD stage or previous developer/partner/player routes.
+
+## Verification plan
+
+Prior V0.2B static artifact inventory sealed; only the homepage, Play format selector and round HTML change, plus five isolated persistence files. V0.2B controller remains byte-identical, and new controller's swing, renderer, shot animation and HUD stage compared to baseline. Dedicated real-engine tests validate penalty/restore, same full snapshot and weather, next-hole and final result recovery, all formats, invalid records and stale writers. Browser suites test the real player journey at mobile and desktop widths, refresh during flight, Save & exit, prior-day restoration, competing tab, final result consumption, new-round conflict, malformed storage and blocked storage.
