@@ -49,3 +49,6 @@ The registered [TIPLinks player home](https://gavinolearygh.github.io/TIPDailyPl
 
 ### TIPLinks V0.2A — Player Homepage & Round Format Selection
 The registered [TIPLinks player homepage](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-estate-vegetation/) separates Play, Practice and Explore. Format previews use the same existing course/conditions and start at the selected opening hole; round-specific completion/scoring are deferred. See [V0.2A scope and verification](docs/tiplinks-player-v02a.md).
+
+### TIPLinks V0.2B — The Round Experience
+The player homepage now leads to bounded 1-, 3-, front/back 9- and 18-hole rounds. Scores and penalties are taken from verified individual engine sessions; cumulative scorecard, locked conditions and final results are in-memory only. See [Player Round Experience](docs/tiplinks-player-v02b.md).

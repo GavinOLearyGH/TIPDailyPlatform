@@ -38,10 +38,12 @@ try{
      if(nine)await p.locator('input[name=nine][value="'+nine+'"]').check();
      const plan=roundPlan(id,day,holes);
      assert.match(await p.locator('#selected-lineup').innerText(),new RegExp('Par '+plan.par+' · '+plan.yards.toLocaleString('en-US')+' yd'));
-     assert.equal(await p.locator('#format-continue').getAttribute('href'),'../tiplinks-daily-weather/?format='+id);await overflow();
+     assert.equal(await p.locator('#format-continue').getAttribute('href'),'../tiplinks-round/?format='+id);await overflow();
     }
     await p.locator('input[name=format][value="9"]').check();await p.locator('input[name=nine][value="back"]').check();await shot('format');
-    await p.getByRole('link',{name:'Review playing conditions'}).click();await ready();
+    await p.getByRole('link',{name:'Review playing conditions'}).click();await ready();assert.match(await p.url(),/tiplinks-round/);
+    // The original weather review is still a separate unmodified developer/practice experience.
+    await p.goto(base+'tiplinks-daily-weather/?format=9-back');await ready();
     await p.locator('[data-slug="tiplinks-hole-10"][aria-pressed="true"]').waitFor({state:'attached'});assert.match(await p.locator('#round-preview-title').innerText(),/Play 9 · Back nine · Holes 10–18/);
     assert.equal(await p.locator('#round-preview-holes').isVisible(),false);assert.equal(await p.locator('#start').innerText(),'Preview opening hole');
     if(!hasWeather){assert.equal(await p.locator('#start').isEnabled(),false);await p.locator('#weather-mode').selectOption('atlantic');assert.match(await p.locator('#weather-title').innerText(),/Illustrative scenario/)}

@@ -37,13 +37,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm run build
-      - run: node --test tests/tiplinks-brand.test.mjs tests/tiplinks-journey-v02a.test.mjs
+      - run: node --test tests/tiplinks-brand.test.mjs tests/tiplinks-journey-v02a.test.mjs tests/tiplinks-round-v02b.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.62.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: node tests/tiplinks-brand-browser.mjs
         env:
           TIPLINKS_BROWSER: ${{ matrix.browser }}
       - run: node tests/tiplinks-journey-v02a-browser.mjs
+        env:
+          TIPLINKS_BROWSER: ${{ matrix.browser }}
+      - run: node tests/tiplinks-round-v02b-browser.mjs
         env:
           TIPLINKS_BROWSER: ${{ matrix.browser }}
   terrain-verification:

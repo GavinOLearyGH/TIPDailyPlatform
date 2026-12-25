@@ -1,3 +1,4 @@
+import {publishTIPLinksRound} from './tiplinks-round-v02b.mjs';
 import {publishTIPLinksPlayer} from './tiplinks-player-preview-v01.mjs';
 import {publishTIPLinksJourney} from './tiplinks-journey-v02a.mjs';
 import {publishPartnerEvent} from './partner-event-preview-v13.mjs';
@@ -504,6 +505,7 @@ await publishDailyWeather(root,dist);
 await publishPartnerEvent(root,dist);
 await publishTIPLinksPlayer(root,dist);
 await publishTIPLinksJourney(root,dist);
+await publishTIPLinksRound(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
