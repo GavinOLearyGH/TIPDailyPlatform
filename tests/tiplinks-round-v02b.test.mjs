@@ -64,5 +64,6 @@ test('V0.2A asset seal: only round selector files change, old gameplay, physics,
  assert.equal(portion(controller,'function initRenderer','async function start'),portion(base,'function initRenderer','async function start'));
  assert.equal(portion(controller,' function frame(now)','el(\'start\').onclick='),portion(base,' function frame(now)','el(\'start\').onclick='));
  for(const p of ['lab/main-tiplinks-round-v02b.mjs','tiplinks-player/round-session.mjs','tiplinks-player/round-view.mjs'])assert.doesNotMatch(await read('dist/'+p),/localStorage|sessionStorage|indexedDB|publishActivity|serviceWorker/);
+ assert.match(await read('dist/tiplinks-play/index.html'),/player-v02a\.mjs\?v=0\.2b/);
  assert.match(html,/id="round-finished"/);assert.match(html,/Round results are not saved or posted/);assert.match(html,/id="technical" hidden/);
 });

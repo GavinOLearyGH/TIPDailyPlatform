@@ -92,5 +92,7 @@ export async function publishTIPLinksRound(root,dist){
  let play=await read('tiplinks-play/index.html');
  play=replaceExactly(play,"Preview the opening hole with today's locked Atlantic weather, when available. Existing practice progression remains available; full round scoring and format-specific completion arrive in the next phase.","Play the selected holes with today's locked Atlantic conditions when available, or choose a labelled review scenario. No official score is recorded.");
  play=replaceExactly(play,'../tiplinks-daily-weather/?format=18','../tiplinks-round/?format=18');
+ // The published selector must not reuse a cached V0.2A navigation module.
+ play=replaceExactly(play,'../tiplinks-player/player-v02a.mjs','../tiplinks-player/player-v02a.mjs?v=0.2b');
  await write('tiplinks-play/index.html',play);
 }
