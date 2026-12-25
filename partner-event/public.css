@@ -1,0 +1,10 @@
+/* Public entry only. All gameplay CSS is unchanged. */
+.public-intro{max-width:740px;padding-block:clamp(24px,5vw,56px)}
+.public-intro h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.03;max-width:18ch}
+.public-intro .lead{margin-top:12px}
+.public-intro .hero-fine{margin-bottom:0}
+.public-next{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.public-next div{flex:1 1 320px}
+.header nav a,.button{min-height:48px}
+.header nav a{display:inline-flex;align-items:center}
+@media(max-width:560px){.header{gap:8px;flex-wrap:wrap}.header nav{margin:0}.header nav a{font-size:12px}.public-next .button{width:100%}}

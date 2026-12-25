@@ -4,6 +4,7 @@ import {publishTIPLinksRound} from './tiplinks-round-v02b.mjs';
 import {publishTIPLinksPlayer} from './tiplinks-player-preview-v01.mjs';
 import {publishTIPLinksJourney} from './tiplinks-journey-v02a.mjs';
 import {publishPartnerEvent} from './partner-event-preview-v13.mjs';
+import {publishPublicPartnership} from './public-partnership-preview.mjs';
 import {publishDailyWeather} from './daily-weather-preview-v10.mjs';
 import {publishEstateVegetation} from './estate-vegetation-preview-v10.mjs';
 import {publishBackNineBunkers} from './back-nine-bunker-preview-v10.mjs';
@@ -510,6 +511,7 @@ await publishTIPLinksJourney(root,dist);
 await publishTIPLinksRound(root,dist);
 await publishTIPLinksPersistence(root,dist);
 await publishTIPLinksPlayerFlow(root,dist);
+await publishPublicPartnership(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){
