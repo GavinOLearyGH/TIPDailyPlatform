@@ -1,3 +1,4 @@
+import {publicPartnershipAddedPaths} from '../scripts/public-partnership-preview.mjs';
 import {flowAddedPaths} from '../scripts/tiplinks-player-flow-v02d.mjs';
 import {persistenceAddedPaths} from '../scripts/tiplinks-round-v02c.mjs';
 import {roundAddedPaths} from '../scripts/tiplinks-round-v02b.mjs';
@@ -30,7 +31,7 @@ test('only explicit allowed presentation links; no arbitrary golf configuration 
 test('V0.1 published artifacts sealed except three presentation entry files, exact added inventory',async()=>{
  const baseline=await json('tests/fixtures/tiplinks-v02a-baseline.json'),m=await json('dist/artifact-manifest.json');
  assert.deepEqual(Object.keys(baseline.sha256).filter(p=>baseline.sha256[p]!==m.sha256[p]).sort(),['app/main.mjs','tiplinks-daily-weather/index.html','tiplinks-estate-vegetation/index.html']);
- assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(baseline.sha256,p)).sort(),[...journeyAddedPaths,...roundAddedPaths,...persistenceAddedPaths,...flowAddedPaths].sort());
+ assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(baseline.sha256,p)).sort(),[...journeyAddedPaths,...roundAddedPaths,...persistenceAddedPaths,...flowAddedPaths,...publicPartnershipAddedPaths].sort());
  const v01=await read('dist/lab/main-tiplinks-player-v01.mjs'),v02=await read('dist/lab/main-tiplinks-practice-v02a.mjs');assert.equal(v02,practiceController(v01));
  for(const f of ['tiplinks-player/round-formats.mjs','tiplinks-player/player-v02a.mjs','tiplinks-player/entry-v02a.mjs'])assert.doesNotMatch(await read('dist/'+f),/localStorage|sessionStorage|indexedDB|publishActivity|createRound|createSession/);
  const home=await read('dist/tiplinks-estate-vegetation/index.html');assert.match(home,/href="..\/tiplinks-play\/">Play TIPLinks/);assert.match(home,/href="..\/tiplinks-practice\/">/);assert.doesNotMatch(home,/href="..\/tiplinks-explore\/">/);assert.doesNotMatch(home,/id="stage"|id="holes"/);

@@ -26,7 +26,7 @@ test('direct launch date validation, duplicate query rejected and review must be
 test('V0.2C published seal: only catalog and four player surfaces changed; course, engine, weather, journal and partner routes exact',async()=>{
  const baseline=await json('tests/fixtures/tiplinks-v02d-baseline.json'),m=await json('dist/artifact-manifest.json');
  assert.deepEqual(Object.keys(baseline.sha256).filter(p=>baseline.sha256[p]!==m.sha256[p]).sort(),[...flowChangedPaths].sort());
- assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(baseline.sha256,p)).sort(),[...flowAddedPaths].sort());
+ assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(baseline.sha256,p)).sort(),[...flowAddedPaths,...publicPartnershipAddedPaths].sort());
  const old=await read('dist/lab/main-tiplinks-round-v02c.mjs'),next=await read('dist/lab/main-tiplinks-round-v02d.mjs');
  assert.equal(next,flowController(old));
  const part=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));

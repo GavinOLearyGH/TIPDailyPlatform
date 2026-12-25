@@ -3,6 +3,7 @@
 import {readFile,writeFile,copyFile} from 'node:fs/promises';
 import {join} from 'node:path';
 export function once(source,a,b){if(source.split(a).length!==2)throw Error('Public partnership source anchor changed: '+a.slice(0,90));return source.replace(a,b)}
+export const publicPartnershipAddedPaths=Object.freeze(['estate-vegetation/public.css','estate-vegetation/public.html','lab/main-tiplinks-partner-public-v47.mjs','partner-event/play-public.html','partner-event/public-config.mjs','partner-event/public.css','partner-event/public.html','partner-event/public.mjs']);
 const site='https://gavinolearygh.github.io/TIP_Website_v3.2.3/v4-preview/';
 const showcase=site+'golf/partnerships/showcase/';
 export async function publishPublicPartnership(root,dist){
