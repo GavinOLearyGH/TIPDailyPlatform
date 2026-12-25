@@ -1,0 +1,14 @@
+/* Player entry only; no changes to the course stage, HUD or gameplay. */
+.player-journey .format-review{border:0;padding:0;gap:9px}
+.player-journey #format-status{margin:0}
+.player-journey #format-continue:disabled{opacity:.58;cursor:not-allowed}
+.player-journey [hidden]{display:none!important}
+[data-player-entry=round]:not([data-review-mode=true]) #round-preview,
+[data-player-entry=round]:not([data-review-mode=true]) .weather-card,
+[data-player-entry=round]:not([data-review-mode=true]) #configuration,
+[data-player-entry=round]:not([data-review-mode=true]) #round-preview-holes{display:none!important}
+[data-player-entry=round]:not([data-review-mode=true]) #setup .tiplinks-intro .muted{display:none}
+[data-player-entry=round] #direct-round-help{margin-top:12px}
+[data-player-entry=round] #direct-round-help a{margin-top:8px}
+[data-player-entry=round] #direct-round-help[hidden]{display:none!important}
+[data-player-entry=practice]:not([data-developer-review=true]) #technical{display:none!important}

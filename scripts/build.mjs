@@ -1,3 +1,4 @@
+import {publishTIPLinksPlayerFlow} from './tiplinks-player-flow-v02d.mjs';
 import {publishTIPLinksPersistence} from './tiplinks-round-v02c.mjs';
 import {publishTIPLinksRound} from './tiplinks-round-v02b.mjs';
 import {publishTIPLinksPlayer} from './tiplinks-player-preview-v01.mjs';
@@ -508,6 +509,7 @@ await publishTIPLinksPlayer(root,dist);
 await publishTIPLinksJourney(root,dist);
 await publishTIPLinksRound(root,dist);
 await publishTIPLinksPersistence(root,dist);
+await publishTIPLinksPlayerFlow(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){

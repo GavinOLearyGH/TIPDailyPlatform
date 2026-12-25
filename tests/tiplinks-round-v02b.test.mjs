@@ -1,3 +1,4 @@
+import {flowAddedPaths} from '../scripts/tiplinks-player-flow-v02d.mjs';
 import {persistenceAddedPaths} from '../scripts/tiplinks-round-v02c.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -56,8 +57,8 @@ test('actual admitted Hole 6 engine hole-out and penalty are counted exactly onc
 });
 test('V0.2A asset seal: only round selector files change, old gameplay, physics, weather, landscape and contract bit-identical',async()=>{
  const b=await json('tests/fixtures/tiplinks-v02b-baseline.json'),m=await json('dist/artifact-manifest.json');
- assert.deepEqual(Object.keys(b.sha256).filter(p=>b.sha256[p]!==m.sha256[p]).sort(),['tiplinks-estate-vegetation/index.html','tiplinks-play/index.html','tiplinks-player/player-v02a.mjs']);
- assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(b.sha256,p)).sort(),[...roundAddedPaths,...persistenceAddedPaths].sort());
+ assert.deepEqual(Object.keys(b.sha256).filter(p=>b.sha256[p]!==m.sha256[p]).sort(),['app/main.mjs','tiplinks-estate-vegetation/index.html','tiplinks-play/index.html','tiplinks-player/player-v02a.mjs','tiplinks-practice/index.html']);
+ assert.deepEqual(Object.keys(m.sha256).filter(p=>!Object.hasOwn(b.sha256,p)).sort(),[...roundAddedPaths,...persistenceAddedPaths,...flowAddedPaths].sort());
  const html=await read('dist/tiplinks-round/index.html'),old=await read('dist/tiplinks-daily-weather/index.html'),part=s=>s.slice(s.indexOf('<div id="stage"'),s.indexOf('<div class="round-actions">'));
  assert.equal(part(html),part(old));const base=await read('dist/lab/main-tiplinks-weather-player-v01.mjs'),controller=await read('dist/lab/main-tiplinks-round-v02b.mjs');assert.equal(controller,roundController(base));
  const portion=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
@@ -65,6 +66,6 @@ test('V0.2A asset seal: only round selector files change, old gameplay, physics,
  assert.equal(portion(controller,'function initRenderer','async function start'),portion(base,'function initRenderer','async function start'));
  assert.equal(portion(controller,' function frame(now)','el(\'start\').onclick='),portion(base,' function frame(now)','el(\'start\').onclick='));
  for(const p of ['lab/main-tiplinks-round-v02b.mjs','tiplinks-player/round-session.mjs','tiplinks-player/round-view.mjs'])assert.doesNotMatch(await read('dist/'+p),/localStorage|sessionStorage|indexedDB|publishActivity|serviceWorker/);
- assert.match(await read('dist/tiplinks-play/index.html'),/player-v02a\.mjs\?v=0\.2b/);
+ assert.match(await read('dist/tiplinks-play/index.html'),/player-v02d\.mjs/);
  assert.match(html,/id="round-finished"/);assert.match(html,/Round results are not saved or posted/);assert.match(html,/id="technical" hidden/);
 });

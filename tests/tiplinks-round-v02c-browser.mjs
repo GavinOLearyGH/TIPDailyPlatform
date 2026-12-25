@@ -11,7 +11,7 @@ const stored=p=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),JOURNAL_KEY);
 const waitSaved=(p,records,shots)=>p.waitForFunction(({key,records,shots})=>{const j=JSON.parse(localStorage.getItem(key));return j?.records.length===records&&j.records.at(-1)?.shots.length===shots},{key:JOURNAL_KEY,records,shots},{timeout:90000});
 const overflow=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow');
 async function launchRound(p,format){
- await p.goto(base+'tiplinks-round/?format='+format);await lab(p,'ready');
+ await p.goto(base+'tiplinks-round/?format='+format+'&review=1');await lab(p,'ready');
  await p.locator('#weather-mode').selectOption('calm');await p.locator('#start').click();await lab(p,'playing');
 }
 async function strike(p,club,power){
@@ -55,8 +55,8 @@ try{for(const [name,driver] of [['chromium',chromium],['webkit',webkit]]){
    await p.getByRole('link',{name:'View saved results'}).click();await lab(p,'round-complete');assert.equal(await p.locator('#completed-score').textContent(),'-1');assert.equal(await stored(p),null);await overflow(p);assert.equal(await p.getByRole('button',{name:'Explore TIP products'}).isVisible(),true);
    await p.locator('#round-play-again').click();await lab(p,'playing');assert.equal(await p.locator('#strokes').textContent(),'0');assert.equal((await stored(p)).records.length,0);
    // New-format selection cannot silently replace the existing round.
-   await p.locator('#leave').click();await p.waitForURL('**/tiplinks-estate-vegetation/');await p.getByRole('link',{name:'Play TIPLinks',exact:true}).click();await p.locator('[data-saved-resume]').waitFor({state:'visible'});await p.locator('#format-continue').click();await lab(p,'ready');assert.equal(await p.locator('#start').isVisible(),false);
-   await p.locator('[data-saved-discard]').click();await p.locator('#configuration').waitFor({state:'visible'});assert.equal(await stored(p),null);
+   await p.locator('#leave').click();await p.waitForURL('**/tiplinks-estate-vegetation/');await p.getByRole('link',{name:'Play TIPLinks',exact:true}).click();await p.locator('[data-saved-resume]').waitFor({state:'visible'});assert.equal(await p.locator('#format-continue').isEnabled(),false);
+   await p.locator('[data-saved-discard]').click();await p.locator('[data-saved-round]').waitFor({state:'hidden'});assert.equal(await stored(p),null);
    // Damage is visible, never silently discarded.
    await p.evaluate(k=>localStorage.setItem(k,'{broken'),JOURNAL_KEY);await p.goto(base+'tiplinks-estate-vegetation/');await p.locator('[data-saved-status]').waitFor({state:'visible'});assert.match(await p.locator('[data-saved-status]').innerText(),/cannot be restored/);
    assert.equal(await p.locator('[data-saved-resume]').isVisible(),false);await p.locator('[data-saved-discard]').click();assert.equal(await stored(p),null);

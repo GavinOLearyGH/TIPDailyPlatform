@@ -21,13 +21,13 @@ try{for(const [name,driver] of [['chromium',chromium],['webkit',webkit]]){
   const shot=async k=>{if(out)await p.screenshot({path:join(out,name+'-'+viewport.width+'-'+k+'.png')})};
   if(viewport.width===320){
    // All choices keep the approved totals, and missing real weather never auto-substitutes a scenario.
-   await p.goto(base+'tiplinks-play/');await p.locator('input[name=format][value="9"]').check();await p.locator('input[name=nine][value="back"]').check();await p.locator('#format-continue').click();await lab('ready');
+   await p.goto(base+'tiplinks-play/');await p.locator('input[name=format][value="9"]').check();await p.locator('input[name=nine][value="back"]').check();await p.locator('#format-status').waitFor({state:'visible'});assert.equal(await p.locator('#format-continue').isEnabled(),false);await p.goto(base+'tiplinks-round/?format=9-back&review=1');await lab('ready');
    assert.match(await p.locator('#round-preview-title').textContent(),/Back nine · Holes 10–18/);assert.equal(await p.locator('#start').isEnabled(),false);assert.match(await p.locator('#weather-title').textContent(),/No locked forecast/);
    await p.locator('#weather-mode').selectOption('calm');assert.equal(await p.locator('#start').isEnabled(),true);await overflow();await shot('setup');
    await p.goto(base+'tiplinks-round/?format=2');await lab('error');assert.equal(await p.locator('#start').isEnabled(),false);assert.match(await p.locator('#setup-status').textContent(),/valid round format/);
   }else{
    const one=viewport.width===390;
-   await p.goto(base+'tiplinks-round/?format='+(one?'1':'3'));await lab('ready');
+   await p.goto(base+'tiplinks-round/?format='+(one?'1':'3')+'&review=1');await lab('ready');
    assert.match(await p.locator('#round-preview-title').textContent(),one?/Play 1 · Hole 6/:/Play 3 · Holes 6–8/);
    if(one){assert.equal(await p.locator('#start').isEnabled(),false);await p.locator('#weather-mode').selectOption('calm')}
    else assert.match(await p.locator('#weather-title').textContent(),/locked forecast/);

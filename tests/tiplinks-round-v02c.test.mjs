@@ -1,3 +1,4 @@
+import {flowAddedPaths,flowChangedPaths} from '../scripts/tiplinks-player-flow-v02d.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -67,8 +68,8 @@ test('bad or incompatible records, duplicate or wrong shot, stale writers and st
 });
 test('V0.2B published asset seal: only three player pages changed; prior controller, course, engine, weather, contract and other experiences unchanged',async()=>{
  const b=await json('tests/fixtures/tiplinks-v02c-baseline.json'),m=await json('dist/artifact-manifest.json');
- assert.deepEqual(Object.keys(b.sha256).filter(p=>b.sha256[p]!==m.sha256[p]).sort(),['tiplinks-estate-vegetation/index.html','tiplinks-play/index.html','tiplinks-round/index.html']);
- assert.deepEqual(Object.keys(m.sha256).filter(p=>!(p in b.sha256)).sort(),[...persistenceAddedPaths].sort());
+ assert.deepEqual(Object.keys(b.sha256).filter(p=>b.sha256[p]!==m.sha256[p]).sort(),[...flowChangedPaths].sort());
+ assert.deepEqual(Object.keys(m.sha256).filter(p=>!(p in b.sha256)).sort(),[...persistenceAddedPaths,...flowAddedPaths].sort());
  const source=await read('dist/lab/main-tiplinks-round-v02b.mjs'),next=await read('dist/lab/main-tiplinks-round-v02c.mjs');
  assert.equal(next,persistenceController(source));const part=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
  assert.equal(part(next,'function startSwing','function shoot'),part(source,'function startSwing','function shoot'));

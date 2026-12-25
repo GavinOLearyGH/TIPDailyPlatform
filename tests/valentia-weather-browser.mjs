@@ -9,7 +9,7 @@ let browser;try{
   const ctx=await browser.newContext({viewport,reducedMotion:'reduce'}),page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('https://raw.githubusercontent.com/**',route=>route.fulfill({status:404,body:'Not found'}));
   await page.goto('http://127.0.0.1:'+server.address().port+'/TIPDailyPlatform/');
-  await page.getByRole('link',{name:'Play TIPLinks · Daily Atlantic Weather'}).click();
+  await page.getByRole('link',{name:'Daily Atlantic weather review'}).click();
   await page.waitForFunction(()=>document.documentElement.dataset.labState==='ready');
   assert.equal(await page.locator('#holes button').count(),18);
   await page.locator('#weather-mode').selectOption('gale');
