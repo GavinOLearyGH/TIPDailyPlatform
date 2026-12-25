@@ -30,7 +30,7 @@ if(form){
  const update=()=>{const raw=form.querySelector('input[name=format]:checked')?.value??'18',nine=form.querySelector('input[name=nine]:checked')?.value??'front',id=raw==='9'?'9-'+nine:raw;
   $('nine-options').hidden=raw!=='9';const p=roundPlan(id,day,holes);
   $('selected-format').textContent=p.title;$('selected-lineup').textContent=display(id);
-  $('format-continue').href='../tiplinks-daily-weather/?format='+encodeURIComponent(id);
+  $('format-continue').href='../tiplinks-round/?format='+encodeURIComponent(id);
  };
  form.addEventListener('change',update);update();
 }
