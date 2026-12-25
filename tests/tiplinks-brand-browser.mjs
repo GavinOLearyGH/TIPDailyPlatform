@@ -25,9 +25,9 @@ try{
     await p.route('https://raw.githubusercontent.com/**',r=>r.fulfill({status:404,body:'Not found'}));
     const ready=()=>p.waitForFunction(()=>document.documentElement.dataset.labState==='ready',{},{timeout:90000});
     const overflow=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+' overflow '+viewport.width);
-    await p.goto(base+'tiplinks-estate-vegetation/');await ready();
-    assert.equal(await p.title(),'TIPLinks | The Irish Par');assert.equal(await p.locator('#holes button').count(),18);
-    assert.match(await p.locator('#setup').innerText(),/18 holes · Par 72 · 6,710 yards/);
+    await p.goto(base+'tiplinks-practice/');await ready();
+    assert.equal(await p.title(),'TIPLinks — Practice | The Irish Par');assert.equal(await p.locator('#holes button').count(),18);
+    assert.match(await p.locator('#setup').innerText(),/Choose your starting hole and conditions/);
     assert.equal(await p.locator('.tip-app-header__name').innerText(),'TIPLinks');
     assert.equal(Math.round(await p.locator('.tip-app-header__row').evaluate(el=>el.getBoundingClientRect().height)),64);
     await overflow();
@@ -46,7 +46,7 @@ try{
     assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.ok(await toggle.evaluate(el=>document.activeElement===el));
     await toggle.click();await nav.getByRole('button',{name:'Close product navigation'}).click();assert.ok(await toggle.evaluate(el=>document.activeElement===el));
     // Both primary player routes, same local header and nine-product switcher.
-    await p.getByRole('link',{name:'Play with daily Atlantic weather'}).click();await ready();
+    await p.goto(base+'tiplinks-daily-weather/');await ready();
     assert.equal(await p.locator('#holes button').count(),18);assert.equal(await p.locator('.tip-app-header__name').innerText(),'TIPLinks');
     await p.locator('#weather-mode').selectOption('gale');assert.match(await p.locator('#weather-playing').innerText(),/25 mph.*Stimp 9/);
     await overflow();
@@ -66,7 +66,7 @@ try{
      assert.ok(await p.locator('#setup h1').evaluate(el=>document.activeElement===el));
      assert.equal(await p.evaluate(()=>window.dispatchEvent(new Event('beforeunload',{cancelable:true}))),true);
     }
-    await p.getByRole('link',{name:'Custom practice conditions'}).click();await ready();assert.equal(await p.title(),'TIPLinks | The Irish Par');
+    await p.getByRole('link',{name:'Custom practice conditions'}).click();await ready();assert.equal(await p.title(),'TIPLinks — Practice | The Irish Par');
     assert.equal(await p.locator('#holes button').count(),18);assert.deepEqual(errors,[]);
     await ctx.close();console.log('PASS '+name+' '+viewport.width+' × '+viewport.height+' · identity, four pillars, routes, focus, player setup'+([390,1440].includes(viewport.width)?', real game and active guard':''));
    }

@@ -1,4 +1,5 @@
 import {publishTIPLinksPlayer} from './tiplinks-player-preview-v01.mjs';
+import {publishTIPLinksJourney} from './tiplinks-journey-v02a.mjs';
 import {publishPartnerEvent} from './partner-event-preview-v13.mjs';
 import {publishDailyWeather} from './daily-weather-preview-v10.mjs';
 import {publishEstateVegetation} from './estate-vegetation-preview-v10.mjs';
@@ -502,6 +503,7 @@ await publishEstateVegetation(root,dist);
 await publishDailyWeather(root,dist);
 await publishPartnerEvent(root,dist);
 await publishTIPLinksPlayer(root,dist);
+await publishTIPLinksJourney(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
 async function walk(dir){

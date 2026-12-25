@@ -46,3 +46,6 @@ Public Pages publishes the V0.1B public fixture/redacted validation catalog plus
 ### TIPLinks V0.1 — Brand & Ecosystem Alignment
 
 The registered [TIPLinks player home](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-estate-vegetation/) and [Atlantic conditions](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-daily-weather/) use the isolated TIPCore 0.4.0 / Registry 2.0.0 slice and Heritage V1.1 player identity. The platform catalog, construction and partnership tools retain their existing pins. The exact course/engine/weather artifacts have not changed. No official scoring, persistence or activity producer is enabled. See [release scope and verification](docs/tiplinks-brand-v01.md).
+
+### TIPLinks V0.2A — Player Homepage & Round Format Selection
+The registered [TIPLinks player homepage](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-estate-vegetation/) separates Play, Practice and Explore. Format previews use the same existing course/conditions and start at the selected opening hole; round-specific completion/scoring are deferred. See [V0.2A scope and verification](docs/tiplinks-player-v02a.md).

@@ -6,6 +6,7 @@ import {validateRegistry,menuModel,destination} from '../vendor/tipcore-0.4.0/re
 import {registryForHost} from '../vendor/tipcore-0.4.0/registry/preview-routing.mjs';
 import {ACTIVITY_VERSION} from '../vendor/tipcore-0.4.0/activity/status-v1.mjs';
 import {COURSE_CONTRACT_VERSION} from '../vendor/tipcore-course/course/1.0.0/index.mjs';
+import {journeyAddedPaths} from '../scripts/tiplinks-journey-v02a.mjs';
 import {playerAddedPaths,brandController} from '../scripts/tiplinks-player-preview-v01.mjs';
 const json=async p=>JSON.parse(await readFile(new URL('../'+p,import.meta.url),'utf8'));
 const read=async p=>readFile(new URL('../'+p,import.meta.url),'utf8');
@@ -41,10 +42,10 @@ test('both branded shells retain the exact original game stage and generated gam
  // not just the course packages. Exactly three public presentation files change.
  const changed=Object.keys(baseline.sha256).filter(p=>manifest.sha256[p]!==baseline.sha256[p]).sort();
  assert.deepEqual(changed,['app/main.mjs','tiplinks-daily-weather/index.html','tiplinks-estate-vegetation/index.html']);
- assert.deepEqual(Object.keys(manifest.sha256).filter(p=>!(p in baseline.sha256)).sort(),[...playerAddedPaths].sort());
+ assert.deepEqual(Object.keys(manifest.sha256).filter(p=>!(p in baseline.sha256)).sort(),[...playerAddedPaths,...journeyAddedPaths].sort());
  for(const daily of [false,true]){
-  const route=daily?'tiplinks-daily-weather':'tiplinks-estate-vegetation',html=await read('dist/'+route+'/index.html');
-  const old=await read('dist/lab/main-'+route+'.mjs'),branded=await read('dist/lab/main-tiplinks-'+(daily?'weather-player':'player')+'-v01.mjs');
+  const route=daily?'tiplinks-daily-weather':'tiplinks-practice',html=await read('dist/'+route+'/index.html');
+  const old=await read('dist/lab/main-'+(daily?'tiplinks-daily-weather':'tiplinks-estate-vegetation')+'.mjs'),branded=await read('dist/lab/main-tiplinks-'+(daily?'weather-player':'player')+'-v01.mjs');
   assert.equal(branded,brandController(old));
   const part=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
   assert.equal(part(old,'function startSwing','el(\'start\').onclick='),part(branded,'function startSwing','el(\'start\').onclick='));

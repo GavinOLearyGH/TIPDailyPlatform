@@ -59,7 +59,7 @@ test('tab-local ledger reserves, resumes, counts exactly once, cancels and reset
 });
 test('generated event stage and actual input/camera presentation are identical to TIPLinks',()=>{
  const read=p=>readFileSync(new URL('../dist/'+p,import.meta.url),'utf8');
- const orig=read('tiplinks-estate-vegetation/index.html'),event=read('partner-event/play-v13.html');
+ const orig=read('tiplinks-practice/index.html'),event=read('partner-event/play-v13.html');
  const stage=s=>s.slice(s.indexOf('<div id="stage"'),s.indexOf('<div class="round-actions">'));
  assert.equal(stage(orig),stage(event));
  const original=read('lab/main-tiplinks-estate-vegetation.mjs'),adapter=read('lab/main-tiplinks-partner-event-v13.mjs');

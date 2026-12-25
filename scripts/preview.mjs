@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {pathToFileURL} from 'node:url';
 const dist=fileURLToPath(new URL('../dist/',import.meta.url));
 const prefix='/TIPDailyPlatform/';
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.ico':'image/x-icon'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ico':'image/x-icon'};
 export function createPreviewServer(){
  return createServer(async (req,res)=>{
   try{

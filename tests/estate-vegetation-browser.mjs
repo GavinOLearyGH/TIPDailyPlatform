@@ -13,7 +13,7 @@ try{
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  const out=process.env.ESTATE_VEGETATION_SCREENSHOTS;if(out)await mkdir(out,{recursive:true});
  for(const n of [1,3,6,8,12,13,16,18]){
-  await p.goto(base+'tiplinks-estate-vegetation/');await p.waitForFunction(()=>document.documentElement.dataset.labState==='ready',{},{timeout:90000});
+  await p.goto(base+'tiplinks-practice/');await p.waitForFunction(()=>document.documentElement.dataset.labState==='ready',{},{timeout:90000});
   assert.equal(await p.locator('.hole-choice').count(),18);await p.locator('[data-slug="tiplinks-hole-'+n+'"]').click();await p.locator('#wind-model').selectOption('fixed');await p.locator('#start').click();await p.waitForFunction(()=>document.documentElement.dataset.labState==='playing',{},{timeout:90000});
   assert.match(await p.locator('#hud-hole').textContent(),new RegExp('Hole '+n+' · Par'));assert.equal(await p.locator('#course-view').getAttribute('data-landscape-layers'),'18');
   assert.equal(await p.locator('#course-view').getAttribute('data-vegetation'),'phase-d');
