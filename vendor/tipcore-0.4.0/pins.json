@@ -1,0 +1,27 @@
+{
+  "version": "0.4.0",
+  "commit": "9585a2d2288be939eb9cf908695692afd55deae7",
+  "registryVersion": "2.0.0",
+  "designSystemVersion": "1.1.0",
+  "activityStatusVersion": "1.2.0",
+  "courseDataContractVersion": "1.0.0",
+  "blobSha1": {
+    "activity/status-v1.mjs": "e8d290d5b979e2e0287159ee6fb05c3736added5",
+    "assets/identity/apple-touch-icon.png": "6abd33bb44a44e43364d1f804326e5e7310675f1",
+    "assets/identity/favicon-32.png": "cdb55367d2d600581343cf6aa5a1f8c8c7e7bda9",
+    "assets/identity/favicon.ico": "5d9f0bd73ba6a01e0375cfd089ec25d213feed39",
+    "assets/identity/master-crest.png": "16330eb076c009bd8d59979ade466d4aa2e9eb8c",
+    "assets/identity/provenance.json": "f5c6aebcca2166aa5d242ef23dfa32ecc420fcbc",
+    "components/app-header/tip-shell-v1.1.css": "79280ecba740acdbbb65e864954540d683297169",
+    "components/product-menu/menu.css": "5102257687bf06914f160a5f69ad7e471c218700",
+    "components/product-menu/product-menu.mjs": "57fc19c934818195593dcf256b37e4335aa197a1",
+    "design/focus.css": "20a33b6b00c0e42d3133e3f87bff09aef9345e3a",
+    "design/reference-components.css": "c139cc1bd75459ce54c85ff78007e49d858dc5ef",
+    "design/tokens.css": "41745d357fc373ac010a54b31c15d33f631e0134",
+    "package.json": "44794f463764ac3bb4949a9da72ba29ecfc83382",
+    "registry/preview-routing.mjs": "d779a4febc7d542fd962dc2578fdd155bcea0783",
+    "registry/products.json": "eb50fe6223d957eab668202f8cc6721bdbe55150",
+    "registry/products.schema.json": "bff8616e2ea5d73bb0f5295d1c016e5304f17769",
+    "registry/registry.mjs": "146c1a4b4d53c41c6af0205e0cdedd0374223c5d"
+  }
+}

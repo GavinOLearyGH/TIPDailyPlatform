@@ -23,6 +23,7 @@ try{
   if(n!==16&&n!==12){await p.locator('#flyover').click();await p.waitForTimeout(8500);if(out)await p.locator('#stage').screenshot({path:join(out,'h'+n+'-flyover.png')});}
   if(n===12||n===16){await p.locator('#green-view').click();await p.waitForTimeout(4500);if(out)await p.locator('#stage').screenshot({path:join(out,'h'+n+'-green.png')});}
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.locator('#leave').click();
  }
  await p.goto(base+'estate-vegetation/');await p.waitForFunction(()=>document.documentElement.dataset.terrainState==='ready',{},{timeout:120000});
  assert.match(await p.locator('#routing-summary').textContent(),/6,710.*par 72/);assert.equal(await p.locator('#routing-study tr').count(),18);assert.ok(await p.locator('#map').isVisible());

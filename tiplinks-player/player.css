@@ -1,0 +1,30 @@
+/* Player-only normal surfaces. The historical game-stage/HUD CSS is untouched. */
+.tiplinks-player .lab-shell:has(#setup:not([hidden])){max-width:var(--tip-layout-app,560px);padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.tiplinks-intro{margin:0 0 20px}
+.tiplinks-intro .eyebrow{color:var(--tip-action-primary);margin:0 0 8px;letter-spacing:.02em}
+.tiplinks-intro h1{font:700 clamp(2rem,9vw,2.5rem)/1.1 var(--tip-font-display);color:var(--tip-heading);letter-spacing:-.035em}
+.tiplinks-intro .course-facts{margin:10px 0 4px;font-weight:700;color:var(--tip-heading);font-variant-numeric:tabular-nums;font-size:.91rem}
+.tiplinks-intro .muted{margin:6px 0 16px;font-size:.94rem;line-height:1.5}
+.tiplinks-intro .tip-button{margin-top:2px}
+.tiplinks-player #setup .back{margin:0 0 12px}
+.tiplinks-player #setup .practice-heading{margin:20px 0 3px;font-size:1.2rem;color:var(--tip-heading)}
+.tiplinks-player #setup .practice-note{margin:0 0 12px;color:var(--tip-muted);font-size:.875rem}
+.tiplinks-player #holes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.tiplinks-player #holes .hole-choice{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:64px;padding:8px 3px;gap:0;width:100%;border-radius:8px;overflow-wrap:anywhere;line-height:1.2}
+.tiplinks-player #holes .hole-choice[aria-pressed=true]{padding:7px 2px;border-color:var(--tip-action-primary);background:var(--tip-surface-raised)}
+.tiplinks-player #holes .hole-choice canvas{display:none}
+.tiplinks-player #holes .hole-choice span{font-size:.92rem}
+.tiplinks-player #holes .hole-choice small{font-size:.72rem;line-height:1.2;margin-top:4px}
+.tiplinks-player #configuration{margin:0}
+.tiplinks-player #configuration-title{font-size:1rem;line-height:1.3}
+.tiplinks-player #setup-status{font-size:.8rem;color:var(--tip-muted);margin:10px 0}
+.tiplinks-player .developer-links{border-top:1px solid var(--tip-border-subtle);margin-top:20px;font-size:.84rem;color:var(--tip-muted)}
+.tiplinks-player .developer-links summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.tiplinks-player .developer-links summary:before{content:'›';font-size:1.1rem}
+.tiplinks-player .developer-links[open] summary:before{transform:rotate(90deg)}
+.tiplinks-player .developer-links a{display:flex;min-height:48px;align-items:center;color:var(--tip-action-primary)}
+.tiplinks-player .tiplinks-clubhouse{color:var(--tip-heading);margin-bottom:4px}
+.tiplinks-player .tip-app-header__identity[aria-disabled=true]{cursor:default}
+.tiplinks-player .weather-card .weather-source{margin-bottom:6px}
+.tiplinks-player .weather-card{margin-bottom:18px}
+@media(min-width:480px){.tiplinks-player #holes{grid-template-columns:repeat(6,minmax(0,1fr))}}

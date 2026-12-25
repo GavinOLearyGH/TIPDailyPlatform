@@ -25,6 +25,24 @@ jobs:
       - run: node tests/valentia-weather-browser.mjs
       - run: npm run test:engine-browser
       - run: npm run test:lab-browser
+  tiplinks-brand-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: node --test tests/tiplinks-brand.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.62.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tests/tiplinks-brand-browser.mjs
+        env:
+          TIPLINKS_BROWSER: ${{ matrix.browser }}
   terrain-verification:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

@@ -42,3 +42,7 @@ Open /TIPDailyPlatform/ and select Play test holes. For browser tests install Pl
 Public Pages publishes the V0.1B public fixture/redacted validation catalog plus an explicitly public practice-only lab; no restricted assets, reference/testing vectors, records or third-party runtime requests. Browser session state is memory-only. No shared product navigation or activity status. Further course refinement and production release require separate approval.
 
 - TIPLinks Daily Weather & Atlantic Playing Conditions V1.0: [Playable weather review](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-daily-weather/) · [weather integration detail](docs/tiplinks-daily-weather-v10.md). Independent archive and existing engine cap; no official play.
+
+### TIPLinks V0.1 — Brand & Ecosystem Alignment
+
+The registered [TIPLinks player home](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-estate-vegetation/) and [Atlantic conditions](https://gavinolearygh.github.io/TIPDailyPlatform/tiplinks-daily-weather/) use the isolated TIPCore 0.4.0 / Registry 2.0.0 slice and Heritage V1.1 player identity. The platform catalog, construction and partnership tools retain their existing pins. The exact course/engine/weather artifacts have not changed. No official scoring, persistence or activity producer is enabled. See [release scope and verification](docs/tiplinks-brand-v01.md).
