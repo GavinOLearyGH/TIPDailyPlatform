@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {lockedRoundWeather,launchDayMatches,reviewRequested,roundLaunchHref} from '../tiplinks-player/locked-round-weather.mjs';
 import {scenario,addDay} from '../weather/valentia.mjs';
+import {publicPartnershipAddedPaths} from '../scripts/public-partnership-preview.mjs';
 import {flowController,flowAddedPaths,flowChangedPaths} from '../scripts/tiplinks-player-flow-v02d.mjs';
 const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const json=async p=>JSON.parse(await read(p));
