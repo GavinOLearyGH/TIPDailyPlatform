@@ -32,7 +32,17 @@ try{
     if(hasWeather)assert.match(await p.locator('#weather-home-wind').innerText(),/WSW 17 mph/);else assert.match(await p.locator('#weather-home-status').innerText(),/locked forecast is not available/);
     assert.equal(await p.locator('.developer-links').count(),0);assert.equal(await p.getByRole('link',{name:/Explore the course/}).count(),0);assert.ok(await p.locator('.course-hero').evaluate(i=>i.complete&&i.naturalWidth>0));await overflow();await shot('home');
     const toggle=p.getByRole('button',{name:'Explore TIP products'});await toggle.press('Enter');assert.equal(await p.getByRole('navigation',{name:'TIP products'}).locator('.tip-product-nav__link:not(.tiplinks-clubhouse)').count(),9);await p.keyboard.press('Escape');assert.ok(await toggle.evaluate(el=>document.activeElement===el));
-    await p.getByRole('link',{name:'Play TIPLinks',exact:true}).click();assert.match(await p.title(),/TIPLinks — Play/);assert.equal(await p.locator('input[name=format]').count(),4);
+    // Exercise the original race: the radio inputs can be actionable before the
+    // deferred player module populates yardages and registers change handlers.
+    if(viewport.width===1440)await p.route('**/tiplinks-player/player-v02d.mjs',async r=>{
+     if(r.request().frame().url().includes('/tiplinks-play/'))await new Promise(resolve=>setTimeout(resolve,1500));
+     await r.continue();
+    });
+    await p.getByRole('link',{name:'Play TIPLinks',exact:true}).click();
+    // DOMContentLoaded includes evaluation of the deferred module graph;
+    // click/navigation completion alone does not guarantee that initialization.
+    await p.waitForLoadState('domcontentloaded');
+    assert.match(await p.title(),/TIPLinks — Play/);assert.equal(await p.locator('input[name=format]').count(),4);
     for(const [raw,nine,id] of [['1',null,'1'],['3',null,'3'],['9','front','9-front'],['9','back','9-back'],['18',null,'18']]){
      await p.locator('input[name=format][value="'+raw+'"]').check();
      if(nine)await p.locator('input[name=nine][value="'+nine+'"]').check();

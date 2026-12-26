@@ -8,7 +8,8 @@ permissions:
 jobs:
   verification:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Full serial regression includes the eighteen-hole real-engine terrain suites.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -27,8 +28,9 @@ jobs:
       - run: npm run test:lab-browser
   tiplinks-brand-verification:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
+      fail-fast: false
       matrix:
         browser: [chromium, webkit]
     steps:
