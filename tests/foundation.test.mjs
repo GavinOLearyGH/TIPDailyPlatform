@@ -1,3 +1,5 @@
+import {publicPartnershipAddedPaths} from '../scripts/public-partnership-preview.mjs';
+import {dailyTouchAddedPaths} from '../scripts/tiplinks-daily-touch-v02e.mjs';
 import {flowAddedPaths} from '../scripts/tiplinks-player-flow-v02d.mjs';
 import {roundAddedPaths} from '../scripts/tiplinks-round-v02b.mjs';
 import {persistenceAddedPaths} from '../scripts/tiplinks-round-v02c.mjs';
@@ -62,10 +64,10 @@ test('registry retains seven approved products; platform does not override route
  assert.equal(registry.designSystemVersion,release.designSystemVersion);
  assert.equal(registry.registryVersion,release.registryVersion);
 });
-test('artifact contains only expected static preview files (only pinned lab engine, public data, no activity or secrets)',async()=>{
+test('artifact contains only expected static preview files (only pinned engine, approved public data and TIPLinks Daily Touch slice)',async()=>{
  const manifest=await json('dist/artifact-manifest.json');
  const expected=[
-  ...playerAddedPaths,...journeyAddedPaths,...roundAddedPaths,...persistenceAddedPaths,...flowAddedPaths,
+  ...playerAddedPaths,...journeyAddedPaths,...roundAddedPaths,...persistenceAddedPaths,...flowAddedPaths,...dailyTouchAddedPaths,...publicPartnershipAddedPaths,
   // Approved existing partnership-toolkit inventory (previous release).
   'commercial-partnership/commercial-model.mjs','commercial-partnership/commercial.css','commercial-partnership/commercial.mjs','commercial-partnership/index.html','course-partnership/course-partnership.css','course-partnership/course-partnership.mjs','course-partnership/index.html','course-partnership/partnership-model.mjs','lab/main-tiplinks-partner-event-v13.mjs','lab/main-tiplinks-partner-event.mjs','marketing-partnerships/evidence-2026-12-22.json','marketing-partnerships/index.html','marketing-partnerships/marketing.css','marketing-partnerships/marketing.mjs','partner-event/configure-v14.mjs','partner-event/configure.css','partner-event/configure.html','partner-event/configure.mjs','partner-event/delivery-model.mjs','partner-event/event-config.mjs','partner-event/event-model-v13.mjs','partner-event/event-model.mjs','partner-event/event-qr.png','partner-event/event-store-v13.mjs','partner-event/event-store.mjs','partner-event/event-v13.mjs','partner-event/event.css','partner-event/event.mjs','partner-event/index.html','partner-event/organiser-link.mjs','partner-event/organiser.css','partner-event/organiser.html','partner-event/organiser.mjs','partner-event/play-v13.html','partner-event/play.html','partner-event/preview.html','partner-event/qr-code.mjs','partner-event/qr-LICENSE.txt','partnership-showcase/assets/estate.jpg','partnership-showcase/assets/green.jpg','partnership-showcase/assets/tee.jpg','partnership-showcase/index.html','partnership-showcase/showcase.css','partnership-showcase/showcase.mjs',
   'weather/valentia.mjs','weather/preview.mjs','weather/bootstrap.json','weather/weather.css','construction/provider-valentia.mjs','lab/main-tiplinks-daily-weather.mjs','tiplinks-daily-weather/index.html',

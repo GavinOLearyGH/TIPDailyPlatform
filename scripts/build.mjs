@@ -1,3 +1,4 @@
+import {publishTIPLinksDailyTouch} from './tiplinks-daily-touch-v02e.mjs';
 import {publishTIPLinksPlayerFlow} from './tiplinks-player-flow-v02d.mjs';
 import {publishTIPLinksPersistence} from './tiplinks-round-v02c.mjs';
 import {publishTIPLinksRound} from './tiplinks-round-v02b.mjs';
@@ -511,6 +512,7 @@ await publishTIPLinksJourney(root,dist);
 await publishTIPLinksRound(root,dist);
 await publishTIPLinksPersistence(root,dist);
 await publishTIPLinksPlayerFlow(root,dist);
+await publishTIPLinksDailyTouch(root,dist);
 await publishPublicPartnership(root,dist);
 await writeFile(join(dist,'.nojekyll'),'');
 const hashes={};
